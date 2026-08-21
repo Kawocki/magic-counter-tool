@@ -28,12 +28,12 @@ section {
     border-radius: 16px;
     padding: 20px 20px;
     width: 100%;
+    text-align: center;
     
 }
 
 h2 {
-    text-align: center;
-    padding: 0 0 10px 0;
+       padding: 0 0 10px 0;
 }
 
 button {
@@ -43,6 +43,7 @@ button {
     width: 150px;
     border-radius: 2px;
     cursor: pointer;
+   
    }
 
 button:hover {
@@ -50,7 +51,7 @@ button:hover {
 }
 
 p {
-    text-align: center;
+    
     padding: 0 0 10px 0;
     font-size: 30px;
 }
