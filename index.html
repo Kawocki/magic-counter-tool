@@ -6,30 +6,32 @@
     <title>Magic Counter Tool</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<div>
+<main>
     <header><h1>Magic Counter Tool</h1></header>
     <section id="life">
-        <span id="lifePoints">20</span>
-        <button id="plusLife">+ 1 Life</button>
+        <h2 class="headline">Lifepoints</h2>
+        <p id="lifePoints">20</p>
         <button id="minusLife">- 1 Life</button>
-    </section>
+        <button id="plusLife">+ 1 Life</button>
+        </section>
     <section id="poisons">
-        <span id="poisonPoints">0</span>
-        <button id="plusPoison">+ 1 Poison Counter</button>
+        <h2 class="headline">Poison Count</h2>
+        <p id="poisonPoints">0</p>
         <button id="minusPoison">- 1 Poison Counter</button>
+        <button id="plusPoison">+ 1 Poison Counter</button>   
     </section>
     <section id="treasures">
-        <span id="treasureTokens">0</span>
-        <button id="plusTreasure">+ 1 Treasure</button>
+        <h2 class="headline">Treasure Token</h2>
+        <p id="treasureTokens">0</p>
         <button id="minusTreasure">-1 Treasure</button>
+        <button id="plusTreasure">+ 1 Treasure</button>     
     </section>
     <section id="resets">
         <button id="resetAll">Reset all Stats</button>
     </section>
-</div>
-
-    
+</main>
     <script src="script.js"></script>
 </body>
 </html>
