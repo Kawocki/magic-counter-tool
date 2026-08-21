@@ -11,55 +11,77 @@ const addPoisonCounters = document.getElementById("plusPoison");
 const reduceTreasureTokens = document.getElementById("minusTreasure");
 const addTreasureTokens = document.getElementById("plusTreasure");
 
-const resetButton = document.getElementById("resetAll")
+const resetButton = document.getElementById("resetAll");
 
-let currentLife = 20;
-let poisonCount = 0;
-let treasures = 0;
+
+// GAME STATE
+
+const game = {
+    life: 20,
+    poison: 0,
+    treasures: 0
+};
+
+
+// ANZEIGE AKTUALISIEREN
+
+const renderGame = () => {
+    lifePointsCount.textContent = game.life;
+    poisonCounters.textContent = game.poison;
+    treasureToken.textContent = game.treasures;
+};
+
+
+// RESET
 
 const resetAll = () => {
-    currentLife = 20;
-    poisonCount = 0;
-    treasures = 0;
+    game.life = 20;
+    game.poison = 0;
+    game.treasures = 0;
 
-    lifePointsCount.textContent = currentLife;
-    poisonCounters.textContent = poisonCount;
-    treasureToken.textContent = treasures;
+    renderGame();
 };
 
 resetButton.addEventListener("click", () => {
     resetAll();
 });
 
-// Minus Life Points 
+
+// MINUS LIFE
+
 const reduceLife = () => {
-    currentLife = currentLife - 1;
-    if (currentLife <= 0) {
+    game.life = game.life - 1;
+
+    if (game.life <= 0) {
         lifePointsCount.textContent = "Du bist tot";
     } else {
-        lifePointsCount.textContent = currentLife;
-    };
+        renderGame();
+    }
 };
 
 reduceLifePoint.addEventListener("click", () => {
     reduceLife();
 });
 
-// Plus Life Points
+
+// PLUS LIFE
+
 const addLife = () => {
-    currentLife = currentLife + 1;
-    lifePointsCount.textContent = currentLife;
+    game.life = game.life + 1;
+    renderGame();
 };
 
 addLifePoint.addEventListener("click", () => {
     addLife();
 });
 
-// Minus Poison 
+
+// MINUS POISON
+
 const reducePoison = () => {
-    if (poisonCount > 0) {
-        poisonCount = poisonCount - 1;
-        poisonCounters.textContent = poisonCount;
+    if (game.poison > 0) {
+        game.poison = game.poison - 1;
+        renderGame();
     }
 };
 
@@ -67,16 +89,18 @@ reducePoisonCounters.addEventListener("click", () => {
     reducePoison();
 });
 
-// Plus Poison
+
+// PLUS POISON
+
 const addPoison = () => {
-    if (poisonCount < 10) {
-        poisonCount = poisonCount + 1;
+    if (game.poison < 10) {
+        game.poison = game.poison + 1;
     }
 
-    if (poisonCount >= 10) {
+    if (game.poison >= 10) {
         poisonCounters.textContent = "Du bist tot";
     } else {
-        poisonCounters.textContent = poisonCount;
+        renderGame();
     }
 };
 
@@ -84,22 +108,28 @@ addPoisonCounters.addEventListener("click", () => {
     addPoison();
 });
 
- const reduceTreasure = () => {
-    if (treasures > 0) {
-        treasures = treasures - 1;
-        treasureToken.textContent = treasures;
-    };
- };
 
- reduceTreasureTokens.addEventListener("click", () => {
+// MINUS TREASURE
+
+const reduceTreasure = () => {
+    if (game.treasures > 0) {
+        game.treasures = game.treasures - 1;
+        renderGame();
+    }
+};
+
+reduceTreasureTokens.addEventListener("click", () => {
     reduceTreasure();
- });
+});
 
- const addTreasure = () => {
-        treasures = treasures + 1;
-        treasureToken.textContent = treasures;
- };
 
- addTreasureTokens.addEventListener("click", () => {
+// PLUS TREASURE
+
+const addTreasure = () => {
+    game.treasures = game.treasures + 1;
+    renderGame();
+};
+
+addTreasureTokens.addEventListener("click", () => {
     addTreasure();
- });
+});
