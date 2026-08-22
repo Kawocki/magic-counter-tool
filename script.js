@@ -13,16 +13,31 @@ const addTreasureTokens = document.getElementById("plusTreasure");
 
 const resetButton = document.getElementById("resetAll");
 
+const playerSection = document.getElementById("player");
+const playerNameInput = document.getElementById("playerNameInput");
+const savePlayerName = document.getElementById("savePlayerName");
 
 // GAME STATE
 
 const game = {
+    playerName: "",
     life: 20,
     poison: 0,
     treasures: 0
 };
 
+const setPlayerName = () => {
+    if (playerNameInput.value === "") {
+        return;
+    }
 
+    game.playerName = playerNameInput.value;
+    playerSection.textContent = "Spieler: " + game.playerName;
+};
+
+savePlayerName.addEventListener("click", () => {
+    setPlayerName();
+});
 // ANZEIGE AKTUALISIEREN
 
 const renderGame = () => {

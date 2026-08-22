@@ -43,6 +43,7 @@ button {
     width: 150px;
     border-radius: 2px;
     cursor: pointer;
+    
    
    }
 
@@ -58,6 +59,15 @@ p {
 
 #resets {
     border: 0px;
+}
 
+#playername {
+    margin: 0 10px;
+    
+}
 
+.small {
+    min-height: 20px;
+    padding: 0;
+    margin: 0;
 }

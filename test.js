@@ -1,39 +1,22 @@
-const player = {
-    name: "Jace",
-    life: 20,
-    poison: 0
+const game = {
+    life: 20
 };
 
-console.log(player.life);
+const lifeDisplay = document.getElementById("lifePoints");
+const minusButton = document.getElementById("minusLife");
 
-player.life = player.life - 3;
+// Schreibe eine Funktion reduceLife(amount)
+// Ziehe amount von game.life ab
+// Aktualisiere danach lifeDisplay
+// Verbinde minusButton per addEventListener
+// Beim Klick sollen 2 Leben abgezogen werden
 
-console.log(player.life);
-
-player.poison = player.poison + 2;
-
-
-const takeDMG = (player, damage) => {
-    player.life = player.life - damage;
-    return player.life;
+const reduceLife = (amount) => {
+    game.life = game.life - amount;
+    lifeDisplay.textContent = game.life;
+    return game.life;
 };
 
-const result = takeDMG(player, 5);
-console.log(result);
-
-const healPlayer = (player, amount) => {
-    player.life = player.life + amount;
-    return player.life;
-};
-const healing = healPlayer(player, 4);
-
-const addPoison = (player, amount) => {
-    player.poison = player.poison + amount;
-    if (player.poison >= 10) {
-        return "Du bist TOT!" }
-        else {
-            return player.poison;
-        };
-};
-
-const addPoison = addPoison(player, 20);
+minusButton.addEventListener("click", () => {
+    reduceLife(2);
+});
