@@ -80,3 +80,31 @@ for (const def of PATTERNS) {
     });
   });
 }
+
+import { FORMATS, planSvgFile, printablePieces } from '../src/core/export';
+import { MM } from '../src/core/pdf';
+describe('Alle Exportformate', () => {
+  const def = PATTERNS[2]; // Overshirt: größte Teile
+  const d = def.build(def.defaults);
+  for (const f of FORMATS) {
+    it(`${f.name}: gültiges PDF in richtiger Breite, Kontrollquadrat 10 cm`, () => {
+      const r = buildPdf(def, d, f);
+      const txt = Buffer.from(r.bytes).toString('latin1');
+      expect(txt.startsWith('%PDF-1.4')).toBe(true);
+      expect(txt).toContain(`/MediaBox [0 0 ${(Math.round(f.w * MM * 1000) / 1000)}`);
+      expect(txt).toMatch(/283\.465 283\.465 re S/);
+      if (f.roll) expect(r.pages).toBe(1);
+    });
+  }
+  it('ohne Nahtzugabe und mit Teileauswahl', () => {
+    const one = [printablePieces(d)[0].id];
+    const r = buildPdf(def, d, FORMATS[0], { sa: false, pieces: one, overview: false });
+    expect(r.plan.entries.length).toBe(1);
+    expect(r.plan.entries[0].prims.some((p) => p.t === 'path' && p.role === 'cut')).toBe(false);
+    expect(Buffer.from(r.bytes).toString('latin1')).toContain('OHNE Nahtzugabe');
+  });
+  it('SVG ist in Millimetern bemaßt', () => {
+    const svg = planSvgFile(def, d);
+    expect(svg).toMatch(/width="[\d.]+mm" height="[\d.]+mm"/);
+  });
+});

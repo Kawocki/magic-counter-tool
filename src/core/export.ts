@@ -17,8 +17,12 @@ const GAP = 12;
 export function printablePieces(d: Draft): Piece[] { return d.pieces.filter((p) => !p.notion); }
 
 /** Ordnet alle Teile (je einmal) für den Druck an. */
-export function makePlan(def: PatternDef, d: Draft, width: number, reserve = true): Plan {
-  const prims = printablePieces(d).map((pc) => ({ pc, prims: piecePrims(pc, { pattern: `${def.nr} ${def.title}`, size: d.sizeLabel }) }));
+/** Optionen für den Export: mit/ohne Nahtzugabe, Teileauswahl, Übersichtsseite. */
+export interface ExportOpts { sa?: boolean; pieces?: string[]; overview?: boolean }
+
+export function makePlan(def: PatternDef, d: Draft, width: number, reserve = true, o: ExportOpts = {}): Plan {
+  const sel = printablePieces(d).filter((pc) => !o.pieces || o.pieces.includes(pc.id));
+  const prims = sel.map((pc) => ({ pc, prims: piecePrims(pc, { pattern: `${def.nr} ${def.title}`, size: d.sizeLabel, sa: o.sa !== false }) }));
   const items = prims.map(({ pc, prims }) => { const b = primsBox(prims); return { id: pc.id, w: b.w, h: b.h, b }; });
   const fixed = reserve ? [{ id: '_res', x: 0, y: 0, w: RESERVED.w + GAP, h: RESERVED.h + GAP }] : [];
   const W = Math.max(width, ...items.map((i) => i.w));
@@ -44,7 +48,7 @@ function emitPrims(pdf: Pdf, prims: Prim[], ox: number, oy: number) {
   }
 }
 
-function emitReserved(pdf: Pdf, def: PatternDef, d: Draft, ox: number, oy: number) {
+function emitReserved(pdf: Pdf, def: PatternDef, d: Draft, ox: number, oy: number, o: ExportOpts = {}) {
   const sx = ox + 5, sy = oy + 8;
   pdf.stroke([0, 0, 0], 0.4);
   pdf.rect(sx, sy, SQUARE, SQUARE);
@@ -60,9 +64,8 @@ function emitReserved(pdf: Pdf, def: PatternDef, d: Draft, ox: number, oy: numbe
   L(19, def.title, 11, true);
   L(25, d.sizeLabel, 7.5);
   L(31, 'Maßstab 1:1');
-  L(36, 'Nahtzugabe ist enthalten.');
-  L(41, 'Durchgezogen = Schnittkante');
-  L(45, 'Gestrichelt = Nählinie');
+  if (o.sa === false) { L(36, 'OHNE Nahtzugabe!'); L(41, 'Linie = Nählinie. Zugabe beim'); L(45, 'Zuschneiden selbst zugeben.'); }
+  else { L(36, 'Nahtzugabe ist enthalten.'); L(41, 'Durchgezogen = Schnittkante'); L(45, 'Gestrichelt = Nählinie'); }
   L(50, 'Kurze Striche = Knipse,');
   L(54, '5 mm tief einschneiden.');
   L(59, 'Gegengleich: einmal normal,');
@@ -72,9 +75,26 @@ function emitReserved(pdf: Pdf, def: PatternDef, d: Draft, ox: number, oy: numbe
   for (const pc of printablePieces(d)) { if (y > RESERVED.h - 2) break; L(y, `• ${pc.name} (${pc.count}×)`); y += 4; }
 }
 
-interface Fmt { w: number; h: number; m: number; o: number; name: string }
-export const A4: Fmt = { w: 210, h: 297, m: 9, o: 10, name: 'A4' };
-export const A0: Fmt = { w: 841, h: 1189, m: 10, o: 20, name: 'A0' };
+export interface Fmt { id: string; w: number; h: number; m: number; o: number; name: string; label: string; big?: boolean; roll?: boolean; overview?: boolean }
+export const A4: Fmt = { id: 'a4', w: 210, h: 297, m: 9, o: 10, name: 'A4', label: 'A4 – Heimdrucker, Seiten kleben', overview: true };
+export const A3: Fmt = { id: 'a3', w: 297, h: 420, m: 9, o: 10, name: 'A3', label: 'A3 – weniger Seiten, weniger Kleben', overview: true };
+export const LETTER: Fmt = { id: 'letter', w: 215.9, h: 279.4, m: 9, o: 10, name: 'US-Letter', label: 'US Letter – Drucker in USA/Kanada', overview: true };
+export const A0: Fmt = { id: 'a0', w: 841, h: 1189, m: 10, o: 20, name: 'A0', label: 'A0 – Copyshop, große Bögen', big: true };
+export const ROLL914: Fmt = { id: 'roll914', w: 914, h: 0, m: 10, o: 0, name: 'Rolle 91,4 cm', label: 'Plotterrolle 91,4 cm (36″) – ein Stück, Copyshop', big: true, roll: true };
+export const ROLL610: Fmt = { id: 'roll610', w: 610, h: 0, m: 10, o: 0, name: 'Rolle 61 cm', label: 'Plotterrolle 61 cm (24″) – ein Stück', big: true, roll: true };
+export const FORMATS: Fmt[] = [A4, A3, LETTER, A0, ROLL914, ROLL610];
+
+/** Rollenformat: Seitenhöhe ergibt sich aus dem Plan. */
+function rollFmt(def: PatternDef, d: Draft, f: Fmt, o: ExportOpts): { f: Fmt; plan: Plan } {
+  const plan = makePlan(def, d, f.w - 2 * f.m, true, o);
+  return { f: { ...f, h: plan.h + 2 * f.m + 6 }, plan };
+}
+
+export function formatPages(def: PatternDef, d: Draft, f: Fmt, o: ExportOpts = {}): number {
+  if (f.roll) return 1;
+  const t = tileInfo(bestPlan(def, d, f, o), f);
+  return t.cols * t.rows + (f.overview && o.overview !== false ? 1 : 0);
+}
 
 export function tileInfo(plan: Plan, f: Fmt) {
   const cw = f.w - 2 * f.m, ch = f.h - 2 * f.m;
@@ -85,11 +105,11 @@ export function tileInfo(plan: Plan, f: Fmt) {
 }
 
 /** Wählt die Planbreite mit den wenigsten Seiten. */
-export function bestPlan(def: PatternDef, d: Draft, f: Fmt): Plan {
+export function bestPlan(def: PatternDef, d: Draft, f: Fmt, o: ExportOpts = {}): Plan {
   let best: Plan | null = null, bestN = Infinity;
   const cw = f.w - 2 * f.m, sx = cw - f.o;
   for (let c = 1; c <= 8; c++) {
-    const plan = makePlan(def, d, c * sx + f.o);
+    const plan = makePlan(def, d, c * sx + f.o, true, o);
     const t = tileInfo(plan, f);
     const n = t.cols * t.rows;
     if (n < bestN) { bestN = n; best = plan; }
@@ -99,13 +119,15 @@ export function bestPlan(def: PatternDef, d: Draft, f: Fmt): Plan {
 
 const rowName = (r: number) => String.fromCharCode(65 + r);
 
-export function buildPdf(def: PatternDef, d: Draft, f: Fmt): { bytes: Uint8Array; pages: number; cols: number; rows: number; plan: Plan } {
-  const plan = bestPlan(def, d, f);
+export function buildPdf(def: PatternDef, d: Draft, f0: Fmt, o: ExportOpts = {}): { bytes: Uint8Array; pages: number; cols: number; rows: number; plan: Plan } {
+  const rf = f0.roll ? rollFmt(def, d, f0, o) : null;
+  const f = rf ? rf.f : f0;
+  const plan = rf ? rf.plan : bestPlan(def, d, f, o);
   const t = tileInfo(plan, f);
   const pdf = new Pdf();
   pdf.title = `Nahtwerk ${def.nr} ${def.title} – ${d.sizeLabel} – ${f.name}`;
 
-  if (f.name === 'A4') overviewPage(pdf, def, d, plan, t);
+  if (f.overview && o.overview !== false) overviewPage(pdf, def, d, plan, t, f);
 
   for (let r = 0; r < t.rows; r++) for (let c = 0; c < t.cols; c++) {
     pdf.addPage(f.w, f.h);
@@ -116,7 +138,7 @@ export function buildPdf(def: PatternDef, d: Draft, f: Fmt): { bytes: Uint8Array
     if (r < t.rows - 1) pdf.rect(f.m, f.m + t.ch - f.o, t.cw, f.o, 'f');
     pdf.save();
     pdf.clipRect(f.m, f.m, t.cw, t.ch);
-    if (r === 0 && c === 0) emitReserved(pdf, def, d, ox, oy);
+    if (r === 0 && c === 0) emitReserved(pdf, def, d, ox, oy, o);
     else if (f.name === 'A0' || true) { /* Schriftfeld liegt nur auf der ersten Kachel */ }
     for (const e of plan.entries) emitPrims(pdf, e.prims, ox + e.dx, oy + e.dy);
     // Passkreuze in allen Überlappungszonen (erscheinen auf beiden Nachbarseiten)
@@ -134,10 +156,10 @@ export function buildPdf(def: PatternDef, d: Draft, f: Fmt): { bytes: Uint8Array
     pdf.stroke([0.3, 0.3, 0.3], 0.25);
     pdf.rect(f.m, f.m, t.cw, t.ch);
     const id = `${rowName(r)}${c + 1}`;
-    const fs = f.name === 'A0' ? 14 : 8;
+    const fs = f.big ? 14 : 8;
     pdf.text(f.m, f.m - 2.5, fs, `Seite ${id}  ·  ${def.nr} ${def.title}  ·  ${d.sizeLabel}  ·  ${r * t.cols + c + 1}/${t.cols * t.rows}`, { bold: true });
     if (c > 0) pdf.text(f.m - 2, f.m + t.ch / 2, fs, `hier abschneiden · auf ${rowName(r)}${c} legen`, { rot: 90, align: 'center' });
-    if (r > 0) pdf.text(f.m + t.cw / 2, f.h - f.m + (f.name === 'A0' ? 6 : 4), fs, `oberen Rand abschneiden · auf ${rowName(r - 1)}${c + 1} legen`, { align: 'center' });
+    if (r > 0) pdf.text(f.m + t.cw / 2, f.h - f.m + (f.big ? 6 : 4), fs, `oberen Rand abschneiden · auf ${rowName(r - 1)}${c + 1} legen`, { align: 'center' });
     if (c < t.cols - 1) pdf.text(f.m + t.cw - f.o / 2, f.m + t.ch / 2, fs * 0.9, `Klebefläche für ${rowName(r)}${c + 2}`, { rot: 90, align: 'center', rgb: [0.35, 0.35, 0.35] });
     if (r < t.rows - 1) pdf.text(f.m + t.cw / 2, f.m + t.ch - f.o / 2 + 1.2, fs * 0.9, `Klebefläche für ${rowName(r + 1)}${c + 1}`, { align: 'center', rgb: [0.35, 0.35, 0.35] });
   }
@@ -150,10 +172,10 @@ function cross(pdf: Pdf, x: number, y: number) {
   pdf.path(c, true);
 }
 
-function overviewPage(pdf: Pdf, def: PatternDef, d: Draft, plan: Plan, t: ReturnType<typeof tileInfo>) {
-  pdf.addPage(210, 297);
+function overviewPage(pdf: Pdf, def: PatternDef, d: Draft, plan: Plan, t: ReturnType<typeof tileInfo>, f: Fmt) {
+  pdf.addPage(f.w, f.h);
   pdf.text(15, 22, 22, `NAHTWERK ${def.nr}`, { bold: true });
-  pdf.text(15, 32, 16, `${def.title} – Schnittmuster A4`, { bold: true });
+  pdf.text(15, 32, 16, `${def.title} – Schnittmuster ${f.name}`, { bold: true });
   pdf.text(15, 39, 10, `Größe/Maße: ${d.sizeLabel}  ·  ${t.cols * t.rows} Kachelseiten (${t.rows} Reihen × ${t.cols} Spalten)`);
   const lines = [
     '1. Drucke mit „Tatsächliche Größe“ bzw. 100 % – niemals „An Seite anpassen“.',
@@ -166,8 +188,8 @@ function overviewPage(pdf: Pdf, def: PatternDef, d: Draft, plan: Plan, t: Return
   let y = 50;
   for (const l of lines) { pdf.text(15, y, 9.5, l); y += 6; }
   // Übersicht
-  const bw = 180, bh = 150;
-  const fullW = t.cols * t.sx + (210 - 2 * 9 - t.sx), fullH = t.rows * t.sy + (297 - 2 * 9 - t.sy);
+  const bw = f.w - 30, bh = f.h * 0.5;
+  const fullW = t.cols * t.sx + (f.w - 2 * f.m - t.sx), fullH = t.rows * t.sy + (f.h - 2 * f.m - t.sy);
   const k = Math.min(bw / fullW, bh / fullH);
   const ox = 15, oy = y + 6;
   for (const e of plan.entries) {
@@ -185,7 +207,7 @@ function overviewPage(pdf: Pdf, def: PatternDef, d: Draft, plan: Plan, t: Return
   y = oy + fullH * k + 10;
   pdf.text(15, y, 10, 'Teileliste', { bold: true }); y += 5.5;
   for (const pc of d.pieces) {
-    if (y > 285) break;
+    if (y > f.h - 12) break;
     const txt = pc.notion ? `${pc.name}: ${pc.notion.label} – nicht gedruckt, nach Maß abschneiden` : `${pc.name}: ${cutLabel(pc)}`;
     pdf.text(15, y, 8.5, '• ' + txt); y += 4.5;
   }
@@ -213,3 +235,10 @@ export function planSvg(plan: Plan, opts: { highlight?: string; sa?: boolean } =
 }
 
 export function materialName(m: keyof typeof MATERIAL_LABEL) { return MATERIAL_LABEL[m]; }
+
+/** SVG 1:1 in Millimetern (für Inkscape, Plotter, Lasercutter). */
+export function planSvgFile(def: PatternDef, d: Draft, o: ExportOpts = {}): string {
+  const plan = makePlan(def, d, 1100, false, o);
+  const W = plan.w + 20, H = plan.h + 20;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="-10 -10 ${W} ${H}" font-family="Arial, sans-serif"><title>Nahtwerk ${def.nr} ${def.title} – ${d.sizeLabel}</title><g color="#000">${planSvg(plan, { sa: o.sa !== false })}</g></svg>`;
+}

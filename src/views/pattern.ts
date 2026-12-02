@@ -1,7 +1,7 @@
 import type { PatternDef, Params, ParamSpec, Draft, NeedField } from '../core/pattern';
 import { getParams, setParams, resetParams, draftOf, getNeeds, setNeeds, getPref, setPref, getDone } from '../store';
 import { esc, levelBar, icon, $, $$, cm, seamReport, download, rich } from '../ui';
-import { makePlan, planSvg, buildPdf, A4, A0, tileInfo, bestPlan } from '../core/export';
+import { makePlan, planSvg, buildPdf, FORMATS, formatPages, planSvgFile, printablePieces, ExportOpts } from '../core/export';
 import { cutLayouts } from '../core/cutplan';
 import { cutLabel, edgeLen, MATERIAL_LABEL } from '../core/piece';
 import { FACE } from '../core/illus';
@@ -182,25 +182,52 @@ function renderCut(el: HTMLElement, def: PatternDef, d: Draft) {
   let zoom = 1;
   let sel: string | null = null;
   const plan = makePlan(def, d, 1150, false);
-  const a4 = tileInfo(bestPlan(def, d, A4), A4);
-  const a0 = tileInfo(bestPlan(def, d, A0), A0);
+  let fmt = getPref<string>('fmt', 'a4');
+  let dlSa = getPref('dlSa', true), dlOverview = true;
+  let dlPieces = printablePieces(d).map((p) => p.id);
   const sr = seamReport(d);
   const partners = (id: string) => sr.filter((s) => s.a.some((r) => r.piece === id) || s.b.some((r) => r.piece === id));
   el.innerHTML = `
     <div class="toolbar">
       <label class="sw-field"><input type="checkbox" id="sa" ${sa ? 'checked' : ''}><span>Nahtzugabe anzeigen</span></label>
       <div class="zoom" role="group" aria-label="Zoom"><button class="btn ghost sm" data-z="-1" aria-label="Verkleinern">−</button><button class="btn ghost sm" data-z="0">Einpassen</button><button class="btn ghost sm" data-z="1" aria-label="Vergrößern">+</button></div>
-      <button class="btn sm" id="pdf-a4">${icon.pdf} PDF A4 · ${a4.cols * a4.rows + 1} Seiten</button>
-      <button class="btn sm" id="pdf-a0">${icon.pdf} PDF A0 · ${a0.cols * a0.rows} Blatt</button>
       <a class="btn ghost sm" href="#/projektor/${def.id}">${icon.beam} Projektor</a>
+      <a class="btn sm" href="#dl">${icon.pdf} Schnitt herunterladen</a>
     </div>
     <p class="muted small">Tipp ein Teil an: Du siehst Zuschnitt-Angaben und die Nahtpartner mit Längenvergleich. Linien: <b>durchgezogen</b> = Schnittkante, <b>gestrichelt</b> = Nählinie, <span class="blue">blau</span> = Markierungen.</p>
     <div class="cut-grid">
       <div class="planbox" id="planbox"><svg id="plan" viewBox="-15 -15 ${plan.w + 30} ${plan.h + 30}" role="img" aria-label="Alle Schnittteile">${planSvg(plan, { sa })}</svg></div>
       <aside class="pinfo" id="pinfo" aria-live="polite"><p class="muted">Kein Teil gewählt.</p><ul class="plist">${d.pieces.map((pc) => `<li><button data-pc="${pc.id}">${esc(pc.name)}</button> <span class="muted">${pc.notion ? esc(pc.notion.label) : esc(cutLabel(pc))}</span></li>`).join('')}</ul></aside>
-    </div>`;
+    </div>
+    <section class="dl" id="dl" aria-labelledby="dl-h">
+      <h2 id="dl-h">Schnitt herunterladen</h2>
+      <p class="muted">Wähle das Format, das zu deinem Drucker oder Copyshop passt. Alle Formate sind 1:1 mit 10-cm-Kontrollquadrat.</p>
+      <div class="dl-grid" id="dl-fmts" role="radiogroup" aria-label="Format"></div>
+      <div class="dl-opts">
+        <label class="sw-field"><input type="checkbox" id="dl-sa" ${dlSa ? 'checked' : ''}><span>Mit Nahtzugabe (empfohlen)</span></label>
+        <label class="sw-field"><input type="checkbox" id="dl-ov" checked><span>Übersichts- und Klebeanleitung (A4, A3, Letter)</span></label>
+        <details><summary>Nur bestimmte Teile drucken</summary><div class="dl-pieces">${printablePieces(d).map((pc) => `<label class="sw-field"><input type="checkbox" data-dlp="${pc.id}" checked><span>${esc(pc.name)}</span></label>`).join('')}</div></details>
+      </div>
+      <button class="btn big" id="dl-go">${icon.pdf} <span id="dl-label">Herunterladen</span></button>
+    </section>`;
   const svg = $<SVGSVGElement>('#plan', el);
   const box = $('#planbox', el);
+  const opts = (): ExportOpts => ({ sa: dlSa, overview: dlOverview, pieces: dlPieces });
+  const drawFmts = () => {
+    const o = opts();
+    const list = [...FORMATS.map((f) => ({ id: f.id, name: f.name, label: f.label, n: dlPieces.length ? formatPages(def, d, f, o) : 0, roll: !!f.roll })), { id: 'svg', name: 'SVG', label: 'SVG 1:1 – für Inkscape, Plotter, Lasercutter', n: 1, roll: false }];
+    $('#dl-fmts', el).innerHTML = list.map((f) => `<label class="dl-card${f.id === fmt ? ' on' : ''}"><input type="radio" name="fmt" value="${f.id}" ${f.id === fmt ? 'checked' : ''}><b>${esc(f.name)}</b><span>${esc(f.label)}</span><em>${f.id === 'svg' ? '1 Datei' : f.roll ? '1 Bahn' : `${f.n} Seiten`}</em></label>`).join('');
+    const cur = list.find((f) => f.id === fmt)!;
+    $('#dl-label', el).textContent = `${cur.name} herunterladen${cur.id !== 'svg' && !cur.roll ? ` · ${cur.n} Seiten` : ''}`;
+  };
+  drawFmts();
+  el.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.name === 'fmt') { fmt = t.value; setPref('fmt', fmt); drawFmts(); }
+    if (t.id === 'dl-sa') { dlSa = t.checked; setPref('dlSa', dlSa); drawFmts(); }
+    if (t.id === 'dl-ov') { dlOverview = t.checked; drawFmts(); }
+    if (t.dataset.dlp) { dlPieces = $$<HTMLInputElement>('[data-dlp]', el).filter((x) => x.checked).map((x) => x.dataset.dlp!); drawFmts(); }
+  });
   const applyZoom = () => { svg.style.width = `${zoom * 100}%`; };
   const redraw = () => { svg.innerHTML = planSvg(plan, { sa, highlight: sel ?? undefined }); markPartners(); };
   const markPartners = () => {
@@ -221,7 +248,7 @@ function renderCut(el: HTMLElement, def: PatternDef, d: Draft) {
       ${ps.length ? `<ul class="partners">${ps.map((s) => `<li class="${s.ok ? 'ok' : 'bad'}"><b>${esc(s.label)}</b><br>${cm(s.la)} cm ↔ ${cm(s.lb)} cm${s.ease ? ` (Mehrweite ${cm(s.ease)} cm gewollt)` : ''} ${s.ok ? '✓ passt' : '✗ Abweichung ' + cm(s.diff) + ' cm'}</li>`).join('')}</ul>` : '<p class="muted">Keine geprüfte Naht.</p>'}
       <button class="btn ghost sm" data-clear>Auswahl aufheben</button>`;
   };
-  el.addEventListener('click', (e) => {
+  el.onclick = (e) => {
     const t = e.target as Element;
     const g = t.closest('[data-piece]') as HTMLElement | null;
     if (g && svg.contains(g)) { info(g.dataset.piece!); return; }
@@ -230,13 +257,16 @@ function renderCut(el: HTMLElement, def: PatternDef, d: Draft) {
     if (b.dataset.pc) { info(b.dataset.pc); svg.querySelector(`[data-piece="${b.dataset.pc}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' }); }
     if (b.dataset.clear != null) { sel = null; redraw(); renderCut(el, def, d); }
     if (b.dataset.z != null) { const z = +b.dataset.z; zoom = z === 0 ? 1 : Math.max(1, Math.min(6, zoom * (z > 0 ? 1.5 : 1 / 1.5))); applyZoom(); }
-    if (b.id === 'pdf-a4' || b.id === 'pdf-a0') {
-      const f = b.id === 'pdf-a4' ? A4 : A0;
-      const r = buildPdf(def, d, f);
-      download(`nahtwerk-${def.nr}-${def.id}-${f.name}.pdf`, r.bytes, 'application/pdf');
-      toast(`PDF erstellt: ${r.pages} Seite(n) ${f.name}. Mit 100 % drucken!`);
+    if (b.id === 'dl-go') {
+      if (!dlPieces.length) { toast('Bitte mindestens ein Teil auswählen.'); return; }
+      const base = `nahtwerk-${def.nr}-${def.id}${dlSa ? '' : '-ohne-NZ'}`;
+      if (fmt === 'svg') { download(`${base}.svg`, planSvgFile(def, d, opts()), 'image/svg+xml'); toast('SVG erstellt – Maßstab 1:1 in Millimetern.'); return; }
+      const f = FORMATS.find((x) => x.id === fmt)!;
+      const r = buildPdf(def, d, f, opts());
+      download(`${base}-${f.id}.pdf`, r.bytes, 'application/pdf');
+      toast(`PDF erstellt: ${r.pages} Seite(n) ${f.name}. Mit 100 % / „Tatsächliche Größe“ drucken!`);
     }
-  });
+  };
   $<HTMLInputElement>('#sa', el).onchange = (e) => { sa = (e.target as HTMLInputElement).checked; setPref('sa', sa); redraw(); };
   void box;
 }
