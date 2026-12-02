@@ -31,7 +31,7 @@ export function renderProjector(root: HTMLElement, def: PatternDef) {
         <label class="field num"><span>Gemessen hab ich</span><span class="inp"><input id="pj-meas" type="number" inputmode="decimal" step="0.1" placeholder="z. B. 9,6"><em>cm</em></span></label>
         <button class="btn sm" id="pj-apply">Aus Messung korrigieren</button>
         <p class="small">Verschieben: ziehen oder Pfeiltasten. Maßstab: ${'<span id="pj-ppm"></span>'} px/mm.</p>
-        <button class="btn ghost sm" id="pj-calclose">Fertig</button>
+        <button class="btn sm" id="pj-calclose">Fertig</button>
       </div>
     </div>`;
   const svg = $<SVGSVGElement>('#pj-svg', root);

@@ -38,7 +38,7 @@ export function download(name: string, data: Uint8Array | string, type: string) 
 }
 
 export function levelBar(level: number) {
-  return `<span class="lvl" aria-label="Niveau ${level} von 3">${[1, 2, 3].map((i) => `<i class="${i <= level ? 'on' : ''}"></i>`).join('')}</span>`;
+  return `<span class="lvl" role="img" aria-label="Niveau ${level} von 3">${[1, 2, 3].map((i) => `<i class="${i <= level ? 'on' : ''}"></i>`).join('')}</span>`;
 }
 
 export const icon = {
