@@ -15,4 +15,8 @@ export const VARIANTS: Record<string, [string, Params][]> = {
     ['Gr. 60 weit, Taschen', { size: '60', chest: 1195, neck: 425, shoulder: 505, arm: 670, wrist: 205, height: 1905, fit: 'loose', pockets: 'patch' }],
     ['Gr. 52 lang', { size: '52', chest: 1035, neck: 395, shoulder: 470, arm: 645, wrist: 180, height: 1792, lenAdd: 120, sleeveAdd: 40 }],
   ],
+  rolltop: [
+    ['ohne Laptop, zwei Flaschen', { laptop: 'none', bottle: 'two', W: 260, D: 120, H: 380 }],
+    ['16 Zoll groß', { laptop: '16', bottle: 'none', W: 400, D: 200, H: 520, roll: 300 }],
+  ],
 };
