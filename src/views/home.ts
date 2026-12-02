@@ -1,0 +1,75 @@
+import { PATTERNS } from '../patterns';
+import { getParams, getDone, draftOf } from '../store';
+import { makePlan } from '../core/export';
+import { esc, levelBar, icon } from '../ui';
+import { techById } from '../data/techniques';
+import type { PatternDef } from '../core/pattern';
+
+export function miniPlan(def: PatternDef): string {
+  const d = draftOf(def, getParams(def));
+  const plan = makePlan(def, d, 900, false);
+  const f = (n: number) => Math.round(n);
+  let s = '';
+  for (const e of plan.entries) {
+    for (const p of e.prims) if (p.t === 'path' && (p.role === 'cut' || p.role === 'net' || p.role === 'grain' || p.role === 'fold')) {
+      s += `<path d="${p.pts.map((q, i) => (i ? 'L' : 'M') + f(q.x + e.dx) + ' ' + f(q.y + e.dy)).join('')}${p.closed ? 'Z' : ''}" class="r-${p.role}"/>`;
+    }
+  }
+  return `<svg viewBox="-20 -20 ${f(plan.w + 40)} ${f(plan.h + 40)}" class="mini" aria-hidden="true">${s}</svg>`;
+}
+
+export function renderHome(root: HTMLElement) {
+  const seen = new Set<string>();
+  const cards = PATTERNS.map((def) => {
+    const d = draftOf(def, getParams(def));
+    const done = getDone(def.id).length;
+    const pct = Math.round((done / d.steps.length) * 100);
+    const fresh = def.techniques.filter((t) => !seen.has(t));
+    fresh.forEach((t) => seen.add(t));
+    return `
+    <a class="card" href="#/muster/${def.id}">
+      <div class="card-head"><span class="nr">${def.nr}</span><span class="cat">${def.category}</span>${levelBar(def.level)}</div>
+      <div class="card-fig">${miniPlan(def)}</div>
+      <h3>${esc(def.title)}</h3>
+      <p>${esc(def.subtitle)}</p>
+      <dl class="specs"><div><dt>Niveau</dt><dd>${def.levelLabel}</dd></div><div><dt>Zeit</dt><dd>${def.hours}</dd></div><div><dt>Schritte</dt><dd>${d.steps.length}</dd></div></dl>
+      <p class="newtech"><strong>${fresh.length} neue Techniken:</strong> ${fresh.slice(0, 4).map((t) => techById(t)?.name ?? t).join(', ')}${fresh.length > 4 ? ' …' : ''}</p>
+      ${done ? `<div class="progress" aria-label="${pct} % erledigt"><i style="width:${pct}%"></i></div>` : ''}
+      <span class="go">${done ? 'Weiter nähen' : 'Öffnen'} ${icon.arrowR}</span>
+    </a>`;
+  }).join('');
+
+  root.innerHTML = `
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Schnitt · Zuschnitt · Anleitung · aus einer Quelle</p>
+      <h1>Näh dir deine Ausrüstung.<br><span>Auf den Millimeter.</span></h1>
+      <p class="lead">Nahtwerk konstruiert jeden Schnitt aus deinen Maßen – oder aus dem, was reinsoll. Jede Abbildung der Anleitung zeigt genau deine Teile in deiner Größe. Drucken, projizieren oder direkt am Tablet neben der Maschine nähen.</p>
+      <div class="hero-cta"><a class="btn" href="#/muster/werkzeugrolle">Mit Projekt 01 starten ${icon.arrowR}</a><a class="btn ghost" href="#/lernpfad">Lernpfad ansehen</a></div>
+      <ul class="facts">
+        <li><b>4</b> Muster, vom ersten Saum bis zum Rucksack</li>
+        <li><b>1:1</b> PDF für A4 und A0, Projektor-Modus</li>
+        <li><b>0</b> Konten, Cookies oder Tracking</li>
+      </ul>
+    </div>
+  </section>
+  <section class="wrap" aria-labelledby="h-muster">
+    <div class="sec-head"><h2 id="h-muster">Die Muster</h2><p>Vier Projekte, die aufeinander aufbauen. Jedes ist für sich vollständig.</p></div>
+    <div class="cards">${cards}</div>
+  </section>
+  <section class="wrap features" aria-labelledby="h-feat">
+    <div class="sec-head"><h2 id="h-feat">Was hier anders ist</h2></div>
+    <div class="feat-grid">
+      <article><h3>Bilder aus deiner Geometrie</h3><p>Die Schritt-Illustrationen werden aus deinen Schnittteilen gezeichnet. Andere Größe, andere Fächer, anderer Laptop – andere Bilder.</p></article>
+      <article><h3>„Was soll rein?“</h3><p>Werkzeug, Kulturbeutel-Inhalt, Laptop oder Flasche eintragen. Nahtwerk rechnet die Maße und passt den Schnitt an.</p></article>
+      <article><h3>Vom Flachen zum Produkt</h3><p>Eine Montage-Animation zeigt, wie aus den Teilen Schritt für Schritt das fertige Stück wird – berechnet, nicht gefilmt.</p></article>
+      <article><h3>Nahtpartner-Prüfung</h3><p>Tipp eine Kante an und sieh ihr Gegenstück samt Längenvergleich. Jede Naht wird bei jeder Änderung automatisch nachgemessen.</p></article>
+      <article><h3>Projektor & Werkstatt</h3><p>Schnitt per Beamer 1:1 auf den Stoff, kalibriert im Browser. Werkstatt-Modus mit großen Tasten, Sprachbefehlen und wachem Bildschirm.</p></article>
+      <article><h3>Fehler-Doktor</h3><p>Naht wellt sich? Reißverschluss schief? Problem wählen, Ursache und Lösung lesen – verlinkt mit den passenden Schritten.</p></article>
+    </div>
+  </section>
+  <section class="wrap honest">
+    <h2>Ehrlich gesagt</h2>
+    <p>Alle Schnitte sind konstruiert und automatisch geprüft (Nahtlängen, Nahtzugaben, Druckmaßstab). Am echten Stoff genäht wurden sie von uns <strong>nicht</strong>. Bei Kleidung gilt deshalb: erst ein Probeteil aus günstigem Stoff, dann der gute Stoff.</p>
+  </section>`;
+}

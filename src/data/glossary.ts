@@ -1,0 +1,56 @@
+// Glossar. Schlüssel werden klein geschrieben verglichen. In Texten: [[Begriff]] oder [[Begriff|Anzeige]].
+export interface Term { term: string; aliases?: string[]; def: string; tip?: string }
+
+export const GLOSSARY: Term[] = [
+  { term: 'Absteppen', aliases: ['abgesteppt', 'Steppnaht'], def: 'Sichtbare Naht auf der rechten Stoffseite, meist parallel zu einer Kante oder Naht. Hält Nahtzugaben flach und gibt den Werkstatt-Look.', tip: 'Längere Stiche (3–3,5 mm) und dickeres Garn wirken sauberer.' },
+  { term: 'Ärmelkugel', aliases: ['Armkugel'], def: 'Die gewölbte Oberkante des Ärmels, die in das Armloch genäht wird.' },
+  { term: 'Armloch', def: 'Die Öffnung am Vorder- und Rückenteil, in die der Ärmel eingesetzt wird.' },
+  { term: 'Beleg', aliases: ['angeschnittener Beleg'], def: 'Stoffstreifen, der eine offene Kante (z. B. vordere Kante) von innen verstärkt und sauber abschließt. „Angeschnitten“ heißt: Er hängt am Teil dran und wird nur umgeschlagen.' },
+  { term: 'Box-X-Naht', aliases: ['Box-X'], def: 'Ein genähtes Rechteck mit einem Kreuz darin. Die stärkste Art, Gurtband zu befestigen – Standard bei Rucksackträgern.', tip: 'Stichlänge 2,5–3 mm, Rechteck mindestens so groß wie die Gurtbreite.' },
+  { term: 'Boxecke', aliases: ['Boden abnähen', 'Ecken abnähen'], def: 'Eine Ecke wird so zusammengelegt, dass Seitennaht und Bodenmitte aufeinanderliegen, und quer abgenäht. So entsteht aus einem flachen Beutel ein Boden mit Tiefe.' },
+  { term: 'Bügeln', aliases: ['bügle', 'umbügeln'], def: 'Beim Nähen bedeutet Bügeln: Kanten und Nähte in Form bringen. Bügeleisen aufsetzen, drücken, anheben – nicht schieben, sonst verzieht sich der Stoff.' },
+  { term: 'Bügelschablone', def: 'Ein Pappstreifen mit Markierung (z. B. 15 mm). Du legst ihn beim Umbügeln an, damit der Umschlag überall gleich breit wird.' },
+  { term: 'Bruch', aliases: ['Stoffbruch', 'im Bruch'], def: 'Die Kante, an der der Stoff gefaltet liegt. Ein Teil „im Bruch“ wird an dieser Kante nicht geschnitten – aufgeklappt ist es doppelt so breit und symmetrisch.' },
+  { term: 'Einlage', aliases: ['Bügeleinlage', 'Vlieseline'], def: 'Versteifungsmaterial, das auf die linke Stoffseite gebügelt wird. Die Klebeseite fühlt sich rau an bzw. glänzt leicht.', tip: 'Immer ein Backpapier oder Tuch zwischen Bügeleisen und Einlage legen.' },
+  { term: 'Einfassen', aliases: ['Einfassband', 'einfassen'], def: 'Eine offene Kante wird mit einem gefalteten Band umschlossen und festgenäht. Sauberer Abschluss für innenliegende Nähte, z. B. im Rucksack.' },
+  { term: 'Fadenlauf', def: 'Die Richtung der Längsfäden im Gewebe, parallel zur Webkante. Der Pfeil auf dem Schnittteil muss parallel zur Webkante liegen, sonst verzieht sich das Teil.' },
+  { term: 'Falte', aliases: ['Falten'], def: 'Stoff wird auf sich selbst gelegt und festgenäht. Bei der Werkzeugrolle entsteht dadurch unten Platz für dickere Werkzeuge.' },
+  { term: 'Gegengleich', aliases: ['gegengleich'], def: 'Zwei Teile, die spiegelbildlich sein müssen (linke und rechte Seite). Entweder Stoff doppelt legen oder das Schnittteil beim zweiten Mal umdrehen.' },
+  { term: 'Heften', aliases: ['heften', 'festheften'], def: 'Vorläufiges Festnähen mit langen Stichen (4–5 mm), innerhalb der Nahtzugabe. Ersetzt Stecknadeln und verhindert Verrutschen.' },
+  { term: 'Kantenlineal', def: 'Metallführung, die an das Nähfüßchen gesteckt wird und an der Stoffkante entlangläuft. Hilft, gleichmäßigen Abstand zu halten.' },
+  { term: 'Kappnaht', aliases: ['falsche Kappnaht'], def: 'Robuste Naht, bei der die Nahtzugaben umgelegt und abgesteppt werden. Typisch für Jeans und Arbeitskleidung. Die „falsche“ Variante: versäubern, zur Seite legen, absteppen – einfacher und fast genauso stabil.' },
+  { term: 'Knips', aliases: ['Knipse', 'knipsen', 'einknipsen', 'Passzeichen'], def: 'Kurzer Einschnitt (max. 5 mm) in die Nahtzugabe. Zeigt dir, welche Punkte zweier Teile aufeinandergehören. Doppelknips = zwei Einschnitte nebeneinander.' },
+  { term: 'Knopfloch', def: 'Eingefasster Schlitz für den Knopf. Die meisten Maschinen nähen es automatisch; danach wird es mit dem Pfeiltrenner aufgeschnitten.', tip: 'Eine Stecknadel quer am Ende des Knopflochs verhindert, dass du zu weit schneidest.' },
+  { term: 'Kragensteg', def: 'Der untere Teil eines zweiteiligen Hemdkragens. Beim Overshirt hier nicht nötig – wir nähen einen einteiligen Kragen.' },
+  { term: 'Linke Stoffseite', aliases: ['linke Seite', 'links'], def: 'Die Rückseite des Stoffs, die später innen liegt. In den Abbildungen immer hell und schraffiert.' },
+  { term: 'Mehrweite', def: 'Gewollter Längenunterschied zweier Nahtkanten, z. B. Ärmelkugel etwas länger als das Armloch. Wird beim Nähen gleichmäßig eingehalten.' },
+  { term: 'Nahtzugabe', aliases: ['NZ'], def: 'Der Stoffstreifen zwischen Schnittkante und Nählinie. In unseren Schnitten ist sie enthalten: Du schneidest an der äußeren Linie und nähst mit dem angegebenen Abstand zur Kante.' },
+  { term: 'Passe', def: 'Querliegendes Teil über den Schultern im Rücken. Typisch für Hemden und Workwear, verstärkt die Schulterpartie.' },
+  { term: 'Rechte Stoffseite', aliases: ['rechte Seite', 'rechts'], def: 'Die schöne Außenseite des Stoffs. In den Abbildungen immer kräftig gefärbt.' },
+  { term: 'Rechts auf rechts', aliases: ['rechts auf rechts legen'], def: 'Zwei Teile werden mit den schönen (rechten) Seiten zueinander gelegt. Nach dem Nähen und Aufklappen bzw. Wenden liegt die Naht innen.' },
+  { term: 'Reißverschlussfuß', def: 'Schmales Nähfüßchen, das nur auf einer Seite der Nadel sitzt. Damit nähst du dicht an der Zahnreihe entlang.' },
+  { term: 'Saum', aliases: ['doppelt umgeschlagener Saum', 'säumen'], def: 'Abschluss einer Kante durch Umschlagen und Absteppen. Doppelt umgeschlagen: Die Schnittkante wird zweimal umgelegt und verschwindet komplett im Umschlag.' },
+  { term: 'Schrägband', aliases: ['Schrägstreifen'], def: 'Stoffstreifen, im 45°-Winkel zum Fadenlauf geschnitten. Er ist dehnbar und legt sich um Rundungen.' },
+  { term: 'Stichlänge', def: 'Abstand zwischen zwei Einstichen der Nadel, an der Maschine in mm einstellbar. Normal: 2,5–3 mm. Absteppen: 3–3,5 mm. Heften: 4–5 mm.' },
+  { term: 'Stoffklammern', aliases: ['Klammern'], def: 'Kleine Klemmen statt Stecknadeln. Ideal für dicke oder beschichtete Stoffe, in die keine Löcher sollen.' },
+  { term: 'Verriegeln', aliases: ['verriegeln', 'verriegele', 'Riegel'], def: 'Am Anfang und Ende einer Naht 3–4 Stiche vor- und zurücknähen (Rückwärtstaste). So kann sich die Naht nicht auflösen.' },
+  { term: 'Versäubern', aliases: ['versäubert'], def: 'Offene Schnittkanten mit Zickzackstich oder Overlock umnähen, damit sie nicht ausfransen.', tip: 'Zickzack: Breite 4–5 mm, Länge 1,5–2 mm, rechte Nadelposition knapp über die Kante.' },
+  { term: 'Wendeöffnung', def: 'Ein Stück Naht, das du bewusst offen lässt, um das Teil auf die rechte Seite zu ziehen. Wird danach zugenäht.' },
+  { term: 'Zickzackstich', def: 'Stich, der abwechselnd nach links und rechts sticht. Zum Versäubern von Kanten.' },
+  { term: 'Webkante', def: 'Die feste, nicht ausfransende Längskante des Stoffs vom Webstuhl. Liegt parallel zum Fadenlauf; wird nicht mitverwendet.' },
+  { term: 'Unterfaden', def: 'Der Faden aus der Spule unter der Stichplatte. Ist er falsch eingelegt, bilden sich Schlaufen auf der Unterseite.' },
+  { term: 'Fadenspannung', aliases: ['Oberfadenspannung'], def: 'Einstellung, wie stark der Oberfaden gebremst wird. Richtig eingestellt verschlingen sich Ober- und Unterfaden mitten im Stoff.' },
+  { term: 'Untertritt', aliases: ['Übertritt'], def: 'Bei Knopfleisten der Teil, der unter bzw. über die vordere Mitte hinausragt, damit sich die Leisten überlappen können.' },
+  { term: 'Vordere Mitte', aliases: ['VM'], def: 'Die senkrechte Mittellinie des Körpers vorn. Knöpfe sitzen bei Hemden genau auf der vorderen Mitte.' },
+  { term: 'Hintere Mitte', aliases: ['HM'], def: 'Die senkrechte Mittellinie des Rückens. Meist liegt sie im Stoffbruch.' },
+  { term: 'Gurtband', def: 'Festes, gewebtes Band aus Polyester oder Nylon, z. B. 25 oder 38 mm breit. Für Träger, Schlaufen und Verschlüsse.', tip: 'Schnittkanten mit einem Feuerzeug kurz anschmelzen (Polyester/Nylon), dann franst nichts aus.' },
+  { term: 'Leiterschnalle', def: 'Schnalle mit Querstegen, durch die Gurtband gefädelt wird. Damit lässt sich die Länge verstellen.' },
+  { term: 'Steckschnalle', aliases: ['Klickschnalle'], def: 'Zweiteilige Schnalle zum Einklicken (Stecker und Buchse).' },
+  { term: 'Einhalten', aliases: ['einhalten'], def: 'Eine etwas längere Kante beim Nähen gleichmäßig auf eine kürzere verteilen, ohne Falten zu bilden.' },
+  { term: 'Zurückschneiden', aliases: ['Ecken zurückschneiden'], def: 'Nahtzugaben in Ecken oder Rundungen kürzen bzw. einschneiden, damit sie nach dem Wenden flach liegen.' },
+];
+
+const index = new Map<string, Term>();
+for (const t of GLOSSARY) { index.set(t.term.toLowerCase(), t); for (const a of t.aliases ?? []) index.set(a.toLowerCase(), t); }
+export const findTerm = (k: string) => index.get(k.toLowerCase().trim());
+export const termSlug = (t: Term) => t.term.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-');
