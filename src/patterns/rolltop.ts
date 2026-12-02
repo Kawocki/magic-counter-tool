@@ -504,7 +504,7 @@ export const rolltop: PatternDef = {
       let H = V / (W * D - (4 - Math.PI) * r * r);
       if (H > 520) { D = Math.min(220, V / (520 * W)); H = V / (W * D - (4 - Math.PI) * r * r); }
       if (H < 300) H = 300;
-      W = r5(W); D = r5(D); H = r5(H);
+      W = Math.ceil(W / 5) * 5; D = r5(D); H = r5(H);
       const params = { ...p, W, D, H, laptop: String(input.laptop), bottle: String(input.bottle) };
       const dd = packDims(params);
       return {
