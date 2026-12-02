@@ -41,6 +41,7 @@ export function renderPattern(root: HTMLElement, def: PatternDef, tab: string) {
   </section>
   <section class="wrap tab-body" id="tab"></section>`;
   $$('.tabs a', root).forEach((a) => a.addEventListener('click', () => sessionStorage.setItem('nw.keepScroll', '1')));
+  $('.tabs a[aria-current]', root)?.scrollIntoView({ inline: 'center', block: 'nearest' });
   const el = $('#tab', root);
   const refreshHead = () => {
     d = draftOf(def, p);
@@ -62,7 +63,7 @@ function paramInput(s: ParamSpec, v: unknown): string {
   const id = 'p-' + s.key;
   const help = s.help ? `<small class="help">${esc(s.help)}</small>` : '';
   if (s.type === 'bool') return `<label class="sw-field"><input type="checkbox" id="${id}" data-k="${s.key}" ${v === true || v === 'true' ? 'checked' : ''}><span>${esc(s.label)}</span></label>${help}`;
-  if (s.type === 'color') return `<fieldset class="swatches"><legend>${esc(s.label)}</legend>${(s.options ?? []).map((o) => `<label title="${esc(o.label)}"><input type="radio" name="${id}" data-k="${s.key}" value="${o.value}" ${o.value === v ? 'checked' : ''}><span class="swc" style="${o.swatch ? `background:${o.swatch}` : 'background:repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)'}"></span><span class="sr">${esc(o.label)}</span></label>`).join('')}</fieldset>`;
+  if (s.type === 'color') return `<fieldset class="swatches"><legend>${esc(s.label)}</legend>${(s.options ?? []).map((o) => `<label title="${esc(o.label)}"><input type="radio" name="${id}" data-k="${s.key}" value="${o.value}" ${o.value === v ? 'checked' : ''}><span class="swc" style="${o.swatch ? `background:${o.swatch}` : 'background:repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)'}"></span><span class="sr">${esc(o.label)}</span></label>`).join('')}<span class="sw-name" aria-hidden="true">${esc((s.options ?? []).find((o) => o.value === v)?.label ?? '')}</span></fieldset>`;
   if (s.type === 'select') return `<label class="field"><span>${esc(s.label)}</span><select id="${id}" data-k="${s.key}">${(s.options ?? []).map((o) => `<option value="${o.value}" ${o.value === String(v) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>${help}`;
   const unit = s.unit ?? 'cm';
   const k = unit === 'cm' ? 10 : 1;
@@ -76,7 +77,7 @@ function needsEditor(f: NeedField, v: unknown): string {
     const cols = f.columns ?? [];
     return `<div class="needs-list" data-need="${f.key}">
       <div class="nl-head">${cols.map((c) => `<span>${esc(c.label)}${c.unit ? ` <em>${c.unit}</em>` : ''}</span>`).join('')}<span></span></div>
-      ${rows.map((r, i) => `<div class="nl-row">${cols.map((c) => `<input aria-label="${esc(c.label)} Zeile ${i + 1}" type="${c.type === 'number' ? 'number' : 'text'}" ${c.type === 'number' ? 'inputmode="decimal" min="0"' : ''} data-r="${i}" data-c="${c.key}" value="${esc(r[c.key] == null ? '' : String(r[c.key]))}">`).join('')}<button class="x" data-del="${i}" aria-label="Zeile ${i + 1} entfernen">${icon.close}</button></div>`).join('')}
+      ${rows.map((r, i) => `<div class="nl-row">${cols.map((c) => `<label class="nl-cell"><small>${esc(c.label)}${c.unit ? ' ' + c.unit : ''}</small><input aria-label="${esc(c.label)} Zeile ${i + 1}" type="${c.type === 'number' ? 'number' : 'text'}" ${c.type === 'number' ? 'inputmode="decimal" min="0"' : ''} data-r="${i}" data-c="${c.key}" value="${esc(r[c.key] == null ? '' : String(r[c.key]))}"></label>`).join('')}<button class="x" data-del="${i}" aria-label="Zeile ${i + 1} entfernen">${icon.close}</button></div>`).join('')}
       <button class="btn ghost sm" data-add="${f.key}">+ Zeile</button></div>`;
   }
   if (f.type === 'select') return `<label class="field"><span>${esc(f.label)}</span><select data-need="${f.key}">${(f.options ?? []).map((o) => `<option value="${o.value}" ${o.value === String(v) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>${f.help ? `<small class="help">${esc(f.help)}</small>` : ''}`;

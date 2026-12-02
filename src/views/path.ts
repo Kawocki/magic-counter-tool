@@ -17,6 +17,7 @@ export function techProgress() {
 export function renderPath(root: HTMLElement) {
   const prog = techProgress();
   const seen = new Set<string>();
+  let nextMarked = false;
   const stations = PATTERNS.map((def, i) => {
     const d = draftOf(def, getParams(def));
     const done = getDone(def.id).length;
@@ -26,12 +27,14 @@ export function renderPath(root: HTMLElement) {
     const prev = PATTERNS[i - 1];
     const prevPct = prev ? getDone(prev.id).length / draftOf(prev, getParams(prev)).steps.length : 1;
     const state = pct === 100 ? 'fertig' : pct > 0 ? 'in Arbeit' : prevPct >= 0.8 ? 'bereit' : 'empfohlen nach ' + (prev?.nr ?? '');
-    return `<li class="station ${pct === 100 ? 'done' : pct > 0 ? 'active' : ''}">
+    const isNext = pct === 0 && prevPct >= 0.8 && !nextMarked;
+    if (isNext) nextMarked = true;
+    return `<li class="station ${pct === 100 ? 'done' : pct > 0 ? 'active' : isNext ? 'next' : ''}">
       <div class="st-nr">${def.nr}</div>
       <div class="st-body">
         <h3><a href="#/muster/${def.id}">${esc(def.title)}</a> ${levelBar(def.level)}</h3>
         <p class="muted">${esc(def.levelLabel)} · ${def.hours} · Status: <b>${state}</b></p>
-        <div class="progress"><i style="width:${pct}%"></i></div>
+        ${pct ? `<div class="progress"><i style="width:${pct}%"></i></div>` : `<p class="small muted">0 von ${d.steps.length} Schritten erledigt</p>`}
         <p class="small">Neu in diesem Projekt: ${fresh.map((t) => esc(TECHNIQUES.find((x) => x.id === t)?.name ?? t)).join(' · ')}</p>
       </div></li>`;
   }).join('');

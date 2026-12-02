@@ -361,7 +361,6 @@ function mockup(p: Params): string {
   const pp = (a: P[]) => a.map((q) => `${f1(q.x)},${f1(q.y)}`).join(' ');
   const vw = L + 2 * ox + dx + flare, vh = oy + H + 70;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(vw)} ${f1(vh)}" class="mockup" role="img" aria-label="Kulturbeutel"><defs>${weaveDefs(id + 'a', col)}${weaveDefs(id + 'c', con)}<linearGradient id="${id}g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>`;
-  s += `<ellipse cx="${f1(ox + L / 2 + dx / 2)}" cy="${f1(oy + H + dy / 2 + 6)}" rx="${f1(L * 0.62 + dx / 2)}" ry="${f1(Math.abs(dy) * 0.9 + 10)}" fill="#000" opacity=".12"/>`;
   // rechte Stirnseite
   s += `<polygon points="${pp([F1, B1, Zr])}" fill="${shade(col, -0.25)}" stroke="${shade(col, -0.6)}" stroke-width="1.5"/>`;
   const Rb2 = lp(Zr, B1, tB);
@@ -369,7 +368,7 @@ function mockup(p: Params): string {
   // Front
   s += `<polygon points="${pp([Zl, Zr, F1, F0])}" fill="url(#${id}a)" stroke="${shade(col, -0.6)}" stroke-width="1.5"/>`;
   s += `<polygon points="${pp([Lb, Rb, F1, F0])}" fill="url(#${id}c)" stroke="${shade(con, -0.6)}" stroke-width="1.5"/>`;
-  s += `<polygon points="${pp([Zl, Zr, F1, F0])}" fill="url(#${id}g)"/>`;
+  s += ``;
   const Lb2 = lp(Lb, F0, 0.04), Rb3 = lp(Rb, F1, 0.04);
   s += `<line x1="${f1(Lb2.x + 4)}" y1="${f1(Lb2.y)}" x2="${f1(Rb3.x - 4)}" y2="${f1(Rb3.y)}" stroke="${thr}" stroke-width="1.4" stroke-dasharray="5 3"/>`;
   // Reißverschluss
@@ -379,8 +378,9 @@ function mockup(p: Params): string {
   const zp = lp(Zl, Zr, 0.72);
   s += `<rect x="${f1(zp.x - 9)}" y="${f1(zp.y - 6)}" width="18" height="12" rx="2" fill="${hw.base}" stroke="#000"/><rect x="${f1(zp.x - 4)}" y="${f1(zp.y + 4)}" width="8" height="30" rx="3" fill="${hw.base}" stroke="#000"/><rect x="${f1(zp.x - 2)}" y="${f1(zp.y + 8)}" width="2" height="18" fill="${hw.hi}"/>`;
   if (bool(p, 'loop')) {
-    const a = lp(Zr, B1, 0.25);
-    s += `<path d="M${f1(a.x - 4)} ${f1(a.y)}c40 -10 52 26 18 40" fill="none" stroke="#1F2022" stroke-width="12" stroke-linecap="round"/>`;
+    // flache Gurtbandschlaufe, aus der Seitennaht herausstehend
+    const a = lp(Zr, F1, 0.3), b = lp(Zr, F1, 0.48);
+    s += `<polygon points="${pp([a, b, pt(b.x + 26, b.y - 4), pt(a.x + 26, a.y - 4)])}" fill="#1F2022" stroke="#000"/>`;
   }
   s += `<text x="${f1(vw / 2)}" y="${f1(vh - 12)}" text-anchor="middle" font-size="18" font-family="Archivo Narrow, sans-serif" fill="#555">${de(L / 10)} × ${de(W / 10)} × ${de(H / 10)} cm</text>`;
   void k;

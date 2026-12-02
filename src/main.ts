@@ -31,7 +31,7 @@ function header() {
       <nav class="nav" aria-label="Hauptnavigation">
         <a href="#/" data-nav="home">Muster</a>
         <a href="#/lernpfad" data-nav="lernpfad">Lernpfad</a>
-        <a href="#/doktor" data-nav="doktor">Fehler-Doktor</a>
+        <a href="#/doktor" data-nav="doktor"><span class="l">Fehler-Doktor</span><span class="s">Doktor</span></a>
         <a href="#/glossar" data-nav="glossar">Glossar</a>
       </nav>
     </div>`;

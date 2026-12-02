@@ -179,7 +179,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     s.piece('outer', 'rs', W / 2, H / 2);
     s.piece('inner', 'rs', W * 1.5 + 60, H / 2);
     s.piece('strip', 'rs', W + 30, H + 60 + hp / 2);
-    s.label(pt(W / 2, -20), 'Außenteil'); s.label(pt(W * 1.5 + 60, -20), 'Innenteil'); s.label(pt(W + 30, H + 30), 'Taschenstreifen');
+    s.label(pt(W / 2, -20), 'Außenteil'); s.label(pt(W * 1.5 + 60, -20), 'Innenteil'); s.label(pt(W + 30, H + 60 + hp + 34), 'Taschenstreifen');
     steps.push({
       id: 'cut', title: 'Teile zuschneiden und markieren', tech: ['zuschnitt', 'knipsen'],
       goal: 'Drei Stoffteile liegen fertig vor dir, alle Knipse sind eingeschnitten.',

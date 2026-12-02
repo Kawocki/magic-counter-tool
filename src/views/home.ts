@@ -4,6 +4,7 @@ import { makePlan } from '../core/export';
 import { esc, levelBar, icon } from '../ui';
 import { techById } from '../data/techniques';
 import type { PatternDef } from '../core/pattern';
+import { renderScene } from '../core/illus';
 
 export function miniPlan(def: PatternDef): string {
   const d = draftOf(def, getParams(def));
@@ -33,12 +34,19 @@ export function renderHome(root: HTMLElement) {
       <h3>${esc(def.title)}</h3>
       <p>${esc(def.subtitle)}</p>
       <dl class="specs"><div><dt>Niveau</dt><dd>${def.levelLabel}</dd></div><div><dt>Zeit</dt><dd>${def.hours}</dd></div><div><dt>Schritte</dt><dd>${d.steps.length}</dd></div></dl>
-      <p class="newtech"><strong>${fresh.length} neue Techniken:</strong> ${fresh.slice(0, 4).map((t) => techById(t)?.name ?? t).join(', ')}${fresh.length > 4 ? ' …' : ''}</p>
+      <p class="newtech"><b>${fresh.length} neue Techniken</b>${fresh.slice(0, 4).map((t) => `<span>${esc(techById(t)?.name ?? t)}</span>`).join('')}${fresh.length > 4 ? `<span>+${fresh.length - 4}</span>` : ''}</p>
       ${done ? `<div class="progress" aria-label="${pct} % erledigt"><i style="width:${pct}%"></i></div>` : ''}
       <span class="go">${done ? 'Weiter nähen' : 'Öffnen'} ${icon.arrowR}</span>
     </a>`;
   }).join('');
 
+  const roll = PATTERNS[0];
+  const heroDraft = draftOf(roll, getParams(roll));
+  const heroStep = heroDraft.steps.find((x) => x.id === 'channels') ?? heroDraft.steps[0];
+  const heroFig = renderScene(heroStep.scene, heroDraft.pieces, { title: heroStep.title });
+  const toolsN = (JSON.parse(String(getParams(roll).tools)) as unknown[]).length;
+  const stepsN = heroDraft.steps.length;
+  const seamsN = PATTERNS.reduce((n, d) => n + draftOf(d, getParams(d)).seams.length, 0);
   root.innerHTML = `
   <section class="hero">
     <div class="wrap hero-in">
@@ -47,10 +55,11 @@ export function renderHome(root: HTMLElement) {
       <p class="lead">Nahtwerk konstruiert jeden Schnitt aus deinen Maßen – oder aus dem, was reinsoll. Jede Abbildung der Anleitung zeigt genau deine Teile in deiner Größe. Drucken, projizieren oder direkt am Tablet neben der Maschine nähen.</p>
       <div class="hero-cta"><a class="btn" href="#/muster/werkzeugrolle">Mit Projekt 01 starten ${icon.arrowR}</a><a class="btn ghost" href="#/lernpfad">Lernpfad ansehen</a></div>
       <ul class="facts">
-        <li><b>4</b> Muster, vom ersten Saum bis zum Rucksack</li>
-        <li><b>1:1</b> PDF für A4 und A0, Projektor-Modus</li>
-        <li><b>0</b> Konten, Cookies oder Tracking</li>
+        <li><b>${toolsN} → 1 → ${stepsN}</b>Werkzeuge → ein Schnitt → Schritte (Projekt 01)</li>
+        <li><b>1:1</b>PDF für A4 und A0 oder per Beamer direkt auf den Stoff</li>
+        <li><b>${seamsN}</b>Nahtlängen, bei jeder Änderung nachgemessen</li>
       </ul>
+      <figure class="hero-fig">${heroFig}<figcaption>Schritt „Fächer abnähen“ der Werkzeugrolle – gezeichnet aus dem aktuellen Schnitt (${esc(heroDraft.sizeLabel)}). Ändere die Werkzeuge, und dieses Bild ändert sich mit.</figcaption></figure>
     </div>
   </section>
   <section class="wrap" aria-labelledby="h-muster">

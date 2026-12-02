@@ -433,9 +433,8 @@ function mockup(p: Params): string {
   const side = [F(W, 0), F(W + dx, dy), F(W + dx, H + dy), F(W, H)];
   const vw = W + dx + 2 * ox + 380, vh = oy + H + 80;
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${f1(vw)} ${f1(vh)}" class="mockup" role="img" aria-label="Rolltop-Rucksack, vorn und Rücken"><defs>${weaveDefs(id + 'a', col)}${weaveDefs(id + 'c', con)}<linearGradient id="${id}g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs>`;
-  s += `<ellipse cx="${f1(ox + W / 2 + dx / 2)}" cy="${f1(oy + H + dy / 2 + 8)}" rx="${f1(W * 0.6 + dx / 2)}" ry="${f1(-dy + 14)}" fill="#000" opacity=".12"/>`;
   s += `<polygon points="${pp(side)}" fill="${shade(col, -0.28)}" stroke="${shade(col, -0.6)}" stroke-width="2"/>`;
-  s += `<polygon points="${pp(front)}" fill="url(#${id}a)" stroke="${shade(col, -0.6)}" stroke-width="2"/><polygon points="${pp(front)}" fill="url(#${id}g)"/>`;
+  s += `<polygon points="${pp(front)}" fill="url(#${id}a)" stroke="${shade(col, -0.6)}" stroke-width="2"/>`;
   // Bodenkante (Kontrast)
   s += `<polygon points="${pp([F(0, H - 8), F(W, H - 8), F(W, H), F(0, H)])}" fill="${con}"/><polygon points="${pp([F(W, H - 8), F(W + dx, H - 8 + dy), F(W + dx, H + dy), F(W, H)])}" fill="${shade(con, -0.3)}"/>`;
   // Rolle
