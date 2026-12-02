@@ -62,3 +62,15 @@ for (const def of PATTERNS) {
     }
   });
 }
+
+describe('Plausibilität von Gurtbändern und Kurzwaren', () => {
+  for (const def of PATTERNS) {
+    it(`${def.title}: Gurtband-/Kurzwarenlängen zwischen 5 cm und 2,5 m`, () => {
+      const d = def.build(def.defaults);
+      for (const pc of d.pieces) if (pc.notion) {
+        expect(pc.notion.length, `${pc.name}`).toBeGreaterThanOrEqual(50);
+        expect(pc.notion.length, `${pc.name}`).toBeLessThanOrEqual(2500);
+      }
+    });
+  }
+});

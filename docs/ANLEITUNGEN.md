@@ -698,25 +698,25 @@ Der schnellste Weg zur eigenen Outdoor-Ausrüstung: ein Schlauch, ein Kreis, ein
 
 ### Schritt 1: Zuschneiden und Gurtband versiegeln
 - **Ziel:** Alle Teile liegen bereit, die Knipse sind gesetzt, nichts franst.
-- **Handlung:** Schneide den Mantel und den runden Boden zu, Fadenlauf parallel zur Webkante. Setze alle [[Knips|Knipse]] (5 mm). Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
+- **Handlung:** Schneide den Mantel und den runden Boden zu, Fadenlauf parallel zur Webkante. Setze die [[Knips|Knipse]] (5 mm): unten drei im Abstand eines Viertel-Umfangs – die spätere Längsnaht wird der vierte. Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
 - **So sieht es richtig aus:** Der Mantel ist ein Rechteck mit Knipsen oben und unten. Gurtbandenden sind glatt und hart.
 - **Typischer Fehler:** Mantel zu schmal geschnitten – der Boden passt nicht. – **Vermeiden:** Kontrollquadrat im Ausdruck nachmessen und an der durchgezogenen Linie schneiden.
 
-### Schritt 2: Verschlussgurte anheften
-- **Ziel:** An der Rollkante sitzen Stecker und Buchse genau gegenüber.
-- **Handlung:** Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege sie auf die rechte Seite des Mantels an die Knipse der Oberkante: offene Gurtenden bündig mit der Kante, Schnalle zeigt vom Stoff weg nach außen. 5 mm von der Kante festnähen.
-- **Stich:** Geradstich 3 mm, zweimal hin und zurück
-- **Nahtzugabe:** 5 mm
-- **So sieht es richtig aus:** Stecker links, Buchse rechts – im Abstand eines halben Umfangs.
-- **Typischer Fehler:** Gurt zeigt nach innen und verschwindet im Saum. – **Vermeiden:** Die Schnalle muss über die Kante hinausstehen, bevor du den Saum umschlägst.
-
-### Schritt 3: Rollkante säumen
+### Schritt 2: Rollkante säumen
 - **Ziel:** Feste Kanten, um die sich der Stoff sauber rollen lässt.
-- **Handlung:** Schlage die Oberkante 20 mm und noch einmal 20 mm zur linken Seite um. Die Gurte stehen dabei nach außen. Steppe 17 mm von der Kante ab.
+- **Handlung:** Schlage die Oberkante 20 mm und noch einmal 20 mm zur linken Seite um und steppe 17 mm von der Kante ab.
 - **Stich:** Geradstich 3,5 mm
 - **Nahtzugabe:** 2 × 20 mm
-- **So sieht es richtig aus:** Der Saum ist gleichmäßig breit, die Gurte sind im Saum gefasst und stehen über die Kante.
+- **So sieht es richtig aus:** Der Saum ist gleichmäßig breit und liegt flach.
 - **Typischer Fehler:** Saum wellt sich. – **Vermeiden:** Mit Klammern alle 6 cm fixieren, bei Synthetik nur mit dem Fingernagel falzen statt heiß zu bügeln.
+
+### Schritt 3: Verschlussgurte auf den Saum nähen
+- **Ziel:** An der Rollkante sitzen Stecker und Buchse genau gegenüber und halten Zug aus.
+- **Handlung:** Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege es senkrecht auf die rechte Seite des fertigen Saums, mittig über einen Knips: die offenen Enden 3 cm tief auf dem Saum, die Schnalle steht über die Kante hinaus. Nähe die 3 cm mit einer [[Box-X-Naht]] durch alle Saumlagen fest.
+- **Stich:** Geradstich 3 mm, Box-X 2 × 2,5 cm
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Stecker links, Buchse rechts – im Abstand eines halben Umfangs.
+- **Typischer Fehler:** Box-X reißt aus. – **Vermeiden:** Immer durch alle Saumlagen nähen und Anfang und Ende verriegeln.
 
 ### Schritt 4: Mantel zum Schlauch schließen
 - **Ziel:** Aus dem Rechteck wird ein Schlauch.
@@ -736,7 +736,7 @@ Der schnellste Weg zur eigenen Outdoor-Ausrüstung: ein Schlauch, ein Kreis, ein
 
 ### Schritt 6: Wenden und testen
 - **Ziel:** Dein Teil ist fertig und dicht verschließbar.
-- **Handlung:** Wende den Schlauch auf rechts. Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen. Rolle sie mindestens dreimal ein und schließe die Schnalle.
+- **Handlung:** Wasserdicht: Streiche jetzt, solange der Sack noch auf links ist, Längs- und Bodennaht innen mit Nahtdichtmittel und lass es laut Packung trocknen. Wende den Schlauch auf rechts. Pack ihn. Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen, rolle mindestens dreimal ein und schließe die Schnalle.
 - **So sieht es richtig aus:** Gefüllt und geschlossen hält der Verschluss auch kopfüber.
 - **Typischer Fehler:** Verschluss geht unter Last auf. – **Vermeiden:** Eng und mindestens dreimal rollen; die Schnalle nicht über eine halbe Rolle schließen.
 
@@ -777,29 +777,29 @@ Fahrrad-Projekt Nummer eins: Schlafsack oder Jacke an den Lenker, wasserdicht, o
 
 ### Schritt 1: Zuschneiden und Gurtband versiegeln
 - **Ziel:** Alle Teile liegen bereit, die Knipse sind gesetzt, nichts franst.
-- **Handlung:** Schneide den Mantel zu, Fadenlauf parallel zur Webkante. Setze alle [[Knips|Knipse]] (5 mm). Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
+- **Handlung:** Schneide den Mantel zu, Fadenlauf parallel zur Webkante. Setze die [[Knips|Knipse]] (5 mm). Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
 - **So sieht es richtig aus:** Der Mantel ist ein Rechteck mit Knipsen oben und unten. Gurtbandenden sind glatt und hart.
-- **Typischer Fehler:** Mantel zu schmal geschnitten – der Boden passt nicht. – **Vermeiden:** Kontrollquadrat im Ausdruck nachmessen und an der durchgezogenen Linie schneiden.
+- **Typischer Fehler:** Mantel zu schmal – die Rolle wird zu dünn, die Säume treffen sich nicht. – **Vermeiden:** Kontrollquadrat im Ausdruck nachmessen und an der durchgezogenen Linie schneiden.
 
-### Schritt 2: Verschlussgurte anheften
-- **Ziel:** An der Rollkante sitzen Stecker und Buchse genau gegenüber.
-- **Handlung:** Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege sie auf die rechte Seite des Mantels an die Knipse der Oberkante (und genauso an der Unterkante): offene Gurtenden bündig mit der Kante, Schnalle zeigt vom Stoff weg nach außen. 5 mm von der Kante festnähen.
-- **Stich:** Geradstich 3 mm, zweimal hin und zurück
-- **Nahtzugabe:** 5 mm
-- **So sieht es richtig aus:** Stecker links, Buchse rechts – im Abstand eines halben Umfangs.
-- **Typischer Fehler:** Gurt zeigt nach innen und verschwindet im Saum. – **Vermeiden:** Die Schnalle muss über die Kante hinausstehen, bevor du den Saum umschlägst.
-
-### Schritt 3: Beide Rollkanten säumen
+### Schritt 2: Beide Rollkanten säumen
 - **Ziel:** Feste Kanten, um die sich der Stoff sauber rollen lässt.
-- **Handlung:** Schlage die Oberkante und die Unterkante 20 mm und noch einmal 20 mm zur linken Seite um. Die Gurte stehen dabei nach außen. Steppe 17 mm von der Kante ab.
+- **Handlung:** Schlage die Oberkante und die Unterkante 20 mm und noch einmal 20 mm zur linken Seite um und steppe 17 mm von der Kante ab.
 - **Stich:** Geradstich 3,5 mm
 - **Nahtzugabe:** 2 × 20 mm
-- **So sieht es richtig aus:** Der Saum ist gleichmäßig breit, die Gurte sind im Saum gefasst und stehen über die Kante.
+- **So sieht es richtig aus:** Der Saum ist gleichmäßig breit und liegt flach.
 - **Typischer Fehler:** Saum wellt sich. – **Vermeiden:** Mit Klammern alle 6 cm fixieren, bei Synthetik nur mit dem Fingernagel falzen statt heiß zu bügeln.
+
+### Schritt 3: Verschlussgurte auf den Saum nähen
+- **Ziel:** An der Rollkante sitzen Stecker und Buchse genau gegenüber und halten Zug aus.
+- **Handlung:** Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege es senkrecht auf die rechte Seite des fertigen Saums, mittig über einen Knips: die offenen Enden 3 cm tief auf dem Saum, die Schnalle steht über die Kante hinaus. Nähe die 3 cm mit einer [[Box-X-Naht]] durch alle Saumlagen fest – an beiden Rollkanten.
+- **Stich:** Geradstich 3 mm, Box-X 2 × 2,5 cm
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Stecker links, Buchse rechts – im Abstand eines halben Umfangs.
+- **Typischer Fehler:** Box-X reißt aus. – **Vermeiden:** Immer durch alle Saumlagen nähen und Anfang und Ende verriegeln.
 
 ### Schritt 4: Lenkergurte aufnähen
 - **Ziel:** Die Rolle lässt sich mit drei Klettgurten an Lenker und Steuerrohr befestigen.
-- **Handlung:** Lege die drei Klettgurte quer auf die rechte Seite des Mantels, mittig über die Markierungen in der Mantelmitte. Nähe jeden Gurt in seiner Mitte mit einer [[Box-X-Naht]] (2,5 × 2,5 cm) fest. Die Gurtenden bleiben frei.
+- **Handlung:** Lege die drei Klettgurte parallel zu den Rollkanten (sie laufen später um den Lenker) auf die rechte Seite des Mantels, mittig über die Markierungen – das ist die Seite gegenüber der späteren Längsnaht. Lege unter jede Stelle auf die linke Seite einen Verstärkungsflicken (Reststoff, 4 × 4 cm). Nähe jeden Gurt in seiner Mitte mit einer [[Box-X-Naht]] (2,5 × 2,5 cm) durch Gurt, Mantel und Flicken. Die Gurtenden bleiben frei.
 - **Stich:** Geradstich 3 mm, Box-X
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Die äußeren Gurte liegen im Abstand deines Lenkers, der mittlere passt ums Steuerrohr.
@@ -807,7 +807,7 @@ Fahrrad-Projekt Nummer eins: Schlafsack oder Jacke an den Lenker, wasserdicht, o
 
 ### Schritt 5: Mantel zum Schlauch schließen
 - **Ziel:** Aus dem Rechteck wird ein Schlauch.
-- **Handlung:** Falte den Mantel [[rechts auf rechts]], so dass die beiden Längskanten bündig aufeinanderliegen (Säume genau übereinander). Nähe die Längsnaht. Lege beide Nahtzugaben zur Seite und steppe sie 6 mm neben der Naht von rechts fest ([[Kappnaht|falsche Kappnaht]]).
+- **Handlung:** Rolle die freien Enden der Klettgurte eng zur Gurtmitte und klammere sie fest – nichts darf in die Nahtzugabe reichen. Falte den Mantel [[rechts auf rechts]], so dass die beiden Längskanten bündig aufeinanderliegen (Säume genau übereinander). Nähe die Längsnaht. Lege beide Nahtzugaben zur Seite und steppe sie 6 mm neben der Naht von rechts fest ([[Kappnaht|falsche Kappnaht]]).
 - **Stich:** Geradstich 3 mm · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Die Säume treffen sich an der Naht ohne Stufe.
@@ -815,7 +815,7 @@ Fahrrad-Projekt Nummer eins: Schlafsack oder Jacke an den Lenker, wasserdicht, o
 
 ### Schritt 6: Wenden und testen
 - **Ziel:** Dein Teil ist fertig und dicht verschließbar.
-- **Handlung:** Wende den Schlauch auf rechts. Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen. Rolle sie mindestens dreimal ein und schließe die Schnalle – an beiden Enden.
+- **Handlung:** Wende den Schlauch auf rechts. Stopfe Schlafsack oder Jacke durch ein offenes Ende hinein. Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen, rolle mindestens dreimal ein und schließe die Schnalle – an beiden Enden.
 - **So sieht es richtig aus:** Gefüllt und geschlossen hält der Verschluss auch kopfüber.
 - **Typischer Fehler:** Verschluss geht unter Last auf. – **Vermeiden:** Eng und mindestens dreimal rollen; die Schnalle nicht über eine halbe Rolle schließen.
 
@@ -841,11 +841,12 @@ Kein Fahrrad gleicht dem anderen – deshalb gibt es Rahmentaschen meist nur als
 - Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
 - Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
 - Rahmen messen: Innenmaße zwischen den Rohren, nicht Rohrmitte zu Rohrmitte. Nahtwerk zieht ringsum 1,2 cm für Rohre und Schweißnähte ab.
+- Breite vor dem Zuschnitt wählen: 5–7 cm; bei schmalem Q-Faktor oder breiten Knien eher 5 cm.
 
 ### Material
 - Stoff: X-Pac, Cordura 500D oder beschichtetes Nylon 210D
 - Kurzwaren: Spiral-Reißverschluss Größe 5 (wasserabweisend optional), fertig konfektioniert – mind. 40 cm
-- Kurzwaren: Einfassband/Ripsband 20 mm (Innennähte)
+- Kurzwaren: Einfassband/Ripsband 20 mm (Innennähte) – 241 cm
 - Kurzwaren: Klettband-Gurte 20 mm × 22 cm – 6
 - Garn & Nadel: Polyester-Allesnäher, Jeansnadel 90/14 – 1 Spule
 
@@ -858,55 +859,63 @@ Kein Fahrrad gleicht dem anderen – deshalb gibt es Rahmentaschen meist nur als
 
 ### Schritt 1: Zuschneiden und markieren
 - **Ziel:** Alle Teile liegen bereit, Knipse gesetzt, Gurtbänder versiegelt.
-- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen). Setze die [[Knips|Knipse]] 5 mm tief. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
+- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen). Setze die [[Knips|Knipse]] 5 mm tief und übertrage alle Markierungen mit Kreide auf die rechte Stoffseite. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
 - **So sieht es richtig aus:** Seitenteile: ein linkes, ein rechtes. Steg und Blenden haben Mittelknipse.
 - **Typischer Fehler:** Zwei gleiche Seitenteile. – **Vermeiden:** Stoff rechts auf rechts doppelt legen und beide Seitenteile in einem Schnitt zuschneiden.
 
-### Schritt 2: Reißverschlussblende nähen
+### Schritt 2: Klettlaschen aufnähen
+- **Ziel:** Die Tasche bekommt Laschen, die sich um die Rohre wickeln lassen.
+- **Handlung:** Lege jede Klettlasche einfach (nicht gefaltet) auf die Außenseite: 3 Oberrohr-Laschen gleichmäßig verteilt auf eine Blendenhälfte neben dem Reißverschluss, 2 Unterrohr-Laschen und 1 Sitzrohr-Lasche mittig auf den Steg (die Stegabschnitte erkennst du an den Rundungs-Knipsen). Ein Ende 3 cm tief aufs Material, Hakenseite nach oben, das freie Ende zeigt quer über die Tasche. Nähe das Ende mit einer [[Box-X-Naht]] (2 × 2 cm) fest.
+- **Stich:** Geradstich 3 mm, Box-X
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Jede Lasche lässt sich frei um ein Rohr legen und auf sich selbst kletten.
+- **Typischer Fehler:** Lasche als geschlossener Ring angenäht – sie geht nicht ums Rohr. – **Vermeiden:** Nur EIN Ende festnähen; das andere bleibt frei.
+
+### Schritt 3: Reißverschlussblende nähen
 - **Ziel:** Zwei Blendenstreifen und der Reißverschluss bilden ein Band so breit wie der Steg.
-- **Handlung:** Lege eine Blende mit der rechten Seite nach oben. Lege den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.
+- **Handlung:** Ist der Reißverschluss länger als Blende + 4 cm, kürze ihn: Metall-Endstopper mit der Zange entfernen, auf Länge schneiden und 8–10 Handstiche über die Zähne als neuen Stopper nähen. Lege dann eine Blende mit der rechten Seite nach oben, den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.
 - **Stich:** Geradstich 3 mm · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Das Band ist so breit wie der Steg (6 cm ohne Nahtzugabe). Der Schieber läuft frei.
 - **Typischer Fehler:** Naht verläuft am Schieber schief. – **Vermeiden:** Vor dem Schieber anhalten, Nadel unten, Füßchen hoch, Schieber an der Nadel vorbei schieben, weiternähen.
 
-### Schritt 3: Steg und Blende zum Ring schließen
+### Schritt 4: Steg und Blende zum Ring schließen
 - **Ziel:** Steg und Reißverschlussblende bilden einen geschlossenen Ring – die Wand der Tasche.
-- **Handlung:** Öffne den Reißverschluss zur Hälfte. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.
+- **Handlung:** Öffne den Reißverschluss zur Hälfte. Klammere an den Enden die beiden Bandhälften bündig aneinander. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.
 - **Stich:** Geradstich 3 mm, über die Zähne mit dem Handrad
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Ein geschlossener, nicht verdrehter Ring. Der Schieber sitzt innerhalb des Rings.
+- **So sieht es richtig aus:** Ein geschlossener, nicht verdrehter Ring. Der Schieber liegt zwischen den beiden Quernähten, nicht in einer Naht.
 - **Typischer Fehler:** Ring verdreht (Möbiusband). – **Vermeiden:** Vor dem zweiten Ende prüfen: rechte Seiten von Steg und Blende zeigen beide nach außen.
 
-### Schritt 4: Wand an Seitenteil A nähen
+### Schritt 5: Wand an Seitenteil A nähen
 - **Ziel:** Die erste Seite der Tasche ist geschlossen.
-- **Handlung:** Lege die Klettlaschen zur Schlaufe gefaltet zwischen die Lagen: 3 gleichmäßig verteilt an der Oberseite (in die Naht Blende/Seitenteil), 2 an der Unterrohrseite, 1 an der Sitzrohrseite – Schlaufen zeigen nach innen, offene Enden bündig mit der Kante. Lege den Ring [[rechts auf rechts]] an Seitenteil A: Mittelknipse aufeinander, Reißverschluss an die gerade Oberseite. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.
+- **Handlung:** Lege den Ring [[rechts auf rechts]] an Seitenteil A: Mittelknipse aufeinander, Reißverschluss an die gerade Oberseite. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.
 - **Stich:** Geradstich 3 mm, in Rundungen langsam
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Keine Falten in den Rundungen. Die Kanten von Steg und Seitenteil enden genau gemeinsam.
 - **Typischer Fehler:** Am Ende ist der Steg zu lang oder zu kurz. – **Vermeiden:** Erst die Knipse stecken, dann von der Mitte nach außen; Steg in Kurven ausreichend einschneiden.
 
-### Schritt 5: Seitenteil B annähen
+### Schritt 6: Seitenteil B annähen
 - **Ziel:** Die Tasche ist rundum geschlossen.
-- **Handlung:** Prüfe, dass der Reißverschluss halb offen ist. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an Seitenteil B: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben rundherum nähen.
+- **Handlung:** Prüfe, dass der Reißverschluss halb offen ist. Rolle lange Gurte auf und klammere sie in der Taschenmitte fest, damit sie nicht in die Naht geraten. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an Seitenteil B: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben nähen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Beide Seitenteile sitzen spiegelgleich, die Wand ist überall gleich breit.
 - **Typischer Fehler:** Reißverschluss geschlossen – du kannst nicht wenden. – **Vermeiden:** Schieber vor dem Nähen in die Mitte ziehen.
 
-### Schritt 6: Innennähte einfassen
+### Schritt 7: Innennähte einfassen
 - **Ziel:** Innen keine offenen Kanten – nichts franst, nichts verhakt sich im Reißverschluss.
-- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm. [[Einfassen|Fasse]] beide Rundumnähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
+- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm – dort, wo Gurtband in der Naht steckt, nicht ins Gurtband schneiden. [[Einfassen|Fasse]] die Nähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Das Band umschließt die Kante überall, auch in den Rundungen.
 - **Typischer Fehler:** Band rutscht unten weg. – **Vermeiden:** Band vorher um die Kante bügeln (Synthetik-Stufe) oder alle 4 cm klammern.
 
-### Schritt 7: Wenden und montieren
+### Schritt 8: Wenden und montieren
 - **Ziel:** Die Tasche sitzt satt im Rahmendreieck.
-- **Handlung:** Wende die Tasche durch den Reißverschluss und forme die Ecken aus. Setze sie ins Rahmendreieck (Reißverschluss auf der Antriebsseite oder nach Wunsch) und ziehe die Klettlaschen um die Rohre.
+- **Handlung:** Wende die Tasche durch den Reißverschluss und forme die Ecken aus. Setze sie ins Rahmendreieck, der Reißverschluss liegt oben. Ziehe die Oberrohr-Laschen so, dass die Tasche 5 mm unter dem Rohr hängt und der Schieber frei läuft, dann die übrigen Laschen um die Rohre.
 - **So sieht es richtig aus:** Die Tasche berührt Kurbeln und Knie nicht und wackelt beim Wiegetritt nicht.
-- **Typischer Fehler:** Tasche zu breit – Knie streifen. – **Vermeiden:** Breite 5–7 cm wählen; bei schmalem Q-Faktor eher 5 cm.
+- **Typischer Fehler:** Schieber klemmt am Oberrohr. – **Vermeiden:** Oberrohr-Laschen nicht ganz straff ziehen, 5 mm Luft lassen; einen Zipper-Anhänger aus Kordel anknoten.
 
 
 ## 08 Oberrohrtasche (21 × 9 × 6 cm)
@@ -932,7 +941,7 @@ Der ideale Einstieg in Reißverschluss und Steg: klein, schnell fertig, sofort i
 ### Material
 - Stoff: X-Pac oder Cordura 500D
 - Kurzwaren: Spiral-Reißverschluss Größe 5 (wasserabweisend optional), fertig konfektioniert – mind. 22 cm
-- Kurzwaren: Einfassband/Ripsband 20 mm (Innennähte)
+- Kurzwaren: Einfassband/Ripsband 20 mm (Innennähte) – 118,3 cm
 - Kurzwaren: Klettband-Gurte 20 mm – 3
 - Garn & Nadel: Polyester-Allesnäher, Jeansnadel 90/14 – 1 Spule
 
@@ -944,51 +953,59 @@ Der ideale Einstieg in Reißverschluss und Steg: klein, schnell fertig, sofort i
 
 ### Schritt 1: Zuschneiden und markieren
 - **Ziel:** Alle Teile liegen bereit, Knipse gesetzt, Gurtbänder versiegelt.
-- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen). Setze die [[Knips|Knipse]] 5 mm tief. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
+- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen). Setze die [[Knips|Knipse]] 5 mm tief und übertrage alle Markierungen mit Kreide auf die rechte Stoffseite. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
 - **So sieht es richtig aus:** Seitenteile: ein linkes, ein rechtes. Steg und Blenden haben Mittelknipse.
 - **Typischer Fehler:** Zwei gleiche Seitenteile. – **Vermeiden:** Stoff rechts auf rechts doppelt legen und beide Seitenteile in einem Schnitt zuschneiden.
 
-### Schritt 2: Reißverschlussblende nähen
+### Schritt 2: Klettlaschen aufnähen
+- **Ziel:** Die Tasche bekommt Laschen, die sich um die Rohre wickeln lassen.
+- **Handlung:** Lege jede Klettlasche einfach (nicht gefaltet) auf die Außenseite: 2 Oberrohr-Laschen mittig auf den Steg an der Unterseite (je 4 cm von den Enden der geraden Unterseite) und die lange Steuerrohr-Lasche waagerecht ans vordere Stegende, 2 cm unter der Oberkante. Ein Ende 3 cm tief aufs Material, Hakenseite nach oben, das freie Ende zeigt quer über die Tasche. Nähe das Ende mit einer [[Box-X-Naht]] (2 × 2 cm) fest.
+- **Stich:** Geradstich 3 mm, Box-X
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Jede Lasche lässt sich frei um ein Rohr legen und auf sich selbst kletten.
+- **Typischer Fehler:** Lasche als geschlossener Ring angenäht – sie geht nicht ums Rohr. – **Vermeiden:** Nur EIN Ende festnähen; das andere bleibt frei.
+
+### Schritt 3: Reißverschlussblende nähen
 - **Ziel:** Zwei Blendenstreifen und der Reißverschluss bilden ein Band so breit wie der Steg.
-- **Handlung:** Lege eine Blende mit der rechten Seite nach oben. Lege den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.
+- **Handlung:** Ist der Reißverschluss länger als Blende + 4 cm, kürze ihn: Metall-Endstopper mit der Zange entfernen, auf Länge schneiden und 8–10 Handstiche über die Zähne als neuen Stopper nähen. Lege dann eine Blende mit der rechten Seite nach oben, den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.
 - **Stich:** Geradstich 3 mm · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Das Band ist so breit wie der Steg (6 cm ohne Nahtzugabe). Der Schieber läuft frei.
 - **Typischer Fehler:** Naht verläuft am Schieber schief. – **Vermeiden:** Vor dem Schieber anhalten, Nadel unten, Füßchen hoch, Schieber an der Nadel vorbei schieben, weiternähen.
 
-### Schritt 3: Steg und Blende zum Ring schließen
+### Schritt 4: Steg und Blende zum Ring schließen
 - **Ziel:** Steg und Reißverschlussblende bilden einen geschlossenen Ring – die Wand der Tasche.
-- **Handlung:** Öffne den Reißverschluss zur Hälfte. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.
+- **Handlung:** Öffne den Reißverschluss zur Hälfte. Klammere an den Enden die beiden Bandhälften bündig aneinander. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.
 - **Stich:** Geradstich 3 mm, über die Zähne mit dem Handrad
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Ein geschlossener, nicht verdrehter Ring. Der Schieber sitzt innerhalb des Rings.
+- **So sieht es richtig aus:** Ein geschlossener, nicht verdrehter Ring. Der Schieber liegt zwischen den beiden Quernähten, nicht in einer Naht.
 - **Typischer Fehler:** Ring verdreht (Möbiusband). – **Vermeiden:** Vor dem zweiten Ende prüfen: rechte Seiten von Steg und Blende zeigen beide nach außen.
 
-### Schritt 4: Wand an Seitenteil A nähen
+### Schritt 5: Wand an Seitenteil A nähen
 - **Ziel:** Die erste Seite der Tasche ist geschlossen.
-- **Handlung:** Lege zwei Klettlaschen als Schlaufe in die Naht an der Unterseite (Oberrohr) und eine vorn (Steuerrohr) zwischen die Lagen – Schlaufen zeigen nach innen. Lege den Ring [[rechts auf rechts]] an Seitenteil A: Mittelknipse aufeinander, Reißverschluss an die gerade Oberseite. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.
+- **Handlung:** Lege den Ring [[rechts auf rechts]] an Seitenteil A: Mittelknipse aufeinander, Reißverschluss an die gerade Oberseite. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.
 - **Stich:** Geradstich 3 mm, in Rundungen langsam
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Keine Falten in den Rundungen. Die Kanten von Steg und Seitenteil enden genau gemeinsam.
 - **Typischer Fehler:** Am Ende ist der Steg zu lang oder zu kurz. – **Vermeiden:** Erst die Knipse stecken, dann von der Mitte nach außen; Steg in Kurven ausreichend einschneiden.
 
-### Schritt 5: Seitenteil B annähen
+### Schritt 6: Seitenteil B annähen
 - **Ziel:** Die Tasche ist rundum geschlossen.
-- **Handlung:** Prüfe, dass der Reißverschluss halb offen ist. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an Seitenteil B: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben rundherum nähen.
+- **Handlung:** Prüfe, dass der Reißverschluss halb offen ist. Rolle lange Gurte auf und klammere sie in der Taschenmitte fest, damit sie nicht in die Naht geraten. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an Seitenteil B: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben nähen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Beide Seitenteile sitzen spiegelgleich, die Wand ist überall gleich breit.
 - **Typischer Fehler:** Reißverschluss geschlossen – du kannst nicht wenden. – **Vermeiden:** Schieber vor dem Nähen in die Mitte ziehen.
 
-### Schritt 6: Innennähte einfassen
+### Schritt 7: Innennähte einfassen
 - **Ziel:** Innen keine offenen Kanten – nichts franst, nichts verhakt sich im Reißverschluss.
-- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm. [[Einfassen|Fasse]] beide Rundumnähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
+- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm – dort, wo Gurtband in der Naht steckt, nicht ins Gurtband schneiden. [[Einfassen|Fasse]] die Nähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Das Band umschließt die Kante überall, auch in den Rundungen.
 - **Typischer Fehler:** Band rutscht unten weg. – **Vermeiden:** Band vorher um die Kante bügeln (Synthetik-Stufe) oder alle 4 cm klammern.
 
-### Schritt 7: Wenden und montieren
+### Schritt 8: Wenden und montieren
 - **Ziel:** Snacks und Handy griffbereit auf dem Oberrohr.
 - **Handlung:** Wende die Tasche durch den Reißverschluss, forme sie aus und befestige sie mit den Klettlaschen am Oberrohr und am Steuerrohr.
 - **So sieht es richtig aus:** Die Tasche bleibt auch im Wiegetritt mittig und berührt die Knie nicht.
@@ -1004,9 +1021,8 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 - Reißverschlussblende: 2× Oberstoff
 - Steg: 1× Oberstoff
 - Webstoff-Feld: 1× Kontraststoff – Ein Stück gewebter Stoff (z. B. Ikat, Kilim, Webband-Patchwork) – das Herz der Tasche. Kanten 12 mm einschlagen.
-- Gurtlasche links: 1× Gurtband 25 mm, 12 cm
-- Hüftgurt: 1× Gurtband 25 mm, 600 cm
-- Hüftgurt Buchse: 1× Gurtband 25 mm, 16 cm
+- Gurtlasche Buchse (rechts): 1× Gurtband 25 mm, 15 cm
+- Hüftgurt (links): 1× Gurtband 25 mm, 99 cm
 
 ### Bevor du anfängst
 - Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
@@ -1017,13 +1033,14 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 - Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
 - Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
 - Webstoff: Kaufe einen Rest gewebten Stoff (Ikat, Kilim, Jacquard, Webband) oder nimm ein Stück, das dir etwas bedeutet. Die Tasche lebt von diesem Feld.
+- Gurte, die in einer Naht stecken, ragen immer 2,5 cm über die Kante hinaus – so reißen sie nicht aus.
 
 ### Material
 - Stoff: Cordura 500D oder gewachster Canvas
 - Stoff: Webstoff-Feld: gewebter Stoff deiner Wahl
 - Kurzwaren: Spiral-Reißverschluss Größe 5 (wasserabweisend optional), fertig konfektioniert – mind. 26 cm
-- Kurzwaren: Einfassband/Ripsband 20 mm (Innennähte)
-- Kurzwaren: Gurtband 25 mm – 628 cm
+- Kurzwaren: Einfassband/Ripsband 20 mm (Innennähte) – 155,7 cm
+- Kurzwaren: Gurtband 25 mm – 114 cm
 - Hardware: Steckschnalle 25 mm – 1
 - Garn & Nadel: Allesnäher + Topstitch-Garn, Jeansnadel 100/16 – je 1
 
@@ -1036,13 +1053,13 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 
 ### Schritt 1: Zuschneiden und markieren
 - **Ziel:** Alle Teile liegen bereit, Knipse gesetzt, Gurtbänder versiegelt.
-- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen). Setze die [[Knips|Knipse]] 5 mm tief. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
+- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Schneide Vorder- und Rückteil zu und übertrage die Webfeld-Markierung auf die rechte Seite des Vorderteils. Setze die [[Knips|Knipse]] 5 mm tief und übertrage alle Markierungen mit Kreide auf die rechte Stoffseite. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
 - **So sieht es richtig aus:** Seitenteile: ein linkes, ein rechtes. Steg und Blenden haben Mittelknipse.
 - **Typischer Fehler:** Zwei gleiche Seitenteile. – **Vermeiden:** Stoff rechts auf rechts doppelt legen und beide Seitenteile in einem Schnitt zuschneiden.
 
 ### Schritt 2: Webstoff-Feld aufsteppen
 - **Ziel:** Das Vorderteil bekommt sein Gesicht: ein Feld aus gewebtem Stoff.
-- **Handlung:** Bügle die Kanten des Webstoff-Felds rundum 12 mm nach links um. Lege es mit der rechten Seite nach oben genau auf die Markierung des Vorderteils und steppe es 3 mm von der Kante rundherum auf.
+- **Handlung:** Versäubere zuerst alle Kanten des Webstoff-Felds mit Zickzack, dann bügle sie rundum 12 mm nach links um. Lege es mit der rechten Seite nach oben genau auf die Kreidemarkierung des Vorderteils und steppe es 3 mm von der Kante rundherum auf.
 - **Stich:** Geradstich 3 mm, Topstitch-Garn
 - **Nahtzugabe:** 12 mm Einschlag
 - **So sieht es richtig aus:** Das Feld sitzt mittig und gerade, die Ecken sind spitz eingeschlagen.
@@ -1050,7 +1067,7 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 
 ### Schritt 3: Reißverschlussblende nähen
 - **Ziel:** Zwei Blendenstreifen und der Reißverschluss bilden ein Band so breit wie der Steg.
-- **Handlung:** Lege eine Blende mit der rechten Seite nach oben. Lege den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.
+- **Handlung:** Ist der Reißverschluss länger als Blende + 4 cm, kürze ihn: Metall-Endstopper mit der Zange entfernen, auf Länge schneiden und 8–10 Handstiche über die Zähne als neuen Stopper nähen. Lege dann eine Blende mit der rechten Seite nach oben, den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.
 - **Stich:** Geradstich 3 mm · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Das Band ist so breit wie der Steg (7 cm ohne Nahtzugabe). Der Schieber läuft frei.
@@ -1058,15 +1075,15 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 
 ### Schritt 4: Steg und Blende zum Ring schließen
 - **Ziel:** Steg und Reißverschlussblende bilden einen geschlossenen Ring – die Wand der Tasche.
-- **Handlung:** Öffne den Reißverschluss zur Hälfte. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.
+- **Handlung:** Öffne den Reißverschluss zur Hälfte. Klammere an den Enden die beiden Bandhälften bündig aneinander. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.
 - **Stich:** Geradstich 3 mm, über die Zähne mit dem Handrad
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Ein geschlossener, nicht verdrehter Ring. Der Schieber sitzt innerhalb des Rings.
+- **So sieht es richtig aus:** Ein geschlossener, nicht verdrehter Ring. Der Schieber liegt zwischen den beiden Quernähten, nicht in einer Naht.
 - **Typischer Fehler:** Ring verdreht (Möbiusband). – **Vermeiden:** Vor dem zweiten Ende prüfen: rechte Seiten von Steg und Blende zeigen beide nach außen.
 
 ### Schritt 5: Wand an Seitenteil A nähen
 - **Ziel:** Die erste Seite der Tasche ist geschlossen.
-- **Handlung:** Fädle die Buchse auf die Gurtlasche, lege sie doppelt und schiebe sie an der rechten Schmalseite, der Hüftgurt (mit Leiterende) an der linken Schmalseite jeweils auf halber Höhe zwischen die Lagen – Gurte zeigen nach innen. Lege den Ring [[rechts auf rechts]] an Seitenteil A: Mittelknipse aufeinander, Reißverschluss an die gerade Oberseite. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.
+- **Handlung:** Fädle die Buchse auf die Gurtlasche und lege sie doppelt. Schiebe sie an der rechten Schmalseite, das Hüftgurtband mit einem Ende an der linken Schmalseite – jeweils auf halber Höhe, 2,5 cm über die Kante hinaus zwischen die Lagen, Gurte zeigen nach innen. Lege den Ring [[rechts auf rechts]] an das Vorderteil (mit Webstoff-Feld): Mittelknipse aufeinander, Reißverschluss an die gerade Oberseite. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.
 - **Stich:** Geradstich 3 mm, in Rundungen langsam
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Keine Falten in den Rundungen. Die Kanten von Steg und Seitenteil enden genau gemeinsam.
@@ -1074,7 +1091,7 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 
 ### Schritt 6: Seitenteil B annähen
 - **Ziel:** Die Tasche ist rundum geschlossen.
-- **Handlung:** Prüfe, dass der Reißverschluss halb offen ist. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an Seitenteil B: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben rundherum nähen.
+- **Handlung:** Prüfe, dass der Reißverschluss halb offen ist. Rolle lange Gurte auf und klammere sie in der Taschenmitte fest, damit sie nicht in die Naht geraten. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an das Rückteil: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben nähen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Beide Seitenteile sitzen spiegelgleich, die Wand ist überall gleich breit.
@@ -1082,7 +1099,7 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 
 ### Schritt 7: Innennähte einfassen
 - **Ziel:** Innen keine offenen Kanten – nichts franst, nichts verhakt sich im Reißverschluss.
-- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm. [[Einfassen|Fasse]] beide Rundumnähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
+- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm – dort, wo Gurtband in der Naht steckt, nicht ins Gurtband schneiden. [[Einfassen|Fasse]] die Nähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Das Band umschließt die Kante überall, auch in den Rundungen.
@@ -1090,7 +1107,7 @@ Robuste Tasche, ehrliches Handwerk: Ein Feld aus gewebtem Stoff macht jede Tasch
 
 ### Schritt 8: Wenden, Gurt einfädeln
 - **Ziel:** Die Hüfttasche ist fertig und passt um Hüfte oder Brust.
-- **Handlung:** Wende die Tasche durch den Reißverschluss. Fädle das freie Ende des Hüftgurts durch den Stecker der Steckschnalle (verstellbar), schlage das Ende 2 cm um und steppe es fest (Stopper).
+- **Handlung:** Wende die Tasche durch den Reißverschluss. Nähe an beiden Gurtansätzen zusätzlich eine [[Box-X-Naht|Box-X]] durch Steg und Gurt. Fädle das freie Ende des Hüftgurts durch den Stecker der Steckschnalle (verstellbar), schlage das Ende 2 cm um und steppe es fest (Stopper).
 - **So sieht es richtig aus:** Die Tasche trägt sich als Hüfttasche und quer über die Brust (Sling).
 - **Typischer Fehler:** Gurt rutscht durch die Schnalle. – **Vermeiden:** Gurt korrekt über den Mittelsteg der Schnalle zurückführen und das Ende mit einem Stopper sichern.
 
@@ -1105,7 +1122,7 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 - Klappe: 1× Oberstoff
 - Klappenfutter: 1× Kontraststoff – Kontraststoff oder Webstoff – sichtbar, wenn die Klappe offen ist.
 - Webstoff-Feld: 1× Kontraststoff – Gewebter Stoff, Kanten 12 mm einschlagen, auf die Klappe steppen.
-- Schultergurt: 1× Gurtband 38 mm, 1350 cm
+- Schultergurt: 1× Gurtband 38 mm, 135 cm
 - Gurtlasche: 2× Gurtband 38 mm, 16 cm
 - Klappengurt Stecker: 2× Gurtband 20 mm, 20 cm
 - Klappengurt Buchse: 2× Gurtband 20 mm, 9 cm
@@ -1123,7 +1140,7 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 ### Material
 - Stoff: Gewachster Canvas oder Cordura 1000D
 - Stoff: Klappenfutter + Webstoff-Feld
-- Kurzwaren: Gurtband 38 mm – 1382 cm
+- Kurzwaren: Gurtband 38 mm – 167 cm
 - Kurzwaren: Gurtband 20 mm – 58 cm
 - Kurzwaren: Einfassband 20 mm
 - Hardware: Leiterschnalle 38 mm – 1
@@ -1139,29 +1156,29 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 
 ### Schritt 1: Zuschneiden und markieren
 - **Ziel:** Alle Teile liegen bereit, Knipse gesetzt, Gurtbänder versiegelt.
-- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen). Setze die [[Knips|Knipse]] 5 mm tief. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
+- **Handlung:** Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Schneide Vorder- und Rückteil zu. Setze die [[Knips|Knipse]] 5 mm tief und übertrage alle Markierungen mit Kreide auf die rechte Stoffseite. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.
 - **So sieht es richtig aus:** Seitenteile: ein linkes, ein rechtes. Steg und Blenden haben Mittelknipse.
 - **Typischer Fehler:** Zwei gleiche Seitenteile. – **Vermeiden:** Stoff rechts auf rechts doppelt legen und beide Seitenteile in einem Schnitt zuschneiden.
 
 ### Schritt 2: Klappe gestalten
 - **Ziel:** Die Klappe trägt das Webstoff-Feld und die beiden Verschlussgurte.
-- **Handlung:** Bügle die Kanten des Webstoff-Felds 12 mm nach links und steppe es 3 mm von der Kante auf die Markierung der Klappe. Fädle die Stecker auf die Klappengurte, lege sie so auf die rechte Seite der Klappe, dass der Stecker 1 cm über die Unterkante hinausragt und die Gurte nach oben zeigen, und hefte sie 5 mm von der Kante fest.
+- **Handlung:** Versäubere die Kanten des Webstoff-Felds mit Zickzack, bügle sie 12 mm nach links und steppe das Feld 3 mm von der Kante auf die Markierung der Klappe. Lege dann jeden Klappengurt (noch ohne Stecker) einfach auf die rechte Seite der Klappe: ein Ende bündig mit der Unterkante bei ¼ bzw. ¾ der Breite, der Gurt zeigt zur Klappenmitte. 5 mm von der Kante festheften.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 12 mm Einschlag / 5 mm Heften
 - **So sieht es richtig aus:** Die Gurte sitzen bei ¼ und ¾ der Breite, das Feld ist mittig.
-- **Typischer Fehler:** Stecker verschwinden nach dem Wenden in der Klappe. – **Vermeiden:** Stecker zeigen vor dem Zusammennähen nach außen über die Kante, die Gurte liegen auf der Klappenfläche.
+- **Typischer Fehler:** Gurtende ragt über die Kante und wird beim Nähen verdreht. – **Vermeiden:** Vor dem Zusammennähen liegt der Gurt ganz auf der Klappe nach innen, nichts ragt über die Kante.
 
 ### Schritt 3: Klappe nähen und wenden
 - **Ziel:** Eine feste, saubere Klappe.
 - **Handlung:** Lege Klappe und Klappenfutter [[rechts auf rechts]] (die Gurte liegen dazwischen). Nähe beide Seiten und die Unterkante, die Oberkante bleibt offen. Ecken zurückschneiden, wenden, ausformen, flach drücken und 5 mm rundherum absteppen.
 - **Stich:** Geradstich 3 mm · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Die Stecker hängen außen an der Unterkante, die Ecken sind spitz.
+- **So sieht es richtig aus:** Nach dem Wenden ragen die Gurte unten aus der Klappe. Fädle jetzt die Stecker auf (verstellbar), schlage die Enden 2 cm um und steppe sie fest.
 - **Typischer Fehler:** Gurt in der Seitennaht mitgefasst. – **Vermeiden:** Gurte vor dem Nähen zur Mitte legen und klammern.
 
 ### Schritt 4: Öffnungskante des Vorderteils säumen
 - **Ziel:** Die Öffnung vorn ist sauber verarbeitet.
-- **Handlung:** Schlage die Oberkante des Vorderteils 10 mm und dann 20 mm zur linken Seite um und steppe 18 mm unter der Kante ab. Das Rückteil bleibt offen – dort kommt die Klappe an.
+- **Handlung:** Schlage die Oberkante des Vorderteils und beide Schmalenden des Stegs je 10 mm und dann 20 mm zur linken Seite um und steppe 18 mm unter der Kante ab. Das Rückteil bleibt offen – dort kommt die Klappe an.
 - **Stich:** Geradstich 3,5 mm
 - **Nahtzugabe:** 10 + 20 mm
 - **So sieht es richtig aus:** Saum gleichmäßig breit, flach.
@@ -1172,12 +1189,12 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 - **Handlung:** Lege die Klappe mit der Außenseite (Webstoff-Feld) auf die rechte Seite des Rückteils, offene Kanten bündig mit dessen Oberkante, Klappe zeigt nach unten. Nähe 10 mm von der Kante und fasse die Nahtzugabe mit Einfassband ein.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Hochgeklappt verdeckt die Klappe das Rückteil, heruntergeklappt die Vorderseite.
+- **So sieht es richtig aus:** Nach dem Nähen zeigt das Webfeld nach hinten. Über die Öffnung nach vorn gelegt, liegt das Webfeld außen.
 - **Typischer Fehler:** Klappe zeigt nach dem Hochklappen das Futter nach außen. – **Vermeiden:** Außenseite der Klappe liegt beim Nähen auf der rechten Seite des Rückteils.
 
 ### Schritt 6: Wand an Seitenteil A nähen
 - **Ziel:** Die erste Seite der Tasche ist geschlossen.
-- **Handlung:** Hefte vorher die Buchsen auf ihren Gurtlaschen auf das Vorderteil (bei ¼ und ¾ der Breite, 5 cm über der Bodenrundung, Box-X). Lege den Steg [[rechts auf rechts]] an Seitenteil A: Mittelknipse aufeinander. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.
+- **Handlung:** Fädle vorher jede Buchse auf ein 9-cm-Gurtstück und lege es doppelt. Nähe die offenen Enden (1 cm untergeschlagen) mit Box-X auf die rechte Seite des Vorderteils bei ¼ und ¾ der Breite, 5 cm über der Bodenrundung, Buchse zeigt nach oben – prüfe vorher, dass der Klappenstecker bis dorthin reicht. Lege den Steg [[rechts auf rechts]] an das Vorderteil: Mittelknipse aufeinander. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben von Öffnung zu Öffnung und verriegele an beiden Enden.
 - **Stich:** Geradstich 3 mm, in Rundungen langsam
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Keine Falten in den Rundungen. Die Kanten von Steg und Seitenteil enden genau gemeinsam.
@@ -1185,7 +1202,7 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 
 ### Schritt 7: Seitenteil B annähen
 - **Ziel:** Die Tasche ist rundum geschlossen.
-- **Handlung:** Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an Seitenteil B: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben rundherum nähen.
+- **Handlung:** Rolle lange Gurte auf und klammere sie in der Taschenmitte fest, damit sie nicht in die Naht geraten. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an das Rückteil (mit Klappe): Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben nähen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Beide Seitenteile sitzen spiegelgleich, die Wand ist überall gleich breit.
@@ -1193,7 +1210,7 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 
 ### Schritt 8: Innennähte einfassen
 - **Ziel:** Innen keine offenen Kanten – nichts franst, nichts verhakt sich im Reißverschluss.
-- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm. [[Einfassen|Fasse]] beide Rundumnähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
+- **Handlung:** Schneide die Nahtzugaben gleichmäßig auf 8 mm – dort, wo Gurtband in der Naht steckt, nicht ins Gurtband schneiden. [[Einfassen|Fasse]] die Nähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Das Band umschließt die Kante überall, auch in den Rundungen.
@@ -1201,7 +1218,7 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 
 ### Schritt 9: Gurtlaschen und Schultergurt
 - **Ziel:** Der breite Schultergurt ist verstellbar befestigt.
-- **Handlung:** Wende die Tasche. Lege je eine Gurtlasche (38 mm) mittig auf die beiden Stegenden an der Öffnung, 4 cm tief, und nähe sie mit [[Box-X-Naht|Box-X]] durch Steg und Saum. Fädle den Schultergurt durch eine Leiterschnalle an der einen Lasche und nähe das andere Ende an die zweite Lasche (Box-X).
+- **Handlung:** Wende die Tasche. Fädle die Leiterschnalle auf eine Gurtlasche und lege sie doppelt (8 cm). Lege die offenen Enden 4 cm tief auf die Außenseite eines Stegendes, Schnalle zeigt nach oben, und nähe sie mit [[Box-X-Naht|Box-X]] durch Steg und Saum. Die zweite Lasche ohne Schnalle als Schlaufe ans andere Stegende. Schultergurt: ein Ende durch die Schlaufe, 4 cm zurücklegen, Box-X; das andere Ende durch die Leiterschnalle, 2 cm umschlagen und feststeppen (Stopper).
 - **So sieht es richtig aus:** Mit 5 kg Inhalt halten Laschen und Gurt ohne Nachgeben.
 - **Typischer Fehler:** Lasche reißt aus dem Steg. – **Vermeiden:** Box-X durch Steg UND Saum nähen, nie nur durch eine Lage.
 
@@ -1255,7 +1272,7 @@ Deine erste Hose: keine Knöpfe, kein Reißverschluss, nur gute Nähte. Der Schn
 
 ### Schritt 3: Vordere Mittelnaht nähen
 - **Ziel:** Die beiden Vorderhosen hängen in der Mitte zusammen.
-- **Handlung:** Lege die zwei Vorderhosen [[rechts auf rechts]], Mittelkanten bündig. Nähe die vordere Mittelnaht vom Bund bis zum Schritt. In der Rundung die Nahtzugabe alle 1,5 cm bis 3 mm vor die Naht einschneiden.
+- **Handlung:** Lege die zwei Vorderhosen [[rechts auf rechts]], Mittelkanten bündig. Nähe die vordere Mittelnaht vom Bund bis zum Schritt und steppe die Rundung ein zweites Mal. Nicht einschneiden: Schneide im unteren Bogen beide Nahtzugaben auf 6 mm zurück und versäubere sie dort zusammen mit Zickzack. Oben die Nahtzugabe auseinanderbügeln, im Bogen zur linken Hosenseite legen.
 - **Stich:** Geradstich 2,5 mm (in der Rundung doppelt nähen)
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Die Rundung liegt nach dem Bügeln glatt.
@@ -1263,7 +1280,7 @@ Deine erste Hose: keine Knöpfe, kein Reißverschluss, nur gute Nähte. Der Schn
 
 ### Schritt 4: Hintere Mittelnaht nähen
 - **Ziel:** Die beiden Hinterhosen hängen in der Mitte zusammen.
-- **Handlung:** Lege die zwei Hinterhosen [[rechts auf rechts]] und nähe die hintere Mittelnaht vom Bund bis zum Schritt, Rundung doppelt nähen und einschneiden.
+- **Handlung:** Lege die zwei Hinterhosen [[rechts auf rechts]] und nähe die hintere Mittelnaht vom Bund bis zum Schritt, Rundung doppelt steppen, im Bogen auf 6 mm zurückschneiden und zusammen versäubern. Im Bogen die Nahtzugabe zur rechten Hosenseite legen – so liegen vorn und hinten später in verschiedene Richtungen.
 - **Stich:** Geradstich 2,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Die hintere Mitte ist höher als die vordere – das ist Absicht (Sitzzugabe).
@@ -1287,10 +1304,10 @@ Deine erste Hose: keine Knöpfe, kein Reißverschluss, nur gute Nähte. Der Schn
 
 ### Schritt 7: Kordellöcher und Tunnelbund
 - **Ziel:** Oben entsteht ein Tunnel für das Gummiband.
-- **Handlung:** Nähe vorher an den beiden Markierungen der Vorderhosen je ein senkrechtes [[Knopfloch]] (18 mm) und schneide es auf. Bügle die Bundkante 10 mm und dann 35 mm nach links um. Steppe knapp an der unteren Bruchkante rundherum ab und lass an der hinteren Mitte 4 cm offen.
+- **Handlung:** Bügle vorher links unter jede Kordelloch-Markierung ein Stück Einlage (3 × 4 cm) und nähe dort je ein senkrechtes [[Knopfloch]] (18 mm) – es liegt nach dem Umbügeln in der äußeren Tunnellage, mindestens 8 mm unter der oberen Bruchkante. Bügle die Bundkante 10 mm und dann 40 mm nach links um. Steppe knapp an der unteren Bruchkante rundherum ab und lass an der hinteren Mitte 4 cm offen.
 - **Stich:** Geradstich 3 mm
-- **Nahtzugabe:** 10 + 35 mm
-- **So sieht es richtig aus:** Der Tunnel ist überall 3,5 cm breit, die Öffnung liegt hinten.
+- **Nahtzugabe:** 10 + 40 mm
+- **So sieht es richtig aus:** Der Tunnel ist überall 4 cm breit, Gummi und Kordel passen zusammen hinein.
 - **Typischer Fehler:** Tunnel zu schmal – Gummi passt nicht. – **Vermeiden:** Mit einem Stück Gummiband die Breite vor dem Steppen prüfen.
 
 ### Schritt 8: Gummi einziehen und schließen
@@ -1345,13 +1362,13 @@ Für Werkstatt, Grill und Nähtisch: Kreuzträger statt Nackenband, Fächer gena
 
 ### Schritt 1: Zuschneiden und markieren
 - **Ziel:** Schürze und Taschen liegen bereit, Taschenlinien sind übertragen.
-- **Handlung:** Schneide Schürze, Werkzeugtaschen und Brusttasche zu (Fadenlauf parallel zur Webkante). Übertrage die Linien „Oberkante Werkzeugtaschen“ und „Oberkante Brusttasche“ mit Kreide auf die rechte Seite. Schneide die Gurtbänder ab und versiegle sie.
+- **Handlung:** Schneide Schürze, Werkzeugtaschen und Brusttasche zu (Fadenlauf parallel zur Webkante). Übertrage mit Kreide auf die rechte Seite: die Taschenoberkanten, die Fachtrennlinien, die Stiftfachlinien und an beiden Seiten die Taillenhöhe für die Hüftlaschen. PP-Gurtband mit dem Feuerzeug anschmelzen, Baumwollgurt mit Zickzack versäubern.
 - **So sieht es richtig aus:** Alle Linien sind gut sichtbar, die Schürze ist symmetrisch.
 - **Typischer Fehler:** Armausschnitte ungleich. – **Vermeiden:** Schürze vorher in der Mitte falten und beide Seiten vergleichen.
 
 ### Schritt 2: Armausschnitte säumen
 - **Ziel:** Die Rundungen sind sauber gesäumt.
-- **Handlung:** Schlage beide Armausschnitte 10 mm und noch einmal 10 mm zur linken Seite um. In der Rundung den Stoff dabei leicht dehnen und mit vielen Nadeln fixieren. Steppe 8 mm von der Kante ab.
+- **Handlung:** Steppe an beiden Armausschnitten 10 mm von der Kante eine Hilfsnaht. Schneide die Rundung alle 1,5 cm bis 2 mm vor diese Naht ein, schlage an der Hilfsnaht um, dann noch einmal 10 mm, und fixiere mit Klammern (bei gewachstem Canvas keine Nadeln). Steppe 8 mm von der Kante ab.
 - **Stich:** Geradstich 3 mm, Topstitch-Garn
 - **Nahtzugabe:** 2 × 10 mm
 - **So sieht es richtig aus:** Die Rundung liegt flach ohne Falten.
@@ -1367,7 +1384,7 @@ Für Werkstatt, Grill und Nähtisch: Kreuzträger statt Nackenband, Fächer gena
 
 ### Schritt 4: Werkzeugtaschen aufsteppen
 - **Ziel:** Unten sitzt eine Reihe Fächer für Werkzeug.
-- **Handlung:** Säume die Oberkante des Taschenstreifens (10 + 20 mm) und bügle die übrigen Kanten 10 mm um. Lege den Streifen mit der Oberkante auf die Kreidelinie und steppe ihn an Seiten und Unterkante 3 mm von der Kante fest. Nähe die Fachtrennlinien von oben nach unten ab, oben jeweils dreifach [[verriegeln]].
+- **Handlung:** Säume die Oberkante des Taschenstreifens (10 + 20 mm) und bügle die übrigen Kanten 10 mm um. Lege den Streifen mit der Oberkante auf die Kreidelinie und steppe ihn an Seiten und Unterkante 3 mm von der Kante fest. Nähe die Fachlinien (gemessen von der linken Streifenkante) von oben nach unten ab, oben jeweils dreifach [[verriegeln]]. Für dicke Werkzeuge im Fach vor dem Abnähen 1–2 cm Weite zugeben (Streifen leicht wellen lassen).
 - **Stich:** Geradstich 3 mm, Topstitch-Garn
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Fächer: 6 / 4 / 4 / 12 / 12 / 8 cm – passend zu deinem Werkzeug.
@@ -1375,7 +1392,7 @@ Für Werkstatt, Grill und Nähtisch: Kreuzträger statt Nackenband, Fächer gena
 
 ### Schritt 5: Brusttasche mit Stiftfächern
 - **Ziel:** Bleistift, Zollstock und Handy haben ihren Platz.
-- **Handlung:** Säume die Oberkante der Brusttasche, bügle die anderen Kanten 10 mm um, steppe sie auf die Linie am Latz und nähe die zwei Stiftfächer ab.
+- **Handlung:** Säume die Oberkante der Brusttasche (10 mm und 20 mm zur linken Seite, 18 mm absteppen), bügle die anderen Kanten 10 mm um, steppe sie auf die Linie am Latz und nähe die zwei Stiftfächer ab.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Ein Bleistift steckt fest im schmalen Fach.
@@ -1383,7 +1400,7 @@ Für Werkstatt, Grill und Nähtisch: Kreuzträger statt Nackenband, Fächer gena
 
 ### Schritt 6: Kreuzträger und Hüftlaschen annähen
 - **Ziel:** Die Schürze trägt sich über Kreuz – kein Zug im Nacken.
-- **Handlung:** Lege je einen Träger 5 cm tief auf die linke Seite der oberen Latzecken und nähe ihn mit [[Box-X-Naht|Box-X]] fest. Falte die Hüftlaschen zur Schlaufe und nähe sie innen an die Seiten auf Taillenhöhe (Box-X). Die Träger laufen über die Schultern, kreuzen am Rücken und werden durch die gegenüberliegende Lasche geführt und verknotet oder vernäht.
+- **Handlung:** Lege je einen Träger 5 cm tief auf die linke Seite der oberen Latzecken und nähe ihn mit [[Box-X-Naht|Box-X]] fest (Baumwollgurt vorher 1 cm umschlagen). Lege jede Hüftlasche doppelt, die offenen Enden 4 cm auf die linke Seite an der Taillenmarke, die Schlaufe ragt 3 cm über die Seitenkante hinaus; Box-X. Die Träger laufen über die Schultern, kreuzen am Rücken, gehen durch die gegenüberliegende Schlaufe und werden verknotet oder vernäht.
 - **Stich:** Geradstich 3 mm, Box-X
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Angelegt sitzt der Latz auf Brusthöhe, die Träger liegen flach.

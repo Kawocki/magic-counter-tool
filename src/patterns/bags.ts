@@ -10,7 +10,7 @@ import { rect, web, SA, gussetBag, zipLen, extrude, roundPoly } from './gear';
 
 
 /** Gemeinsame Schritte für Taschen mit Seitenteilen und umlaufendem Steg. */
-function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip: boolean; depth: number; pre?: Step[]; mid?: Step[]; post?: Step[]; attachText?: string; bind: boolean }): Step[] {
+function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip: boolean; depth: number; pre?: Step[]; mid?: Step[]; post?: Step[]; attachText?: string; bind: boolean; names?: { a: string; b: string; cut: string }; open?: boolean }): Step[] {
   const S = () => new SceneBuilder(pieces);
   const out: Step[] = [];
   const panel = pieces.find((p) => p.id === 'panel')!;
@@ -28,7 +28,7 @@ function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip:
     out.push({
       id: 'cut', title: 'Zuschneiden und markieren', tech: ['zuschnitt', 'knipsen', 'gurtband'],
       goal: 'Alle Teile liegen bereit, Knipse gesetzt, Gurtbänder versiegelt.',
-      action: 'Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen). Setze die [[Knips|Knipse]] 5 mm tief. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.',
+      action: `Schneide alle Teile nach Legeplan zu, Fadenlauf parallel zur Webkante. ${o.names?.cut ?? 'Die zwei Seitenteile [[gegengleich]] (Stoff doppelt legen).'} Setze die [[Knips|Knipse]] 5 mm tief und übertrage alle Markierungen mit Kreide auf die rechte Stoffseite. Schneide Gurtbänder laut Teileliste ab und schmilz die Enden mit dem Feuerzeug an.`,
       check: 'Seitenteile: ein linkes, ein rechtes. Steg und Blenden haben Mittelknipse.',
       mistake: { problem: 'Zwei gleiche Seitenteile.', avoid: 'Stoff rechts auf rechts doppelt legen und beide Seitenteile in einem Schnitt zuschneiden.' },
       scene: sc.done(50), doctor: ['schief-zugeschnitten', 'gurt-franst'],
@@ -48,7 +48,7 @@ function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip:
     out.push({
       id: 'zip', title: 'Reißverschlussblende nähen', tech: ['reissverschluss', 'absteppen'],
       goal: 'Zwei Blendenstreifen und der Reißverschluss bilden ein Band so breit wie der Steg.',
-      action: 'Lege eine Blende mit der rechten Seite nach oben. Lege den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.',
+      action: 'Ist der Reißverschluss länger als Blende + 4 cm, kürze ihn: Metall-Endstopper mit der Zange entfernen, auf Länge schneiden und 8–10 Handstiche über die Zähne als neuen Stopper nähen. Lege dann eine Blende mit der rechten Seite nach oben, den Reißverschluss mit der Vorderseite (Schiebergriff) nach unten darauf, Bandkante bündig mit der Längskante „Reißverschlusskante“. Nähe mit dem [[Reißverschlussfuß]], klappe die Blende weg und steppe 3 mm neben der Zahnreihe ab. Die zweite Blende genauso an die andere Reißverschlussseite.',
       stitch: 'Geradstich 3 mm · Absteppen 3,5 mm', sa: '10 mm',
       check: `Das Band ist so breit wie der Steg (${de(o.depth / 10)} cm ohne Nahtzugabe). Der Schieber läuft frei.`,
       mistake: { problem: 'Naht verläuft am Schieber schief.', avoid: 'Vor dem Schieber anhalten, Nadel unten, Füßchen hoch, Schieber an der Nadel vorbei schieben, weiternähen.' },
@@ -63,9 +63,9 @@ function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip:
     out.push({
       id: 'ring', title: 'Steg und Blende zum Ring schließen', tech: ['rechts-auf-rechts'],
       goal: 'Steg und Reißverschlussblende bilden einen geschlossenen Ring – die Wand der Tasche.',
-      action: 'Öffne den Reißverschluss zur Hälfte. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.',
+      action: 'Öffne den Reißverschluss zur Hälfte. Klammere an den Enden die beiden Bandhälften bündig aneinander. Lege ein Stegende [[rechts auf rechts]] auf ein Blendenende, Kanten bündig, und nähe quer über den Reißverschluss. Das zweite Ende genauso. Nahtzugaben zum Steg legen und 6 mm absteppen.',
       stitch: 'Geradstich 3 mm, über die Zähne mit dem Handrad', sa: '10 mm',
-      check: 'Ein geschlossener, nicht verdrehter Ring. Der Schieber sitzt innerhalb des Rings.',
+      check: 'Ein geschlossener, nicht verdrehter Ring. Der Schieber liegt zwischen den beiden Quernähten, nicht in einer Naht.',
       mistake: { problem: 'Ring verdreht (Möbiusband).', avoid: 'Vor dem zweiten Ende prüfen: rechte Seiten von Steg und Blende zeigen beide nach außen.' },
       scene: sc2.done(40), doctor: ['rv-nadel'],
     });
@@ -80,7 +80,7 @@ function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip:
     out.push({
       id: 'sideA', title: 'Wand an Seitenteil A nähen', tech: ['rechts-auf-rechts', 'knipsen', 'boden-einsetzen'],
       goal: 'Die erste Seite der Tasche ist geschlossen.',
-      action: `${o.attachText ? o.attachText + ' ' : ''}Lege ${o.zip ? 'den Ring' : 'den Steg'} [[rechts auf rechts]] an Seitenteil A: Mittelknipse aufeinander${o.zip ? ', Reißverschluss an die gerade Oberseite' : ''}. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben einmal herum.`,
+      action: `${o.attachText ? o.attachText + ' ' : ''}Lege ${o.zip ? 'den Ring' : 'den Steg'} [[rechts auf rechts]] an ${o.names?.a ?? 'Seitenteil A'}: Mittelknipse aufeinander${o.zip ? ', Reißverschluss an die gerade Oberseite' : ''}. Schneide die Nahtzugabe des Stegs in den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Nähe mit dem Steg oben ${o.open ? 'von Öffnung zu Öffnung und verriegele an beiden Enden' : 'einmal herum'}.`,
       stitch: 'Geradstich 3 mm, in Rundungen langsam', sa: '10 mm',
       check: 'Keine Falten in den Rundungen. Die Kanten von Steg und Seitenteil enden genau gemeinsam.',
       mistake: { problem: 'Am Ende ist der Steg zu lang oder zu kurz.', avoid: 'Erst die Knipse stecken, dann von der Mitte nach außen; Steg in Kurven ausreichend einschneiden.' },
@@ -96,7 +96,7 @@ function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip:
     out.push({
       id: 'sideB', title: 'Seitenteil B annähen', tech: ['rechts-auf-rechts'],
       goal: 'Die Tasche ist rundum geschlossen.',
-      action: `${o.zip ? 'Prüfe, dass der Reißverschluss halb offen ist. ' : ''}Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an Seitenteil B: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben rundherum nähen.`,
+      action: `${o.zip ? 'Prüfe, dass der Reißverschluss halb offen ist. ' : ''}Rolle lange Gurte auf und klammere sie in der Taschenmitte fest, damit sie nicht in die Naht geraten. Nähe die andere Kante der Wand genauso [[rechts auf rechts]] an ${o.names?.b ?? 'Seitenteil B'}: Knipse aufeinander, Rundungen einschneiden, mit dem Steg oben nähen.`,
       stitch: 'Geradstich 3 mm', sa: '10 mm',
       check: 'Beide Seitenteile sitzen spiegelgleich, die Wand ist überall gleich breit.',
       mistake: { problem: o.zip ? 'Reißverschluss geschlossen – du kannst nicht wenden.' : 'Seitenteile versetzt.', avoid: o.zip ? 'Schieber vor dem Nähen in die Mitte ziehen.' : 'Mittelknips des Stegs zuerst stecken.' },
@@ -112,7 +112,7 @@ function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip:
     out.push({
       id: 'bind', title: 'Innennähte einfassen', tech: ['einfassen'],
       goal: 'Innen keine offenen Kanten – nichts franst, nichts verhakt sich im Reißverschluss.',
-      action: 'Schneide die Nahtzugaben gleichmäßig auf 8 mm. [[Einfassen|Fasse]] beide Rundumnähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.',
+      action: 'Schneide die Nahtzugaben gleichmäßig auf 8 mm – dort, wo Gurtband in der Naht steckt, nicht ins Gurtband schneiden. [[Einfassen|Fasse]] die Nähte mit Einfassband ein: Band längs mittig falten, um die Kante legen, knappkantig durch alle Lagen steppen. Am Ende 1 cm einschlagen und überlappen.',
       stitch: 'Geradstich 3 mm', sa: '–',
       check: 'Das Band umschließt die Kante überall, auch in den Rundungen.',
       mistake: { problem: 'Band rutscht unten weg.', avoid: 'Band vorher um die Kante bügeln (Synthetik-Stufe) oder alle 4 cm klammern.' },
@@ -123,9 +123,19 @@ function gussetSteps(pieces: Piece[], g: ReturnType<typeof gussetBag>, o: { zip:
   return out;
 }
 
-const matsZip = (zl: number): MaterialItem[] => [
+const velcro = (where: string): Step => ({
+  id: 'velcro', title: 'Klettlaschen aufnähen', tech: ['box-x', 'gurtband'],
+  goal: 'Die Tasche bekommt Laschen, die sich um die Rohre wickeln lassen.',
+  action: `Lege jede Klettlasche einfach (nicht gefaltet) auf die Außenseite: ${where}. Ein Ende 3 cm tief aufs Material, Hakenseite nach oben, das freie Ende zeigt quer über die Tasche. Nähe das Ende mit einer [[Box-X-Naht]] (2 × 2 cm) fest.`,
+  stitch: 'Geradstich 3 mm, Box-X', sa: '–',
+  check: 'Jede Lasche lässt sich frei um ein Rohr legen und auf sich selbst kletten.',
+  mistake: { problem: 'Lasche als geschlossener Ring angenäht – sie geht nicht ums Rohr.', avoid: 'Nur EIN Ende festnähen; das andere bleibt frei.' },
+  scene: { items: [{ kind: 'webbing', pts: [{ x: 0, y: 0 }, { x: 0, y: 200 }], width: 20 }, { kind: 'stitch', top: true, pts: [{ x: -10, y: 5 }, { x: 10, y: 5 }, { x: 10, y: 25 }, { x: -10, y: 25 }, { x: -10, y: 5 }, { x: 10, y: 25 }, { x: -10, y: 25 }, { x: 10, y: 5 }] }, { kind: 'label', at: { x: 30, y: 15 }, text: 'Box-X nur an einem Ende', anchor: 'start' }], pad: 40 },
+});
+
+const matsZip = (zl: number, per: number): MaterialItem[] => [
   { group: 'Kurzwaren', name: 'Spiral-Reißverschluss Größe 5 (wasserabweisend optional), fertig konfektioniert', qty: `mind. ${de(zl / 10)} cm` },
-  { group: 'Kurzwaren', name: 'Einfassband/Ripsband 20 mm (Innennähte)', qty: '' },
+  { group: 'Kurzwaren', name: 'Einfassband/Ripsband 20 mm (Innennähte)', qty: `${de((2 * per + 100) / 10)} cm` },
 ];
 
 // ---------- 07 Rahmentasche ----------
@@ -150,26 +160,25 @@ function buildFrame(p: Params): Draft {
   const pieces: Piece[] = [...g.pieces, web('vtop', 'Klettlasche Oberrohr', 220, 3, 'Klettband-Gurt 20 mm'), web('vdown', 'Klettlasche Unterrohr', 220, 2, 'Klettband-Gurt 20 mm'), web('vseat', 'Klettlasche Sitzrohr', 220, 1, 'Klettband-Gurt 20 mm')];
   const area = Math.abs(g.outline.reduce((s, q, i) => { const r = g.outline[(i + 1) % g.outline.length]; return s + q.x * r.y - r.x * q.y; }, 0) / 2);
   const vol = (area * D) / 1e6;
-  const pre: Step[] = [];
   const steps = gussetSteps(pieces, g, {
-    zip: true, depth: D, bind: true, pre,
-    attachText: 'Lege die Klettlaschen zur Schlaufe gefaltet zwischen die Lagen: 3 gleichmäßig verteilt an der Oberseite (in die Naht Blende/Seitenteil), 2 an der Unterrohrseite, 1 an der Sitzrohrseite – Schlaufen zeigen nach innen, offene Enden bündig mit der Kante.',
+    zip: true, depth: D, bind: true,
+    pre: [velcro('3 Oberrohr-Laschen gleichmäßig verteilt auf eine Blendenhälfte neben dem Reißverschluss, 2 Unterrohr-Laschen und 1 Sitzrohr-Lasche mittig auf den Steg (die Stegabschnitte erkennst du an den Rundungs-Knipsen)')],
     post: [{
       id: 'finish', title: 'Wenden und montieren', tech: ['wenden'],
       goal: 'Die Tasche sitzt satt im Rahmendreieck.',
-      action: 'Wende die Tasche durch den Reißverschluss und forme die Ecken aus. Setze sie ins Rahmendreieck (Reißverschluss auf der Antriebsseite oder nach Wunsch) und ziehe die Klettlaschen um die Rohre.',
+      action: 'Wende die Tasche durch den Reißverschluss und forme die Ecken aus. Setze sie ins Rahmendreieck, der Reißverschluss liegt oben. Ziehe die Oberrohr-Laschen so, dass die Tasche 5 mm unter dem Rohr hängt und der Schieber frei läuft, dann die übrigen Laschen um die Rohre.',
       check: 'Die Tasche berührt Kurbeln und Knie nicht und wackelt beim Wiegetritt nicht.',
-      mistake: { problem: 'Tasche zu breit – Knie streifen.', avoid: 'Breite 5–7 cm wählen; bei schmalem Q-Faktor eher 5 cm.' },
+      mistake: { problem: 'Schieber klemmt am Oberrohr.', avoid: 'Oberrohr-Laschen nicht ganz straff ziehen, 5 mm Luft lassen; einen Zipper-Anhänger aus Kordel anknoten.' },
       scene: new SceneBuilder(pieces).shape(g.outline, 'outer', 'rs', { key: 'final' }).done(60),
     }],
   });
   return {
-    prep: commonPrep(['Rahmen messen: Innenmaße zwischen den Rohren, nicht Rohrmitte zu Rohrmitte. Nahtwerk zieht ringsum 1,2 cm für Rohre und Schweißnähte ab.']),
+    prep: commonPrep(['Rahmen messen: Innenmaße zwischen den Rohren, nicht Rohrmitte zu Rohrmitte. Nahtwerk zieht ringsum 1,2 cm für Rohre und Schweißnähte ab.', 'Breite vor dem Zuschnitt wählen: 5–7 cm; bei schmalem Q-Faktor oder breiten Knien eher 5 cm.']),
     pieces, seams: g.seams, steps,
     sizeLabel: `Dreieck ${de(a / 10)}/${de(b / 10)}/${de(c / 10)} cm, ${de(D / 10)} cm breit`,
     summary: [{ label: 'Oberrohr (innen)', value: `${de(a / 10)} cm` }, { label: 'Breite', value: `${de(D / 10)} cm` }, { label: 'Volumen', value: `ca. ${de(vol, 1)} l` }, { label: 'Reißverschluss', value: `${de(zl / 10)} cm` }],
     notes: D > 70 ? ['Über 7 cm Breite stoßen viele Fahrer mit den Knien an.'] : [],
-    materials: [{ group: 'Stoff', name: 'X-Pac, Cordura 500D oder beschichtetes Nylon 210D', qty: '', fabric: 'outer' }, ...matsZip(zl),
+    materials: [{ group: 'Stoff', name: 'X-Pac, Cordura 500D oder beschichtetes Nylon 210D', qty: '', fabric: 'outer' }, ...matsZip(zl, g.topLen + g.restLen),
       { group: 'Kurzwaren', name: 'Klettband-Gurte 20 mm × 22 cm', qty: '6' }, { group: 'Garn & Nadel', name: 'Polyester-Allesnäher, Jeansnadel 90/14', qty: '1 Spule' }],
     tools: ['Nähmaschine', 'Reißverschlussfuß', 'Stoffklammern', 'Maßband (Rahmen messen)', 'Feuerzeug'],
   };
@@ -207,7 +216,7 @@ function buildTopTube(p: Params): Draft {
   const pieces = [...g.pieces, web('vtt', 'Klettlasche Oberrohr', 220, 2, 'Klettband-Gurt 20 mm'), web('vst', 'Klettlasche Steuerrohr', 260, 1, 'Klettband-Gurt 20 mm')];
   const steps = gussetSteps(pieces, g, {
     zip: true, depth: D, bind: true,
-    attachText: 'Lege zwei Klettlaschen als Schlaufe in die Naht an der Unterseite (Oberrohr) und eine vorn (Steuerrohr) zwischen die Lagen – Schlaufen zeigen nach innen.',
+    pre: [velcro('2 Oberrohr-Laschen mittig auf den Steg an der Unterseite (je 4 cm von den Enden der geraden Unterseite) und die lange Steuerrohr-Lasche waagerecht ans vordere Stegende, 2 cm unter der Oberkante')],
     post: [{
       id: 'finish', title: 'Wenden und montieren', tech: ['wenden'],
       goal: 'Snacks und Handy griffbereit auf dem Oberrohr.',
@@ -221,7 +230,7 @@ function buildTopTube(p: Params): Draft {
     prep: commonPrep(), pieces, seams: g.seams, steps,
     sizeLabel: `${de(L / 10)} × ${de(H / 10)} × ${de(D / 10)} cm`,
     summary: [{ label: 'Länge', value: `${de(L / 10)} cm` }, { label: 'Höhe', value: `${de(H / 10)} cm` }, { label: 'Breite', value: `${de(D / 10)} cm` }],
-    notes: [], materials: [{ group: 'Stoff', name: 'X-Pac oder Cordura 500D', qty: '', fabric: 'outer' }, ...matsZip(zl), { group: 'Kurzwaren', name: 'Klettband-Gurte 20 mm', qty: '3' }, { group: 'Garn & Nadel', name: 'Polyester-Allesnäher, Jeansnadel 90/14', qty: '1 Spule' }],
+    notes: [], materials: [{ group: 'Stoff', name: 'X-Pac oder Cordura 500D', qty: '', fabric: 'outer' }, ...matsZip(zl, g.topLen + g.restLen), { group: 'Kurzwaren', name: 'Klettband-Gurte 20 mm', qty: '3' }, { group: 'Garn & Nadel', name: 'Polyester-Allesnäher, Jeansnadel 90/14', qty: '1 Spule' }],
     tools: ['Nähmaschine', 'Reißverschlussfuß', 'Stoffklammern', 'Feuerzeug'],
   };
 }
@@ -257,8 +266,8 @@ function buildHip(p: Params): Draft {
   const feature: Piece = rect('feature', 'Webstoff-Feld', 'contrast', 1, pw, ph, 12, {}, { note: 'Ein Stück gewebter Stoff (z. B. Ikat, Kilim, Webband-Patchwork) – das Herz der Tasche. Kanten 12 mm einschlagen.', marks: [{ kind: 'fold', pts: [pt(0, 0), pt(pw, 0)] }] });
   const panelP = g.pieces[0];
   panelP.marks.push({ kind: 'line', pts: [pt(W / 2 - pw / 2, H * 0.3), pt(W / 2 + pw / 2, H * 0.3), pt(W / 2 + pw / 2, H * 0.3 + ph), pt(W / 2 - pw / 2, H * 0.3 + ph), pt(W / 2 - pw / 2, H * 0.3)], label: 'Webstoff-Feld (nur Vorderteil)' });
-  const belt = Math.round(num(p, 'waist') * 10 * 0.6 / 10) * 10;
-  const pieces = [...g.pieces, feature, web('tabL', 'Gurtlasche links', 120, 1, 'Gurtband 25 mm'), web('belt', 'Hüftgurt', belt, 1, 'Gurtband 25 mm'), web('beltF', 'Hüftgurt Buchse', 160, 1, 'Gurtband 25 mm')];
+  const belt = Math.round((num(p, 'waist') - W + 250) / 10) * 10; // Umfang − Taschenbreite + 25 cm zum Verstellen
+  const pieces = [...g.pieces, feature, web('tabL', 'Gurtlasche Buchse (rechts)', 150, 1, 'Gurtband 25 mm'), web('belt', 'Hüftgurt (links)', belt, 1, 'Gurtband 25 mm')];
   const S = () => new SceneBuilder(pieces);
   const featStep: Step = (() => {
     const sc = S();
@@ -270,7 +279,7 @@ function buildHip(p: Params): Draft {
     return {
       id: 'feature', title: 'Webstoff-Feld aufsteppen', tech: ['aufgesetzte-tasche', 'absteppen'],
       goal: 'Das Vorderteil bekommt sein Gesicht: ein Feld aus gewebtem Stoff.',
-      action: 'Bügle die Kanten des Webstoff-Felds rundum 12 mm nach links um. Lege es mit der rechten Seite nach oben genau auf die Markierung des Vorderteils und steppe es 3 mm von der Kante rundherum auf.',
+      action: 'Versäubere zuerst alle Kanten des Webstoff-Felds mit Zickzack, dann bügle sie rundum 12 mm nach links um. Lege es mit der rechten Seite nach oben genau auf die Kreidemarkierung des Vorderteils und steppe es 3 mm von der Kante rundherum auf.',
       stitch: 'Geradstich 3 mm, Topstitch-Garn', sa: '12 mm Einschlag',
       check: 'Das Feld sitzt mittig und gerade, die Ecken sind spitz eingeschlagen.',
       mistake: { problem: 'Grober Webstoff franst unter dem Einschlag aus.', avoid: 'Kanten vorher mit Zickzack versäubern oder Bügeleinlage auf die Rückseite bügeln.' },
@@ -279,23 +288,23 @@ function buildHip(p: Params): Draft {
   })();
   const steps = gussetSteps(pieces, g, {
     zip: true, depth: D, bind: true, pre: [featStep],
-    attachText: 'Fädle die Buchse auf die Gurtlasche, lege sie doppelt und schiebe sie an der rechten Schmalseite, der Hüftgurt (mit Leiterende) an der linken Schmalseite jeweils auf halber Höhe zwischen die Lagen – Gurte zeigen nach innen.',
+    attachText: 'Fädle die Buchse auf die Gurtlasche und lege sie doppelt. Schiebe sie an der rechten Schmalseite, das Hüftgurtband mit einem Ende an der linken Schmalseite – jeweils auf halber Höhe, 2,5 cm über die Kante hinaus zwischen die Lagen, Gurte zeigen nach innen.', names: { a: 'das Vorderteil (mit Webstoff-Feld)', b: 'das Rückteil', cut: 'Schneide Vorder- und Rückteil zu und übertrage die Webfeld-Markierung auf die rechte Seite des Vorderteils.' },
     post: [{
       id: 'finish', title: 'Wenden, Gurt einfädeln', tech: ['wenden', 'schnallen'],
       goal: 'Die Hüfttasche ist fertig und passt um Hüfte oder Brust.',
-      action: 'Wende die Tasche durch den Reißverschluss. Fädle das freie Ende des Hüftgurts durch den Stecker der Steckschnalle (verstellbar), schlage das Ende 2 cm um und steppe es fest (Stopper).',
+      action: 'Wende die Tasche durch den Reißverschluss. Nähe an beiden Gurtansätzen zusätzlich eine [[Box-X-Naht|Box-X]] durch Steg und Gurt. Fädle das freie Ende des Hüftgurts durch den Stecker der Steckschnalle (verstellbar), schlage das Ende 2 cm um und steppe es fest (Stopper).',
       check: 'Die Tasche trägt sich als Hüfttasche und quer über die Brust (Sling).',
       mistake: { problem: 'Gurt rutscht durch die Schnalle.', avoid: 'Gurt korrekt über den Mittelsteg der Schnalle zurückführen und das Ende mit einem Stopper sichern.' },
       scene: S().shape(g.outline, 'outer', 'rs', { key: 'final' }).rect(W / 2 - pw / 2, H * 0.3, pw, ph, 'contrast', 'rs', { key: 'feature' }).done(40),
     }],
   });
   return {
-    prep: commonPrep(['Webstoff: Kaufe einen Rest gewebten Stoff (Ikat, Kilim, Jacquard, Webband) oder nimm ein Stück, das dir etwas bedeutet. Die Tasche lebt von diesem Feld.']),
+    prep: commonPrep(['Webstoff: Kaufe einen Rest gewebten Stoff (Ikat, Kilim, Jacquard, Webband) oder nimm ein Stück, das dir etwas bedeutet. Die Tasche lebt von diesem Feld.', 'Gurte, die in einer Naht stecken, ragen immer 2,5 cm über die Kante hinaus – so reißen sie nicht aus.']),
     pieces, seams: g.seams, steps,
     sizeLabel: `${de(W / 10)} × ${de(H / 10)} × ${de(D / 10)} cm`,
     summary: [{ label: 'Breite', value: `${de(W / 10)} cm` }, { label: 'Höhe', value: `${de(H / 10)} cm` }, { label: 'Tiefe', value: `${de(D / 10)} cm` }, { label: 'Gurt', value: `${de(belt / 10)} cm` }],
-    notes: [], materials: [{ group: 'Stoff', name: 'Cordura 500D oder gewachster Canvas', qty: '', fabric: 'outer' }, { group: 'Stoff', name: 'Webstoff-Feld: gewebter Stoff deiner Wahl', qty: '', fabric: 'contrast' }, ...matsZip(zl),
-      { group: 'Kurzwaren', name: 'Gurtband 25 mm', qty: `${de((belt + 280) / 10)} cm` }, { group: 'Hardware', name: 'Steckschnalle 25 mm', qty: '1' }, { group: 'Garn & Nadel', name: 'Allesnäher + Topstitch-Garn, Jeansnadel 100/16', qty: 'je 1' }],
+    notes: [], materials: [{ group: 'Stoff', name: 'Cordura 500D oder gewachster Canvas', qty: '', fabric: 'outer' }, { group: 'Stoff', name: 'Webstoff-Feld: gewebter Stoff deiner Wahl', qty: '', fabric: 'contrast' }, ...matsZip(zl, g.topLen + g.restLen),
+      { group: 'Kurzwaren', name: 'Gurtband 25 mm', qty: `${de((belt + 150) / 10)} cm` }, { group: 'Hardware', name: 'Steckschnalle 25 mm', qty: '1' }, { group: 'Garn & Nadel', name: 'Allesnäher + Topstitch-Garn, Jeansnadel 100/16', qty: 'je 1' }],
     tools: ['Nähmaschine', 'Reißverschlussfuß', 'Stoffklammern', 'Bügeleisen', 'Feuerzeug'],
   };
 }
@@ -339,7 +348,7 @@ function buildMessenger(p: Params): Draft {
   const fw = Math.round(W * 0.62), fhh = Math.round(fh * 0.45);
   const feature = rect('feature', 'Webstoff-Feld', 'contrast', 1, fw, fhh, 12, {}, { note: 'Gewebter Stoff, Kanten 12 mm einschlagen, auf die Klappe steppen.' });
   flap.marks.push({ kind: 'line', pts: [pt((W + 6) / 2 - fw / 2, fh * 0.35), pt((W + 6) / 2 + fw / 2, fh * 0.35), pt((W + 6) / 2 + fw / 2, fh * 0.35 + fhh), pt((W + 6) / 2 - fw / 2, fh * 0.35 + fhh), pt((W + 6) / 2 - fw / 2, fh * 0.35)], label: 'Webstoff-Feld' });
-  const strap = Math.round((num(p, 'body') * 10) * 0.75 / 10) * 10;
+  const strap = Math.round((num(p, 'body') * 0.75) / 10) * 10; // ca. 75 % der Körpergröße
   const pieces: Piece[] = [...g.pieces, flap, flapL, feature, web('strap', 'Schultergurt', strap, 1, 'Gurtband 38 mm', 38), web('strapTab', 'Gurtlasche', 160, 2, 'Gurtband 38 mm', 38), web('clipM', 'Klappengurt Stecker', 200, 2, 'Gurtband 20 mm', 20), web('clipF', 'Klappengurt Buchse', 90, 2, 'Gurtband 20 mm', 20)];
   const S = () => new SceneBuilder(pieces);
   const flapSteps: Step[] = [];
@@ -352,10 +361,10 @@ function buildMessenger(p: Params): Draft {
     flapSteps.push({
       id: 'flap-front', title: 'Klappe gestalten', tech: ['aufgesetzte-tasche', 'gurtband'],
       goal: 'Die Klappe trägt das Webstoff-Feld und die beiden Verschlussgurte.',
-      action: 'Bügle die Kanten des Webstoff-Felds 12 mm nach links und steppe es 3 mm von der Kante auf die Markierung der Klappe. Fädle die Stecker auf die Klappengurte, lege sie so auf die rechte Seite der Klappe, dass der Stecker 1 cm über die Unterkante hinausragt und die Gurte nach oben zeigen, und hefte sie 5 mm von der Kante fest.',
+      action: 'Versäubere die Kanten des Webstoff-Felds mit Zickzack, bügle sie 12 mm nach links und steppe das Feld 3 mm von der Kante auf die Markierung der Klappe. Lege dann jeden Klappengurt (noch ohne Stecker) einfach auf die rechte Seite der Klappe: ein Ende bündig mit der Unterkante bei ¼ bzw. ¾ der Breite, der Gurt zeigt zur Klappenmitte. 5 mm von der Kante festheften.',
       stitch: 'Geradstich 3 mm', sa: '12 mm Einschlag / 5 mm Heften',
       check: 'Die Gurte sitzen bei ¼ und ¾ der Breite, das Feld ist mittig.',
-      mistake: { problem: 'Stecker verschwinden nach dem Wenden in der Klappe.', avoid: 'Stecker zeigen vor dem Zusammennähen nach außen über die Kante, die Gurte liegen auf der Klappenfläche.' },
+      mistake: { problem: 'Gurtende ragt über die Kante und wird beim Nähen verdreht.', avoid: 'Vor dem Zusammennähen liegt der Gurt ganz auf der Klappe nach innen, nichts ragt über die Kante.' },
       scene: sc.done(40),
     });
     const sc2 = S();
@@ -367,7 +376,7 @@ function buildMessenger(p: Params): Draft {
       goal: 'Eine feste, saubere Klappe.',
       action: 'Lege Klappe und Klappenfutter [[rechts auf rechts]] (die Gurte liegen dazwischen). Nähe beide Seiten und die Unterkante, die Oberkante bleibt offen. Ecken zurückschneiden, wenden, ausformen, flach drücken und 5 mm rundherum absteppen.',
       stitch: 'Geradstich 3 mm · Absteppen 3,5 mm', sa: '10 mm',
-      check: 'Die Stecker hängen außen an der Unterkante, die Ecken sind spitz.',
+      check: 'Nach dem Wenden ragen die Gurte unten aus der Klappe. Fädle jetzt die Stecker auf (verstellbar), schlage die Enden 2 cm um und steppe sie fest.',
       mistake: { problem: 'Gurt in der Seitennaht mitgefasst.', avoid: 'Gurte vor dem Nähen zur Mitte legen und klammern.' },
       scene: sc2.done(40), doctor: ['ecken-rund'],
     });
@@ -380,7 +389,7 @@ function buildMessenger(p: Params): Draft {
     return {
       id: 'hem', title: 'Öffnungskante des Vorderteils säumen', tech: ['saum'],
       goal: 'Die Öffnung vorn ist sauber verarbeitet.',
-      action: 'Schlage die Oberkante des Vorderteils 10 mm und dann 20 mm zur linken Seite um und steppe 18 mm unter der Kante ab. Das Rückteil bleibt offen – dort kommt die Klappe an.',
+      action: 'Schlage die Oberkante des Vorderteils und beide Schmalenden des Stegs je 10 mm und dann 20 mm zur linken Seite um und steppe 18 mm unter der Kante ab. Das Rückteil bleibt offen – dort kommt die Klappe an.',
       stitch: 'Geradstich 3,5 mm', sa: '10 + 20 mm',
       check: 'Saum gleichmäßig breit, flach.', mistake: { problem: 'Beide Seitenteile gesäumt.', avoid: 'Nur das Vorderteil (ohne Klappe) säumen.' },
       scene: sc.done(40),
@@ -397,18 +406,18 @@ function buildMessenger(p: Params): Draft {
       goal: 'Die Klappe hängt fest am Rückteil.',
       action: 'Lege die Klappe mit der Außenseite (Webstoff-Feld) auf die rechte Seite des Rückteils, offene Kanten bündig mit dessen Oberkante, Klappe zeigt nach unten. Nähe 10 mm von der Kante und fasse die Nahtzugabe mit Einfassband ein.',
       stitch: 'Geradstich 3 mm', sa: '10 mm',
-      check: 'Hochgeklappt verdeckt die Klappe das Rückteil, heruntergeklappt die Vorderseite.',
+      check: 'Nach dem Nähen zeigt das Webfeld nach hinten. Über die Öffnung nach vorn gelegt, liegt das Webfeld außen.',
       mistake: { problem: 'Klappe zeigt nach dem Hochklappen das Futter nach außen.', avoid: 'Außenseite der Klappe liegt beim Nähen auf der rechten Seite des Rückteils.' },
       scene: sc.done(50),
     };
   })();
   const steps = gussetSteps(pieces, g, {
     zip: false, depth: D, bind: true, pre: [...flapSteps, hemStep], mid: [flapAttach],
-    attachText: 'Hefte vorher die Buchsen auf ihren Gurtlaschen auf das Vorderteil (bei ¼ und ¾ der Breite, 5 cm über der Bodenrundung, Box-X).',
+    attachText: 'Fädle vorher jede Buchse auf ein 9-cm-Gurtstück und lege es doppelt. Nähe die offenen Enden (1 cm untergeschlagen) mit Box-X auf die rechte Seite des Vorderteils bei ¼ und ¾ der Breite, 5 cm über der Bodenrundung, Buchse zeigt nach oben – prüfe vorher, dass der Klappenstecker bis dorthin reicht.', names: { a: 'das Vorderteil', b: 'das Rückteil (mit Klappe)', cut: 'Schneide Vorder- und Rückteil zu.' }, open: true,
     post: [{
       id: 'strap', title: 'Gurtlaschen und Schultergurt', tech: ['box-x', 'schnallen', 'wenden'],
       goal: 'Der breite Schultergurt ist verstellbar befestigt.',
-      action: 'Wende die Tasche. Lege je eine Gurtlasche (38 mm) mittig auf die beiden Stegenden an der Öffnung, 4 cm tief, und nähe sie mit [[Box-X-Naht|Box-X]] durch Steg und Saum. Fädle den Schultergurt durch eine Leiterschnalle an der einen Lasche und nähe das andere Ende an die zweite Lasche (Box-X).',
+      action: 'Wende die Tasche. Fädle die Leiterschnalle auf eine Gurtlasche und lege sie doppelt (8 cm). Lege die offenen Enden 4 cm tief auf die Außenseite eines Stegendes, Schnalle zeigt nach oben, und nähe sie mit [[Box-X-Naht|Box-X]] durch Steg und Saum. Die zweite Lasche ohne Schnalle als Schlaufe ans andere Stegende. Schultergurt: ein Ende durch die Schlaufe, 4 cm zurücklegen, Box-X; das andere Ende durch die Leiterschnalle, 2 cm umschlagen und feststeppen (Stopper).',
       check: 'Mit 5 kg Inhalt halten Laschen und Gurt ohne Nachgeben.',
       mistake: { problem: 'Lasche reißt aus dem Steg.', avoid: 'Box-X durch Steg UND Saum nähen, nie nur durch eine Lage.' },
       scene: S().shape(g.outline, 'outer', 'rs', { key: 'final' }).done(40), doctor: ['naht-reisst', 'zu-dick'],

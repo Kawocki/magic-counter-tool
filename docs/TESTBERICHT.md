@@ -110,3 +110,43 @@ Nächste Schritte:
 2. Armlochtiefe, Kragen und Ärmellänge mit echten Messungen kalibrieren.
 3. Varianten mit hohem Nutzen ergänzen: Ärmel mit Schlitz und Knopfmanschette, Kragen mit Steg, Seitentaschen.
 4. Einen „Passform-Doktor“ einbauen: Problem am Probeteil → konkrete Parameteränderung.
+
+---
+
+## Nachtrag Runde 2 (02.12.2026)
+
+**Neu:**
+- Formatwahl beim Download: A4, A3, US-Letter, A0, Plotterrolle 91,4 cm und 61 cm, SVG 1:1. Optional ohne Nahtzugabe und mit Teileauswahl.
+- Design „Werkbank“ (dunkel) mit eigener Tablet-Stufe.
+- 8 neue Muster:
+
+| Nr. | Muster |
+|---|---|
+| 05 | Packsack |
+| 06 | Lenkerrolle |
+| 07 | Rahmentasche |
+| 08 | Oberrohrtasche |
+| 09 | Hüfttasche |
+| 10 | Messenger |
+| 11 | Weite Hose |
+| 12 | Werkstattschürze |
+
+**Automatisch getestet:** 245 Tests, alle grün.
+- Geometrie und Nahtlängen aller 12 Muster in jeweils 2–3 Varianten.
+- Jedes Exportformat (MediaBox, Kontrollquadrat, Rolle = 1 Seite), Export ohne Nahtzugabe, Teileauswahl, SVG in mm.
+- Gerenderter Drucktest für alle Muster.
+- Neu: Plausibilitätstest für Gurtband- und Kurzwarenlängen (5 cm bis 2,5 m). Er fängt den gefundenen Faktor-10-Fehler künftig ab.
+
+**Barrierefreiheit:** axe-core findet 0 WCAG-AA-Verstöße.
+
+**Responsiv:** 53 Seiten in 390, 768 und 1024 px Breite ohne horizontalen Überlauf und ohne Skriptfehler. Endstände in `screenshots/final/` (Handy, Tablet hoch, Tablet quer, Desktop).
+
+**Anfänger-Review 2:** 42 Befunde zu den neuen Mustern, alle eingearbeitet. Die wichtigsten:
+- Gurtlängen von Hüft- und Schultergurt waren um den Faktor 10 zu lang.
+- Gurte beim Packsack und bei der Lenkerrolle werden jetzt erst nach dem Säumen mit Box-X auf den Saum genäht.
+- Klettlaschen sind einseitig statt als geschlossener Ring angenäht.
+- Die Klappengurte des Messengers bekommen die Stecker erst nach dem Wenden.
+- Hose: Mittelnaht wird zurückgeschnitten und versäubert statt eingeknipst. Tunnel auf 4 cm vergrößert, Kordellöcher verstärkt.
+- Schürze: Armausschnitt mit Hilfsnaht, Hüftlaschen ragen über die Kante.
+
+**Weiterhin nicht getestet:** Kein neues Muster wurde am Stoff genäht. Die Hosenkonstruktion und die Klettlaschen-Positionen sollten zuerst an einem Probeteil geprüft werden.

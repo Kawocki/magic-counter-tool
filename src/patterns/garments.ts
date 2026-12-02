@@ -12,7 +12,7 @@ import { commonPrep, lookParams, threadOf, shade, hwColor, f1, de, weaveDefs } f
 import { rect, web, SA } from './gear';
 import { SIZES, bodyFor } from './sizes';
 
-const CASING = 45, HEM = 30;
+const CASING = 50, HEM = 30; // Tunnel 10 + 40 mm (Gummi 30 mm + Kordel)
 const FITS: Record<string, { ease: number; leg: number; label: string }> = {
   relaxed: { ease: 160, leg: 0.42, label: 'locker' },
   wide: { ease: 260, leg: 0.58, label: 'weit (Sakhu/Fischer-Stil)' },
@@ -63,7 +63,7 @@ function buildPants(p: Params): Draft {
     ],
     notches: [{ edge: 'out', at: yh }, { edge: 'in', at: (L - CD) * 0.5 }],
     grain: [pt((Wf - extF) / 2, CD), pt((Wf - extF) / 2, L - 120)],
-    marks: cord ? [{ kind: 'buttonhole', pts: [pt(25, -30), pt(25, -12)], label: 'Kordelloch' }] : [],
+    marks: cord ? [{ kind: 'buttonhole', pts: [pt(25, -40), pt(25, -22)], label: 'Kordelloch' }] : [],
     labelAt: pt((Wf - extF) / 2, (CD + L) / 2),
   };
   const backP: Piece = {
@@ -170,7 +170,7 @@ function pantsSteps(pieces: Piece[], d: ReturnType<typeof draftPants>, cord: boo
     out.push({
       id: 'cf', title: 'Vordere Mittelnaht nähen', tech: ['rechts-auf-rechts'],
       goal: 'Die beiden Vorderhosen hängen in der Mitte zusammen.',
-      action: 'Lege die zwei Vorderhosen [[rechts auf rechts]], Mittelkanten bündig. Nähe die vordere Mittelnaht vom Bund bis zum Schritt. In der Rundung die Nahtzugabe alle 1,5 cm bis 3 mm vor die Naht einschneiden.',
+      action: 'Lege die zwei Vorderhosen [[rechts auf rechts]], Mittelkanten bündig. Nähe die vordere Mittelnaht vom Bund bis zum Schritt und steppe die Rundung ein zweites Mal. Nicht einschneiden: Schneide im unteren Bogen beide Nahtzugaben auf 6 mm zurück und versäubere sie dort zusammen mit Zickzack. Oben die Nahtzugabe auseinanderbügeln, im Bogen zur linken Hosenseite legen.',
       stitch: 'Geradstich 2,5 mm (in der Rundung doppelt nähen)', sa: '10 mm',
       check: 'Die Rundung liegt nach dem Bügeln glatt.', mistake: { problem: 'Naht reißt beim Hinsetzen.', avoid: 'Die Schrittrundung zweimal übereinander nähen.' },
       scene: sc.done(50), doctor: ['naht-reisst'],
@@ -184,7 +184,7 @@ function pantsSteps(pieces: Piece[], d: ReturnType<typeof draftPants>, cord: boo
     out.push({
       id: 'cb', title: 'Hintere Mittelnaht nähen', tech: ['rechts-auf-rechts'],
       goal: 'Die beiden Hinterhosen hängen in der Mitte zusammen.',
-      action: 'Lege die zwei Hinterhosen [[rechts auf rechts]] und nähe die hintere Mittelnaht vom Bund bis zum Schritt, Rundung doppelt nähen und einschneiden.',
+      action: 'Lege die zwei Hinterhosen [[rechts auf rechts]] und nähe die hintere Mittelnaht vom Bund bis zum Schritt, Rundung doppelt steppen, im Bogen auf 6 mm zurückschneiden und zusammen versäubern. Im Bogen die Nahtzugabe zur rechten Hosenseite legen – so liegen vorn und hinten später in verschiedene Richtungen.',
       stitch: 'Geradstich 2,5 mm', sa: '10 mm',
       check: 'Die hintere Mitte ist höher als die vordere – das ist Absicht (Sitzzugabe).', mistake: { problem: 'Vorder- statt Hinterhosen zusammengenäht.', avoid: 'Kreidebuchstaben „V“/„H“ prüfen.' },
       scene: sc.done(50),
@@ -222,15 +222,15 @@ function pantsSteps(pieces: Piece[], d: ReturnType<typeof draftPants>, cord: boo
   {
     const sc = S();
     sc.rect(0, 0, 400, 140, 'outer', 'ws', { key: 'casing' });
-    sc.fold(pt(0, 10), pt(400, 10)); sc.fold(pt(0, 45), pt(400, 45));
+    sc.fold(pt(0, 10), pt(400, 10)); sc.fold(pt(0, 50), pt(400, 50));
     sc.stitch([pt(0, 42), pt(170, 42)], true); sc.stitch([pt(230, 42), pt(400, 42)], true);
     sc.label(pt(200, 70), '4 cm Öffnung an der hinteren Mitte', 'middle', 'red');
-    sc.label(pt(200, -16), '1 cm + 3,5 cm umbügeln, knappkantig steppen');
+    sc.label(pt(200, -16), '1 cm + 4 cm umbügeln, knappkantig steppen');
     out.push({
       id: 'casing', title: cord ? 'Kordellöcher und Tunnelbund' : 'Tunnelbund nähen', tech: ['saum', ...(cord ? ['knopfloch'] : [])],
       goal: 'Oben entsteht ein Tunnel für das Gummiband.',
-      action: `${cord ? 'Nähe vorher an den beiden Markierungen der Vorderhosen je ein senkrechtes [[Knopfloch]] (18 mm) und schneide es auf. ' : ''}Bügle die Bundkante 10 mm und dann 35 mm nach links um. Steppe knapp an der unteren Bruchkante rundherum ab und lass an der hinteren Mitte 4 cm offen.`,
-      stitch: 'Geradstich 3 mm', sa: '10 + 35 mm', check: 'Der Tunnel ist überall 3,5 cm breit, die Öffnung liegt hinten.',
+      action: `${cord ? 'Bügle vorher links unter jede Kordelloch-Markierung ein Stück Einlage (3 × 4 cm) und nähe dort je ein senkrechtes [[Knopfloch]] (18 mm) – es liegt nach dem Umbügeln in der äußeren Tunnellage, mindestens 8 mm unter der oberen Bruchkante. ' : ''}Bügle die Bundkante 10 mm und dann 40 mm nach links um. Steppe knapp an der unteren Bruchkante rundherum ab und lass an der hinteren Mitte 4 cm offen.`,
+      stitch: 'Geradstich 3 mm', sa: '10 + 40 mm', check: 'Der Tunnel ist überall 4 cm breit, Gummi und Kordel passen zusammen hinein.',
       mistake: { problem: 'Tunnel zu schmal – Gummi passt nicht.', avoid: 'Mit einem Stück Gummiband die Breite vor dem Steppen prüfen.' },
       scene: sc.done(40),
     });
@@ -359,14 +359,14 @@ function buildApron(p: Params): Draft {
   {
     const sc = S(); sc.piece('apron', 'rs', W / 2, L / 2); sc.piece('pocket', 'rs', W + 60 + pw / 2, ph / 2); sc.piece('chest', 'rs', W + 60 + (bib - 60) / 2, ph + 80 + 75);
     steps.push({ id: 'cut', title: 'Zuschneiden und markieren', tech: ['zuschnitt', 'knipsen', 'anzeichnen'], goal: 'Schürze und Taschen liegen bereit, Taschenlinien sind übertragen.',
-      action: 'Schneide Schürze, Werkzeugtaschen und Brusttasche zu (Fadenlauf parallel zur Webkante). Übertrage die Linien „Oberkante Werkzeugtaschen“ und „Oberkante Brusttasche“ mit Kreide auf die rechte Seite. Schneide die Gurtbänder ab und versiegle sie.',
+      action: 'Schneide Schürze, Werkzeugtaschen und Brusttasche zu (Fadenlauf parallel zur Webkante). Übertrage mit Kreide auf die rechte Seite: die Taschenoberkanten, die Fachtrennlinien, die Stiftfachlinien und an beiden Seiten die Taillenhöhe für die Hüftlaschen. PP-Gurtband mit dem Feuerzeug anschmelzen, Baumwollgurt mit Zickzack versäubern.',
       check: 'Alle Linien sind gut sichtbar, die Schürze ist symmetrisch.', mistake: { problem: 'Armausschnitte ungleich.', avoid: 'Schürze vorher in der Mitte falten und beide Seiten vergleichen.' }, scene: sc.done(60), doctor: ['schief-zugeschnitten'] });
   }
   {
     const sc = S(); const a = sc.piece('apron', 'ws', W / 2, L / 2, { flip: true }); sc.stitch(a.edge('armR', 0, undefined, 8), true); sc.stitch(a.edge('armL', 0, undefined, 8), true);
     sc.label(pt(W / 2, -30), 'Armausschnitte: 2 × 1 cm umschlagen, absteppen');
     steps.push({ id: 'arm', title: 'Armausschnitte säumen', tech: ['saum', 'absteppen'], goal: 'Die Rundungen sind sauber gesäumt.',
-      action: 'Schlage beide Armausschnitte 10 mm und noch einmal 10 mm zur linken Seite um. In der Rundung den Stoff dabei leicht dehnen und mit vielen Nadeln fixieren. Steppe 8 mm von der Kante ab.',
+      action: 'Steppe an beiden Armausschnitten 10 mm von der Kante eine Hilfsnaht. Schneide die Rundung alle 1,5 cm bis 2 mm vor diese Naht ein, schlage an der Hilfsnaht um, dann noch einmal 10 mm, und fixiere mit Klammern (bei gewachstem Canvas keine Nadeln). Steppe 8 mm von der Kante ab.',
       stitch: 'Geradstich 3 mm, Topstitch-Garn', sa: '2 × 10 mm', check: 'Die Rundung liegt flach ohne Falten.', mistake: { problem: 'Falten in der Rundung.', avoid: 'Schmal umschlagen (10 mm) – breite Säume legen sich in Kurven nicht.' }, scene: sc.done(50), doctor: ['naht-wellt'] });
   }
   {
@@ -383,14 +383,14 @@ function buildApron(p: Params): Draft {
     let xx = 40; for (const dv of divs) { xx += dv; if (xx < 40 + pw - 20) sc.stitch([pt(xx, L - 260), pt(xx, L - 260 + ph)], true); }
     sc.label(pt(W / 2, L - 290), 'Taschenstreifen auf die Linie, Fächer abnähen');
     steps.push({ id: 'pocket', title: 'Werkzeugtaschen aufsteppen', tech: ['aufgesetzte-tasche', 'absteppen', 'verriegeln'], goal: 'Unten sitzt eine Reihe Fächer für Werkzeug.',
-      action: 'Säume die Oberkante des Taschenstreifens (10 + 20 mm) und bügle die übrigen Kanten 10 mm um. Lege den Streifen mit der Oberkante auf die Kreidelinie und steppe ihn an Seiten und Unterkante 3 mm von der Kante fest. Nähe die Fachtrennlinien von oben nach unten ab, oben jeweils dreifach [[verriegeln]].',
+      action: 'Säume die Oberkante des Taschenstreifens (10 + 20 mm) und bügle die übrigen Kanten 10 mm um. Lege den Streifen mit der Oberkante auf die Kreidelinie und steppe ihn an Seiten und Unterkante 3 mm von der Kante fest. Nähe die Fachlinien (gemessen von der linken Streifenkante) von oben nach unten ab, oben jeweils dreifach [[verriegeln]]. Für dicke Werkzeuge im Fach vor dem Abnähen 1–2 cm Weite zugeben (Streifen leicht wellen lassen).',
       stitch: 'Geradstich 3 mm, Topstitch-Garn', sa: '10 mm', check: `Fächer: ${divs.map((v) => de(v / 10)).join(' / ')} cm – passend zu deinem Werkzeug.`, mistake: { problem: 'Fächer reißen oben ein.', avoid: 'Oben dreifach verriegeln oder ein kleines Dreieck nähen.' }, scene: sc.done(40), doctor: ['naht-reisst'] });
   }
   {
     const sc = S(); sc.piece('apron', 'rs', W / 2, L / 2, { sa: false }); sc.rect(xb + 30, 70, bib - 60, 150, str(p, 'contrastOn') === 'yes' ? 'contrast' : 'outer', 'rs', { key: 'chest' });
     sc.stitch([pt(xb + 60, 70), pt(xb + 60, 220)], true); sc.stitch([pt(xb + 85, 70), pt(xb + 85, 220)], true);
     steps.push({ id: 'chest', title: 'Brusttasche mit Stiftfächern', tech: ['aufgesetzte-tasche'], goal: 'Bleistift, Zollstock und Handy haben ihren Platz.',
-      action: 'Säume die Oberkante der Brusttasche, bügle die anderen Kanten 10 mm um, steppe sie auf die Linie am Latz und nähe die zwei Stiftfächer ab.',
+      action: 'Säume die Oberkante der Brusttasche (10 mm und 20 mm zur linken Seite, 18 mm absteppen), bügle die anderen Kanten 10 mm um, steppe sie auf die Linie am Latz und nähe die zwei Stiftfächer ab.',
       stitch: 'Geradstich 3 mm', sa: '10 mm', check: 'Ein Bleistift steckt fest im schmalen Fach.', mistake: { problem: 'Stiftfach zu eng.', avoid: 'Vor dem Abnähen den Stift einlegen und die Linie danebenziehen.' }, scene: sc.done(40) });
   }
   {
@@ -399,7 +399,7 @@ function buildApron(p: Params): Draft {
     for (const x0 of [10, W - 48]) { sc.webbing([pt(x0 + 19, Hb + 30), pt(x0 + 19, Hb + 110)], 38, 't' + x0); }
     sc.label(pt(W / 2, -30), 'Träger an die Latzecken (innen), Laschen an die Seiten, Box-X');
     steps.push({ id: 'straps', title: 'Kreuzträger und Hüftlaschen annähen', tech: ['box-x', 'gurtband', 'schnallen'], goal: 'Die Schürze trägt sich über Kreuz – kein Zug im Nacken.',
-      action: 'Lege je einen Träger 5 cm tief auf die linke Seite der oberen Latzecken und nähe ihn mit [[Box-X-Naht|Box-X]] fest. Falte die Hüftlaschen zur Schlaufe und nähe sie innen an die Seiten auf Taillenhöhe (Box-X). Die Träger laufen über die Schultern, kreuzen am Rücken und werden durch die gegenüberliegende Lasche geführt und verknotet oder vernäht.',
+      action: 'Lege je einen Träger 5 cm tief auf die linke Seite der oberen Latzecken und nähe ihn mit [[Box-X-Naht|Box-X]] fest (Baumwollgurt vorher 1 cm umschlagen). Lege jede Hüftlasche doppelt, die offenen Enden 4 cm auf die linke Seite an der Taillenmarke, die Schlaufe ragt 3 cm über die Seitenkante hinaus; Box-X. Die Träger laufen über die Schultern, kreuzen am Rücken, gehen durch die gegenüberliegende Schlaufe und werden verknotet oder vernäht.',
       stitch: 'Geradstich 3 mm, Box-X', sa: '–', check: 'Angelegt sitzt der Latz auf Brusthöhe, die Träger liegen flach.', mistake: { problem: 'Latz hängt zu tief.', avoid: 'Länge vor dem endgültigen Vernähen anprobieren und mit einer Sicherheitsnadel fixieren.' }, scene: sc.done(50), doctor: ['naht-reisst', 'zu-dick'] });
   }
   return {

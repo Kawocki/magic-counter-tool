@@ -36,9 +36,9 @@ function tubeSteps(pieces: Piece[], o: { U: number; Lm: number; bothEnds: boolea
     out.push({
       id: 'cut', title: 'Zuschneiden und Gurtband versiegeln', tech: ['zuschnitt', 'knipsen', 'gurtband'],
       goal: 'Alle Teile liegen bereit, die Knipse sind gesetzt, nichts franst.',
-      action: `Schneide den Mantel${o.base ? ' und den runden Boden' : ''} zu, Fadenlauf parallel zur Webkante. Setze alle [[Knips|Knipse]] (5 mm). Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.`,
+      action: `Schneide den Mantel${o.base ? ' und den runden Boden' : ''} zu, Fadenlauf parallel zur Webkante. Setze die [[Knips|Knipse]] (5 mm)${o.base ? ': unten drei im Abstand eines Viertel-Umfangs – die spätere Längsnaht wird der vierte' : ''}. Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.`,
       check: 'Der Mantel ist ein Rechteck mit Knipsen oben und unten. Gurtbandenden sind glatt und hart.',
-      mistake: { problem: 'Mantel zu schmal geschnitten – der Boden passt nicht.', avoid: 'Kontrollquadrat im Ausdruck nachmessen und an der durchgezogenen Linie schneiden.' },
+      mistake: { problem: o.base ? 'Mantel zu schmal geschnitten – der Boden passt nicht.' : 'Mantel zu schmal – die Rolle wird zu dünn, die Säume treffen sich nicht.', avoid: 'Kontrollquadrat im Ausdruck nachmessen und an der durchgezogenen Linie schneiden.' },
       scene: sc.done(50), doctor: ['schief-zugeschnitten', 'gurt-franst'],
     });
   }
@@ -49,12 +49,12 @@ function tubeSteps(pieces: Piece[], o: { U: number; Lm: number; bothEnds: boolea
     for (const y of ends) for (const x of [U / 4, (3 * U) / 4]) { const up = y === 0; sc.webbing([pt(x, up ? 30 : y - 30), pt(x, up ? -70 : y + 70)], 25, `tab${x}${y}`); sc.hw(pt(x, up ? -80 : y + 80), x < U / 2 ? 'buckle-m' : 'buckle-f', up ? -90 : 90, 25); }
     sc.label(pt(U / 2, -110), 'Gurt mit Schnalle an die Knipse, Schnalle zeigt nach außen');
     out.push({
-      id: 'tabs', title: 'Verschlussgurte anheften', tech: ['schnallen', 'heften'],
-      goal: 'An der Rollkante sitzen Stecker und Buchse genau gegenüber.',
-      action: `Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege sie auf die rechte Seite des Mantels an die Knipse der Oberkante${o.bothEnds ? ' (und genauso an der Unterkante)' : ''}: offene Gurtenden bündig mit der Kante, Schnalle zeigt vom Stoff weg nach außen. 5 mm von der Kante festnähen.`,
-      stitch: 'Geradstich 3 mm, zweimal hin und zurück', sa: '5 mm',
+      id: 'tabs', title: 'Verschlussgurte auf den Saum nähen', tech: ['schnallen', 'box-x'],
+      goal: 'An der Rollkante sitzen Stecker und Buchse genau gegenüber und halten Zug aus.',
+      action: `Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege es senkrecht auf die rechte Seite des fertigen Saums, mittig über einen Knips: die offenen Enden 3 cm tief auf dem Saum, die Schnalle steht über die Kante hinaus. Nähe die 3 cm mit einer [[Box-X-Naht]] durch alle Saumlagen fest${o.bothEnds ? ' – an beiden Rollkanten' : ''}.`,
+      stitch: 'Geradstich 3 mm, Box-X 2 × 2,5 cm', sa: '–',
       check: 'Stecker links, Buchse rechts – im Abstand eines halben Umfangs.',
-      mistake: { problem: 'Gurt zeigt nach innen und verschwindet im Saum.', avoid: 'Die Schnalle muss über die Kante hinausstehen, bevor du den Saum umschlägst.' },
+      mistake: { problem: 'Box-X reißt aus.', avoid: 'Immer durch alle Saumlagen nähen und Anfang und Ende verriegeln.' },
       scene: sc.done(60),
     });
   }
@@ -68,9 +68,9 @@ function tubeSteps(pieces: Piece[], o: { U: number; Lm: number; bothEnds: boolea
     out.push({
       id: 'hem', title: o.bothEnds ? 'Beide Rollkanten säumen' : 'Rollkante säumen', tech: ['saum', 'absteppen'],
       goal: 'Feste Kanten, um die sich der Stoff sauber rollen lässt.',
-      action: `Schlage die Oberkante${o.bothEnds ? ' und die Unterkante' : ''} 20 mm und noch einmal 20 mm zur linken Seite um. Die Gurte stehen dabei nach außen. Steppe 17 mm von der Kante ab.`,
+      action: `Schlage die Oberkante${o.bothEnds ? ' und die Unterkante' : ''} 20 mm und noch einmal 20 mm zur linken Seite um und steppe 17 mm von der Kante ab.`,
       stitch: 'Geradstich 3,5 mm', sa: '2 × 20 mm',
-      check: 'Der Saum ist gleichmäßig breit, die Gurte sind im Saum gefasst und stehen über die Kante.',
+      check: 'Der Saum ist gleichmäßig breit und liegt flach.',
       mistake: { problem: 'Saum wellt sich.', avoid: 'Mit Klammern alle 6 cm fixieren, bei Synthetik nur mit dem Fingernagel falzen statt heiß zu bügeln.' },
       scene: sc.done(50), doctor: ['naht-wellt'],
     });
@@ -86,7 +86,7 @@ function tubeSteps(pieces: Piece[], o: { U: number; Lm: number; bothEnds: boolea
     out.push({
       id: 'straps', title: 'Lenkergurte aufnähen', tech: ['box-x', 'gurtband'],
       goal: 'Die Rolle lässt sich mit drei Klettgurten an Lenker und Steuerrohr befestigen.',
-      action: 'Lege die drei Klettgurte quer auf die rechte Seite des Mantels, mittig über die Markierungen in der Mantelmitte. Nähe jeden Gurt in seiner Mitte mit einer [[Box-X-Naht]] (2,5 × 2,5 cm) fest. Die Gurtenden bleiben frei.',
+      action: 'Lege die drei Klettgurte parallel zu den Rollkanten (sie laufen später um den Lenker) auf die rechte Seite des Mantels, mittig über die Markierungen – das ist die Seite gegenüber der späteren Längsnaht. Lege unter jede Stelle auf die linke Seite einen Verstärkungsflicken (Reststoff, 4 × 4 cm). Nähe jeden Gurt in seiner Mitte mit einer [[Box-X-Naht]] (2,5 × 2,5 cm) durch Gurt, Mantel und Flicken. Die Gurtenden bleiben frei.',
       stitch: 'Geradstich 3 mm, Box-X', sa: '–',
       check: 'Die äußeren Gurte liegen im Abstand deines Lenkers, der mittlere passt ums Steuerrohr.',
       mistake: { problem: 'Gurt im Rollbereich – er stört beim Rollen.', avoid: 'Gurte nur zwischen den Rollbereichen (Markierung) aufnähen.' },
@@ -102,7 +102,7 @@ function tubeSteps(pieces: Piece[], o: { U: number; Lm: number; bothEnds: boolea
     out.push({
       id: 'seam', title: 'Mantel zum Schlauch schließen', tech: ['rechts-auf-rechts', 'kappnaht'],
       goal: 'Aus dem Rechteck wird ein Schlauch.',
-      action: 'Falte den Mantel [[rechts auf rechts]], so dass die beiden Längskanten bündig aufeinanderliegen (Säume genau übereinander). Nähe die Längsnaht. Lege beide Nahtzugaben zur Seite und steppe sie 6 mm neben der Naht von rechts fest ([[Kappnaht|falsche Kappnaht]]).',
+      action: `${o.straps ? 'Rolle die freien Enden der Klettgurte eng zur Gurtmitte und klammere sie fest – nichts darf in die Nahtzugabe reichen. ' : ''}Falte den Mantel [[rechts auf rechts]], so dass die beiden Längskanten bündig aufeinanderliegen (Säume genau übereinander). Nähe die Längsnaht. Lege beide Nahtzugaben zur Seite und steppe sie 6 mm neben der Naht von rechts fest ([[Kappnaht|falsche Kappnaht]]).`,
       stitch: 'Geradstich 3 mm · Absteppen 3,5 mm', sa: '10 mm',
       check: 'Die Säume treffen sich an der Naht ohne Stufe.',
       mistake: { problem: 'Säume versetzt – die Rollkante wird schief.', avoid: 'Zuerst die Säume genau aufeinanderstecken, dann zur anderen Seite.' },
@@ -135,13 +135,14 @@ function tubeSteps(pieces: Piece[], o: { U: number; Lm: number; bothEnds: boolea
     out.push({
       id: 'finish', title: 'Wenden und testen', tech: ['wenden', 'schnallen'],
       goal: 'Dein Teil ist fertig und dicht verschließbar.',
-      action: `Wende den Schlauch auf rechts. Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen. Rolle sie mindestens dreimal ein und schließe die Schnalle${o.bothEnds ? ' – an beiden Enden' : ''}.`,
+      action: `${o.base ? 'Wasserdicht: Streiche jetzt, solange der Sack noch auf links ist, Längs- und Bodennaht innen mit Nahtdichtmittel und lass es laut Packung trocknen. ' : ''}Wende den Schlauch auf rechts. ${o.bothEnds ? 'Stopfe Schlafsack oder Jacke durch ein offenes Ende hinein. ' : 'Pack ihn. '}Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen, rolle mindestens dreimal ein und schließe die Schnalle${o.bothEnds ? ' – an beiden Enden' : ''}.`,
       check: 'Gefüllt und geschlossen hält der Verschluss auch kopfüber.',
       mistake: { problem: 'Verschluss geht unter Last auf.', avoid: 'Eng und mindestens dreimal rollen; die Schnalle nicht über eine halbe Rolle schließen.' },
       scene: sc.done(50),
     });
   }
-  return out;
+  const ord = ['cut', 'hem', 'tabs', 'straps', 'seam', 'base', 'finish'];
+  return out.sort((a, b) => ord.indexOf(a.id) - ord.indexOf(b.id));
 }
 
 function cylMock(p: Params, D: number, L: number, horizontal: boolean, caption: string): string {
