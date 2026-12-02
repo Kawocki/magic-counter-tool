@@ -10,4 +10,9 @@ export const VARIANTS: Record<string, [string, Params][]> = {
     ['klein, ohne Schlaufe', { L: 160, W: 60, H: 80, loop: false }],
     ['groß', { L: 350, W: 160, H: 200 }],
   ],
+  overshirt: [
+    ['Gr. 44 körpernah, ohne Taschen', { size: '44', chest: 875, neck: 365, shoulder: 430, arm: 610, wrist: 155, height: 1680, fit: 'slim', pockets: 'none' }],
+    ['Gr. 60 weit, Taschen', { size: '60', chest: 1195, neck: 425, shoulder: 505, arm: 670, wrist: 205, height: 1905, fit: 'loose', pockets: 'patch' }],
+    ['Gr. 52 lang', { size: '52', chest: 1035, neck: 395, shoulder: 470, arm: 645, wrist: 180, height: 1792, lenAdd: 120, sleeveAdd: 40 }],
+  ],
 };

@@ -108,7 +108,7 @@ export function piecePrims(pc: Piece, o: DrawOpts): Prim[] {
   // Beschriftung
   const nb = bbox(net);
   const vertical = nb.h > nb.w * 2.2 && nb.w < 90;
-  const fs = Math.max(3, Math.min(7, Math.min(nb.w, nb.h) / 11));
+  const fs = Math.max(3, Math.min(11, Math.min(nb.w, nb.h) / 11));
   const lines: [string, number, boolean][] = [
     [pc.name.toUpperCase(), fs, true],
     [cutLabel(pc) + (o.mirror ? ' · gespiegelt dargestellt' : ''), fs * 0.62, false],
