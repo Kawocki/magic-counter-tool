@@ -28,7 +28,7 @@ export function renderHome(root: HTMLElement) {
     const fresh = def.techniques.filter((t) => !seen.has(t));
     fresh.forEach((t) => seen.add(t));
     return `
-    <a class="card" href="#/muster/${def.id}">
+    <a class="card" href="#/muster/${def.id}" data-cat="${def.category}" data-lvl="${def.level}">
       <div class="card-head"><span class="nr">${def.nr}</span><span class="cat">${def.category}</span>${levelBar(def.level)}</div>
       <div class="card-fig">${miniPlan(def)}</div>
       <h3>${esc(def.title)}</h3>
@@ -50,20 +50,23 @@ export function renderHome(root: HTMLElement) {
   root.innerHTML = `
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="eyebrow">Schnitt · Zuschnitt · Anleitung · aus einer Quelle</p>
-      <h1>Näh dir deine Ausrüstung.<br><span>Auf den Millimeter.</span></h1>
-      <p class="lead">Nahtwerk konstruiert jeden Schnitt aus deinen Maßen – oder aus dem, was reinsoll. Jede Abbildung der Anleitung zeigt genau deine Teile in deiner Größe. Drucken, projizieren oder direkt am Tablet neben der Maschine nähen.</p>
-      <div class="hero-cta"><a class="btn" href="#/muster/werkzeugrolle">Mit Projekt 01 starten ${icon.arrowR}</a><a class="btn ghost" href="#/lernpfad">Lernpfad ansehen</a></div>
+      <p class="eyebrow">Werkstatt für Kleidung & Ausrüstung · ${PATTERNS.length} Muster</p>
+      <h1>Kauf's nicht.<br>Näh's dir.<br><span>Auf den Millimeter.</span></h1>
+      <p class="lead">Rucksack, Werkzeugrolle, Hemdjacke – gebaut nach deinen Maßen und für das, was du wirklich trägst. Jeder Schnitt wird für dich konstruiert, jedes Anleitungsbild zeigt genau deine Teile. Drucken, beamen oder am Tablet neben der Maschine.</p>
+      <div class="hero-cta"><a class="btn big" href="#/muster/werkzeugrolle">Maschine an. Los geht's ${icon.arrowR}</a><a class="btn ghost big" href="#muster">Alle Muster</a></div>
       <ul class="facts">
         <li><b>${toolsN} → 1 → ${stepsN}</b>Werkzeuge → ein Schnitt → Schritte (Projekt 01)</li>
-        <li><b>1:1</b>PDF für A4 und A0 oder per Beamer direkt auf den Stoff</li>
+        <li><b>1:1</b>A4, A3, Letter, A0, Plotterrolle, SVG – oder per Beamer direkt auf den Stoff</li>
         <li><b>${seamsN}</b>Nahtlängen, bei jeder Änderung nachgemessen</li>
       </ul>
       <figure class="hero-fig">${heroFig}<figcaption>Schritt „Fächer abnähen“ der Werkzeugrolle – gezeichnet aus dem aktuellen Schnitt (${esc(heroDraft.sizeLabel)}). Ändere die Werkzeuge, und dieses Bild ändert sich mit.</figcaption></figure>
     </div>
   </section>
   <section class="wrap" aria-labelledby="h-muster">
-    <div class="sec-head"><h2 id="h-muster">Die Muster</h2><p>Vier Projekte, die aufeinander aufbauen. Jedes ist für sich vollständig.</p></div>
+    <div class="sec-head" id="muster"><h2 id="h-muster">Die Muster</h2><p>Vom ersten Saum bis zum Rucksack. Jedes Projekt ist für sich vollständig.</p></div>
+    <div class="filter" role="group" aria-label="Muster filtern">
+      <button data-f="all" aria-pressed="true">Alle</button><button data-f="Ausrüstung">Ausrüstung</button><button data-f="Bekleidung">Bekleidung</button><button data-f="lvl1">Für Einsteiger</button><button data-f="lvl3">Für Könner</button>
+    </div>
     <div class="cards">${cards}</div>
   </section>
   <section class="wrap features" aria-labelledby="h-feat">
@@ -77,8 +80,17 @@ export function renderHome(root: HTMLElement) {
       <article><h3>Fehler-Doktor</h3><p>Naht wellt sich? Reißverschluss schief? Problem wählen, Ursache und Lösung lesen – verlinkt mit den passenden Schritten.</p></article>
     </div>
   </section>
+  <section class="wrap"><div class="punch"><div><h2>Erstes Projekt? 2 Stunden.</h2><p>Die Werkzeugrolle: nur gerade Nähte, sofort benutzbar – und danach willst du mehr.</p></div><a class="btn big" href="#/muster/werkzeugrolle">Jetzt anfangen ${icon.arrowR}</a></div></section>
   <section class="wrap honest">
     <h2>Ehrlich gesagt</h2>
     <p>Alle Schnitte sind konstruiert und automatisch geprüft (Nahtlängen, Nahtzugaben, Druckmaßstab). Am echten Stoff genäht wurden sie von uns <strong>nicht</strong>. Bei Kleidung gilt deshalb: erst ein Probeteil aus günstigem Stoff, dann der gute Stoff.</p>
   </section>`;
+  root.querySelector('.filter')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button'); if (!b) return;
+    root.querySelectorAll('.filter button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f!;
+    root.querySelectorAll<HTMLElement>('.cards .card').forEach((c) => {
+      c.hidden = !(f === 'all' || c.dataset.cat === f || (f === 'lvl1' && c.dataset.lvl === '1') || (f === 'lvl3' && c.dataset.lvl === '3'));
+    });
+  });
 }
