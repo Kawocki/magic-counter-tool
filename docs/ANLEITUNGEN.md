@@ -1204,3 +1204,187 @@ Die Tasche für jeden Tag: Klappe mit Webstoff-Feld, breiter Gurt, Steckschnalle
 - **Handlung:** Wende die Tasche. Lege je eine Gurtlasche (38 mm) mittig auf die beiden Stegenden an der Öffnung, 4 cm tief, und nähe sie mit [[Box-X-Naht|Box-X]] durch Steg und Saum. Fädle den Schultergurt durch eine Leiterschnalle an der einen Lasche und nähe das andere Ende an die zweite Lasche (Box-X).
 - **So sieht es richtig aus:** Mit 5 kg Inhalt halten Laschen und Gurt ohne Nachgeben.
 - **Typischer Fehler:** Lasche reißt aus dem Steg. – **Vermeiden:** Box-X durch Steg UND Saum nähen, nie nur durch eine Lage.
+
+
+## 11 Weite Hose (Gr. 50, weit (Sakhu/Fischer-Stil))
+
+Deine erste Hose: keine Knöpfe, kein Reißverschluss, nur gute Nähte. Der Schnitt wird aus Hüfte, Taille und Körperhöhe konstruiert – weit und luftig für Sommer, Werkstatt oder Yoga.
+
+### Teile
+- Vorderhose: 2× Oberstoff, gegengleich
+- Hinterhose: 2× Oberstoff, gegengleich
+- Gummiband: 1× Gummiband 30 mm, 84 cm
+- Kordel: 1× Flachkordel 10–15 mm, 147,5 cm
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
+- Probeteil: Eine Hose verzeiht wenig. Nähe zuerst nur die Nähte mit großer Stichlänge aus Reststoff und prüfe Schritttiefe und Länge.
+
+### Material
+- Stoff: Leinen, Baumwoll-Twill, leichter Canvas oder Ripstop (fließend für Sakhu-Stil: Viskose-Leinen)
+- Kurzwaren: Gummiband 30 mm (weich, für Bund) – 84 cm
+- Kurzwaren: Flachkordel 10–15 mm – 147,5 cm
+- Garn & Nadel: Polyester-Allesnäher, Universalnadel 80/12–90/14 – 1 Spule
+
+### Werkzeug
+- Nähmaschine mit Zickzack
+- Sicherheitsnadel (Gummi einziehen)
+- Bügeleisen
+- Maßband, Kreide
+- Stecknadeln
+
+### Schritt 1: Zuschneiden und markieren
+- **Ziel:** Zwei Vorder- und zwei Hinterhosen liegen bereit, jeweils ein linkes und ein rechtes Teil.
+- **Handlung:** Wasche den Stoff vorher. Lege ihn doppelt (rechts auf rechts) und schneide Vorder- und Hinterhose je einmal durch beide Lagen – so entstehen automatisch [[gegengleich|gegengleiche]] Paare. Fadenlauf parallel zur Webkante. Knipse 5 mm einschneiden.
+- **So sieht es richtig aus:** Die Hinterhose ist breiter und hat die längere Schrittrundung. Am Innenbein: vorn ein Knips, hinten zwei.
+- **Typischer Fehler:** Vorder- und Hinterhose verwechselt. – **Vermeiden:** Hinterhose = höhere Mitte und längere Rundung. Schreibe mit Kreide „V“ und „H“ auf die linke Seite.
+
+### Schritt 2: Kanten versäubern
+- **Ziel:** Die Kanten fransen beim Nähen und Waschen nicht aus.
+- **Handlung:** Versäubere an allen vier Teilen Seitennaht, Innenbeinnaht und Mittelnaht mit Zickzack. Bund- und Saumkante bleiben offen.
+- **Stich:** Zickzack: Breite 4 mm, Länge 1,5 mm, rechte Nadel knapp über die Kante
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Kein loser Faden an den Kanten, der Stoff wellt sich nicht.
+- **Typischer Fehler:** Kante zieht sich zusammen. – **Vermeiden:** Stoff nicht ziehen, Stichlänge auf 2 mm erhöhen.
+
+### Schritt 3: Vordere Mittelnaht nähen
+- **Ziel:** Die beiden Vorderhosen hängen in der Mitte zusammen.
+- **Handlung:** Lege die zwei Vorderhosen [[rechts auf rechts]], Mittelkanten bündig. Nähe die vordere Mittelnaht vom Bund bis zum Schritt. In der Rundung die Nahtzugabe alle 1,5 cm bis 3 mm vor die Naht einschneiden.
+- **Stich:** Geradstich 2,5 mm (in der Rundung doppelt nähen)
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Die Rundung liegt nach dem Bügeln glatt.
+- **Typischer Fehler:** Naht reißt beim Hinsetzen. – **Vermeiden:** Die Schrittrundung zweimal übereinander nähen.
+
+### Schritt 4: Hintere Mittelnaht nähen
+- **Ziel:** Die beiden Hinterhosen hängen in der Mitte zusammen.
+- **Handlung:** Lege die zwei Hinterhosen [[rechts auf rechts]] und nähe die hintere Mittelnaht vom Bund bis zum Schritt, Rundung doppelt nähen und einschneiden.
+- **Stich:** Geradstich 2,5 mm
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Die hintere Mitte ist höher als die vordere – das ist Absicht (Sitzzugabe).
+- **Typischer Fehler:** Vorder- statt Hinterhosen zusammengenäht. – **Vermeiden:** Kreidebuchstaben „V“/„H“ prüfen.
+
+### Schritt 5: Seitennähte schließen
+- **Ziel:** Vorder- und Hinterteil sind an beiden Seiten verbunden.
+- **Handlung:** Lege Vorder- und Hinterhose [[rechts auf rechts]], Seitenkanten bündig, Knipse auf Hüfthöhe aufeinander. Nähe beide Seitennähte vom Bund bis zum Saum und bügle sie auseinander.
+- **Stich:** Geradstich 2,8 mm
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Bundkante und Saumkante enden bei vorn und hinten auf gleicher Höhe.
+- **Typischer Fehler:** Unten steht ein Teil über. – **Vermeiden:** Zuerst Bund und Hüftknips stecken, dann zum Saum hin; die Nahtlängen sind gleich.
+
+### Schritt 6: Innenbeinnaht in einem Zug
+- **Ziel:** Die Hose ist geschlossen.
+- **Handlung:** Lege die Innenbeinkanten [[rechts auf rechts]] aufeinander: Einfach- auf Doppelknips, die Mittelnähte im Schritt genau aufeinander (Nahtzugaben in verschiedene Richtungen). Nähe vom einen Saum über den Schritt bis zum anderen Saum.
+- **Stich:** Geradstich 2,5 mm, im Schritt doppelt
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Im Schritt treffen sich die Mittelnähte als Kreuz.
+- **Typischer Fehler:** Versatz im Schritt. – **Vermeiden:** Kreuzung zuerst mit einer Nadel exakt durch beide Nähte stecken.
+
+### Schritt 7: Kordellöcher und Tunnelbund
+- **Ziel:** Oben entsteht ein Tunnel für das Gummiband.
+- **Handlung:** Nähe vorher an den beiden Markierungen der Vorderhosen je ein senkrechtes [[Knopfloch]] (18 mm) und schneide es auf. Bügle die Bundkante 10 mm und dann 35 mm nach links um. Steppe knapp an der unteren Bruchkante rundherum ab und lass an der hinteren Mitte 4 cm offen.
+- **Stich:** Geradstich 3 mm
+- **Nahtzugabe:** 10 + 35 mm
+- **So sieht es richtig aus:** Der Tunnel ist überall 3,5 cm breit, die Öffnung liegt hinten.
+- **Typischer Fehler:** Tunnel zu schmal – Gummi passt nicht. – **Vermeiden:** Mit einem Stück Gummiband die Breite vor dem Steppen prüfen.
+
+### Schritt 8: Gummi einziehen und schließen
+- **Ziel:** Der Bund sitzt fest und bequem.
+- **Handlung:** Stecke eine Sicherheitsnadel in ein Ende des Gummis (84 cm) und schiebe es durch den Tunnel. Das zweite Ende mit einer Nadel außen sichern. Probiere die Hose an, lege die Enden 2 cm überlappend und nähe sie mit Zickzack fest. Danach die Öffnung zusteppen. Die Kordel genauso einziehen; ihre Enden kommen durch die Kordellöcher.
+- **Stich:** Zickzack, mehrmals hin und zurück
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Der Bund liegt gleichmäßig gerafft, das Gummi ist nicht verdreht.
+- **Typischer Fehler:** Gummi im Tunnel verdreht. – **Vermeiden:** Vor dem Zusammennähen das Gummi einmal ganz durch den Tunnel glatt ziehen.
+
+### Schritt 9: Säume nähen
+- **Ziel:** Die Hosenbeine sind sauber abgeschlossen.
+- **Handlung:** Probiere die Länge. Bügle den Saum 10 mm und dann 20 mm nach links um und steppe ihn 18 mm über der Kante ab.
+- **Stich:** Geradstich 3 mm
+- **Nahtzugabe:** 10 + 20 mm
+- **So sieht es richtig aus:** Beide Beine gleich lang, Saum flach.
+- **Typischer Fehler:** Saum dreht sich an den Nähten. – **Vermeiden:** Nahtzugaben im Saum auseinanderlegen und feststecken.
+
+
+## 12 Werkstattschürze (64 × 88,3 cm)
+
+Für Werkstatt, Grill und Nähtisch: Kreuzträger statt Nackenband, Fächer genau für dein Werkzeug. Du übst Säume in Rundungen, aufgesetzte Taschen und Box-X.
+
+### Teile
+- Schürze: 1× Oberstoff
+- Werkzeugtaschen: 1× Kontraststoff
+- Brusttasche: 1× Kontraststoff
+- Kreuzträger: 2× Gurtband 38 mm (Baumwolle oder PP), 109 cm
+- Hüftlasche: 2× Gurtband 38 mm, 16 cm
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
+
+### Material
+- Stoff: Gewachster Canvas, Denim 14 oz oder Segeltuch
+- Stoff: Taschen in Kontrast (Leder-Optik, Cordura)
+- Kurzwaren: Gurtband 38 mm – 250 cm
+- Garn & Nadel: Allesnäher + Topstitch-Garn, Jeansnadel 100/16 – je 1
+
+### Werkzeug
+- Nähmaschine
+- Bügeleisen
+- Lineal, Kreide
+- Stecknadeln
+- Feuerzeug (PP-Gurtband)
+
+### Schritt 1: Zuschneiden und markieren
+- **Ziel:** Schürze und Taschen liegen bereit, Taschenlinien sind übertragen.
+- **Handlung:** Schneide Schürze, Werkzeugtaschen und Brusttasche zu (Fadenlauf parallel zur Webkante). Übertrage die Linien „Oberkante Werkzeugtaschen“ und „Oberkante Brusttasche“ mit Kreide auf die rechte Seite. Schneide die Gurtbänder ab und versiegle sie.
+- **So sieht es richtig aus:** Alle Linien sind gut sichtbar, die Schürze ist symmetrisch.
+- **Typischer Fehler:** Armausschnitte ungleich. – **Vermeiden:** Schürze vorher in der Mitte falten und beide Seiten vergleichen.
+
+### Schritt 2: Armausschnitte säumen
+- **Ziel:** Die Rundungen sind sauber gesäumt.
+- **Handlung:** Schlage beide Armausschnitte 10 mm und noch einmal 10 mm zur linken Seite um. In der Rundung den Stoff dabei leicht dehnen und mit vielen Nadeln fixieren. Steppe 8 mm von der Kante ab.
+- **Stich:** Geradstich 3 mm, Topstitch-Garn
+- **Nahtzugabe:** 2 × 10 mm
+- **So sieht es richtig aus:** Die Rundung liegt flach ohne Falten.
+- **Typischer Fehler:** Falten in der Rundung. – **Vermeiden:** Schmal umschlagen (10 mm) – breite Säume legen sich in Kurven nicht.
+
+### Schritt 3: Latz, Seiten und Unterkante säumen
+- **Ziel:** Alle Außenkanten sind doppelt gesäumt.
+- **Handlung:** Säume nacheinander die Oberkante des Latzes, die beiden Seiten (je 10 + 20 mm) und zuletzt die Unterkante (10 + 30 mm). Jeweils zur linken Seite umschlagen und knapp an der inneren Bruchkante absteppen.
+- **Stich:** Geradstich 3,5 mm
+- **Nahtzugabe:** 10 + 20 mm / unten 10 + 30 mm
+- **So sieht es richtig aus:** An den Ecken liegen die Säume sauber übereinander.
+- **Typischer Fehler:** Ecken zu dick. – **Vermeiden:** Erst die Seiten säumen, dann die Unterkante – und in den Ecken die innere Lage etwas zurückschneiden.
+
+### Schritt 4: Werkzeugtaschen aufsteppen
+- **Ziel:** Unten sitzt eine Reihe Fächer für Werkzeug.
+- **Handlung:** Säume die Oberkante des Taschenstreifens (10 + 20 mm) und bügle die übrigen Kanten 10 mm um. Lege den Streifen mit der Oberkante auf die Kreidelinie und steppe ihn an Seiten und Unterkante 3 mm von der Kante fest. Nähe die Fachtrennlinien von oben nach unten ab, oben jeweils dreifach [[verriegeln]].
+- **Stich:** Geradstich 3 mm, Topstitch-Garn
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Fächer: 6 / 4 / 4 / 12 / 12 / 8 cm – passend zu deinem Werkzeug.
+- **Typischer Fehler:** Fächer reißen oben ein. – **Vermeiden:** Oben dreifach verriegeln oder ein kleines Dreieck nähen.
+
+### Schritt 5: Brusttasche mit Stiftfächern
+- **Ziel:** Bleistift, Zollstock und Handy haben ihren Platz.
+- **Handlung:** Säume die Oberkante der Brusttasche, bügle die anderen Kanten 10 mm um, steppe sie auf die Linie am Latz und nähe die zwei Stiftfächer ab.
+- **Stich:** Geradstich 3 mm
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Ein Bleistift steckt fest im schmalen Fach.
+- **Typischer Fehler:** Stiftfach zu eng. – **Vermeiden:** Vor dem Abnähen den Stift einlegen und die Linie danebenziehen.
+
+### Schritt 6: Kreuzträger und Hüftlaschen annähen
+- **Ziel:** Die Schürze trägt sich über Kreuz – kein Zug im Nacken.
+- **Handlung:** Lege je einen Träger 5 cm tief auf die linke Seite der oberen Latzecken und nähe ihn mit [[Box-X-Naht|Box-X]] fest. Falte die Hüftlaschen zur Schlaufe und nähe sie innen an die Seiten auf Taillenhöhe (Box-X). Die Träger laufen über die Schultern, kreuzen am Rücken und werden durch die gegenüberliegende Lasche geführt und verknotet oder vernäht.
+- **Stich:** Geradstich 3 mm, Box-X
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Angelegt sitzt der Latz auf Brusthöhe, die Träger liegen flach.
+- **Typischer Fehler:** Latz hängt zu tief. – **Vermeiden:** Länge vor dem endgültigen Vernähen anprobieren und mit einer Sicherheitsnadel fixieren.
