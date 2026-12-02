@@ -1,13 +1,21 @@
 # Nahtwerk – Werkstatt für Kleidung & Ausrüstung
 
-Lernplattform für Männer, die ihre Kleidung oder Ausrüstung selbst nähen wollen. Vier parametrische Muster – vom ersten Saum bis zum Rucksack. Jeder Schnitt wird im Browser aus deinen Maßen (oder aus dem, was hinein soll) konstruiert. Schnitt, PDF, Zuschnittplan, Materialliste, Anleitung, Mockup und Montage-Animation entstehen aus **einer** Musterdefinition.
+Lernplattform für Männer, die ihre Kleidung oder Ausrüstung selbst nähen wollen. Zwölf parametrische Muster – Kleidung, Taschen, Outdoor- und Fahrradausrüstung. Jeder Schnitt wird im Browser aus deinen Maßen (oder aus dem, was hinein soll) konstruiert. Schnitt, PDF, Zuschnittplan, Materialliste, Anleitung, Mockup und Montage-Animation entstehen aus **einer** Musterdefinition.
 
-| Nr. | Muster | Niveau | Besonderheit |
-|---|---|---|---|
-| 01 | Werkzeugrolle | Einsteiger | Fächer aus Länge und Querschnitt jedes Werkzeugs |
-| 02 | Kulturbeutel | Mittel | Reißverschluss, Futter, Boxecken; Maße aus dem Inhalt |
-| 03 | Overshirt | Mittel–fortgeschritten | Größe 44–60 oder Körpermaße, Passe, Kragen, Ärmel |
-| 04 | Rolltop-Rucksack | Fortgeschritten | Laptop + Volumen → Maße, Box-X, runder Boden |
+| Nr. | Muster | Bereich | Niveau | Besonderheit |
+|---|---|---|---|---|
+| 01 | Werkzeugrolle | Werkstatt | Einsteiger | Fächer aus Länge und Querschnitt jedes Werkzeugs |
+| 02 | Kulturbeutel | Reise | Mittel | Reißverschluss, Futter, Boxecken; Maße aus dem Inhalt |
+| 03 | Overshirt | Kleidung | Mittel–fortgeschritten | Größe 44–60 oder Körpermaße, Passe, Kragen, Ärmel |
+| 04 | Rolltop-Rucksack | Outdoor | Fortgeschritten | Laptop + Volumen → Maße, Box-X, runder Boden |
+| 05 | Packsack | Outdoor | Einsteiger | Volumen → Durchmesser/Höhe, runder Boden |
+| 06 | Lenkerrolle | Fahrrad | Einsteiger+ | Länge aus der freien Lenkerbreite, beidseitig rollbar |
+| 07 | Rahmentasche | Fahrrad | Mittel | Aus drei Rohrmaßen konstruiert (Dreieck, Rundungen, Steg) |
+| 08 | Oberrohrtasche | Fahrrad | Einsteiger+ | Kleiner Einstieg in Reißverschluss und Steg |
+| 09 | Hüfttasche | Taschen | Mittel | Feld aus gewebtem Stoff, Steckschnalle, Sling-tauglich |
+| 10 | Messenger | Taschen | Fortgeschritten | Klappe mit Webstoff-Feld, 38-mm-Gurt, Steckschnallen |
+| 11 | Weite Hose | Kleidung | Einsteiger+ | Sakhu-/Fischer-Stil oder locker, Tunnelbund, aus Hüfte/Taille/Höhe |
+| 12 | Werkstattschürze | Werkstatt | Einsteiger | Kreuzträger, wählbare Werkzeugfächer |
 
 ## Starten
 
@@ -30,13 +38,13 @@ src/
     piece.ts       Schnittteil-Modell: Kanten mit Nahtzugabe, Bruch, Knipse, Markierungen
     pattern.ts     Typen: PatternDef, Draft, Step, SeamCheck …
     draw.ts        Zeichen-Primitive eines Teils (für SVG, PDF und Projektor)
-    export.ts      Druckplan, A4-Kacheln, A0, Bildschirm-SVG
+    export.ts      Druckplan, Formate (A4, A3, Letter, A0, Plotterrollen), SVG 1:1
     pdf.ts         eigener PDF-Schreiber
     cutplan.ts     Zuschnitt-Legeplan je Material und Stoffbreite
     layout.ts      Packalgorithmus
     scene.ts       Szenen für Anleitungsbilder (SceneBuilder)
     illus.ts       Szenen-Renderer, einheitliche Bildsprache + Legende
-  patterns/      je Muster eine Datei (+ sizes.ts: Größentabelle mit Quellen)
+  patterns/      Musterdateien (+ sizes.ts: Größentabelle, gear.ts: Taschen-Baukasten mit Steg/Reißverschluss)
   data/          Glossar, Fehler-Doktor, Techniken (Lernpfad)
   views/         Seiten: Start, Muster (Konfigurator, Schnitt, Zuschnitt, Anleitung, Montage),
                  Werkstatt-Modus, Projektor, Fehler-Doktor, Glossar, Lernpfad, Rechtliches

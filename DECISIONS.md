@@ -44,3 +44,12 @@ Umgesetzt: Anleitung aus echter Geometrie, Bedarfsrechner, Montage-Animation, Na
 ## Was bewusst nicht gemacht wurde
 - Kein Benutzerkonto, kein Server, keine Bildgenerierung, kein 3D-Engine – hält das Projekt wartbar und datensparsam.
 - Keine Hosen/Jacken mit komplexer Passform: lieber vier Muster tief als viele halb.
+
+## Erweiterung (Runde 2)
+- **Design „Werkbank“:** dunkler Grund, Zeichnungen als helle Blätter mit Signalorange-Schatten, Warnstreifen als Markenelement. Zeichnungsflächen bekommen lokal wieder dunkle Tinte (CSS-Variablen pro Blatt), damit Kontraste (WCAG AA) stimmen.
+- **Tablet:** eigene Layoutstufe 700–1180 px (Konfigurator zweispaltig ab 900 px, Schritte einspaltig, größere Touch-Ziele bei grobem Zeiger). Das Screenshot-Skript prüft vier Breiten und meldet horizontalen Überlauf.
+- **Formatwahl beim Download:** A4, A3, US-Letter, A0, Plotterrolle 91,4 cm und 61 cm, SVG 1:1; optional ohne Nahtzugabe und nur ausgewählte Teile. Rollenformat = eine Seite in Planhöhe.
+- **„Sakhu-Hose“** wurde als weite Gummizug-Hose im Sakhu-/Fischer-Stil interpretiert (**A**). Eigene einfache Hosenkonstruktion; Hüfte = Brust + 1 cm und Taille ab Gr. 46 sind Annahmen.
+- **Ethnotek als Inspiration:** übernommen wurde nur die Idee eines eingesetzten Felds aus gewebtem Stoff. Keine Formen, Namen oder Designs der Marke.
+- **Taschen-Baukasten (gear.ts):** Seitenteil + umlaufender Steg + Reißverschlussblende als wiederverwendbare Konstruktion; Nahtlängen werden automatisch geprüft. Innennähte werden eingefasst statt gefüttert (robuster, weniger Teile).
+- **Rahmentasche:** Dreieck aus drei Innenmaßen, ringsum 12 mm für Rohre/Schweißnähte abgezogen, Ecken R = 35 mm.
