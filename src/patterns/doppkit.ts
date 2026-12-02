@@ -8,7 +8,7 @@ import { Piece, Edge, rectEdges, sa4 } from '../core/piece';
 import type { PatternDef, Params, Draft, Step } from '../core/pattern';
 import { num, str, bool } from '../core/pattern';
 import { SceneBuilder } from '../core/scene';
-import { lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
+import { commonPrep, lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
 
 const SA = 10;
 
@@ -17,7 +17,7 @@ export function kitDims(p: Params) {
   const s = W / 2, P = L + W;
   const Hl = Math.round(Math.max(25, H * 0.35));
   const Hu = H - Hl;
-  return { L, W, H, s, P, Hl, Hu, Z: P + 40 };
+  return { L, W, H, s, P, Hl, Hu, Z: P + 2 * SA + 40 };
 }
 
 /** Teil mit Bruch unten und Boxecken-Ausschnitt (halbe Form). */
@@ -74,11 +74,11 @@ function build(p: Params): Draft {
     { id: 'box-out', label: 'Boxecke außen: quer = längs (Bodentiefe)', a: [{ piece: 'base', edge: 'boxR' }, { piece: 'base', edge: 'boxR' }], b: [{ piece: 'base', edge: 'cutR' }, { piece: 'base', edge: 'cutR' }], ease: 0 },
     { id: 'box-in', label: 'Boxecke Futter = Boxecke außen', a: [{ piece: 'base', edge: 'boxR' }, { piece: 'base', edge: 'cutR' }], b: [{ piece: 'lining', edge: 'boxR' }, { piece: 'lining', edge: 'cutR' }], ease: 0 },
     { id: 'bottom', label: 'Bodenlänge außen = Futter', a: [{ piece: 'base', edge: 'fold' }], b: [{ piece: 'lining', edge: 'fold' }], ease: 0 },
-    { id: 'zip', label: 'Reißverschluss = Oberkante + 2 × 2 cm Überstand', a: [{ piece: 'upper', edge: 'top' }], b: [{ piece: 'zip', edge: 'right' }], ease: 40 },
+    { id: 'zip', label: 'Reißverschluss = Oberkante + 2 × 1 cm Nahtzugabe + 2 × 2 cm Überstand', a: [{ piece: 'upper', edge: 'top' }], b: [{ piece: 'zip', edge: 'right' }], ease: 2 * SA + 40 },
   ];
 
   return {
-    pieces, seams, steps: steps(pieces, d, loop),
+    prep: commonPrep(), pieces, seams, steps: steps(pieces, d, loop),
     sizeLabel: `${de(L / 10)} × ${de(W / 10)} × ${de(H / 10)} cm`,
     summary: [
       { label: 'Bodenlänge', value: `${de(L / 10)} cm` },
@@ -93,10 +93,10 @@ function build(p: Params): Draft {
     ],
     materials: [
       { group: 'Stoff', name: 'Oberstoff: Canvas, Cordura oder gewachster Canvas', qty: '', fabric: 'outer' },
-      { group: 'Stoff', name: 'Boden: Kontraststoff, robust (z. B. Cordura 500D oder Kunstleder)', qty: '', fabric: 'contrast' },
-      { group: 'Stoff', name: 'Futter: beschichtetes Nylon/Polyester (abwaschbar) oder Baumwolle', qty: '', fabric: 'lining' },
+      { group: 'Stoff', name: 'Boden: Kontraststoff, robust (z. B. Cordura 500D oder fester Canvas – kein Kunstleder, es verträgt keine Bügeleinlage)', qty: '', fabric: 'contrast' },
+      { group: 'Stoff', name: 'Futter: Baumwolle oder beschichtetes Nylon (abwaschbar; glänzende Seite = rechte Seite, nicht bügeln)', qty: '', fabric: 'lining' },
       { group: 'Einlage', name: 'Mittelschwere Bügeleinlage (z. B. gewebte Einlage)', qty: '', fabric: 'interfacing' },
-      { group: 'Kurzwaren', name: 'Spiral-Reißverschluss (Nylon) Größe 5, Meterware oder fertig', qty: `${de(Z / 10)} cm + 1 Schieber` },
+      { group: 'Kurzwaren', name: 'Spiral-Reißverschluss (Nylon) Größe 5, fertig konfektioniert (für Anfänger einfacher als Meterware)', qty: `mind. ${de(Z / 10)} cm` },
       ...(loop ? [{ group: 'Kurzwaren' as const, name: 'Gurtband 25 mm (Griffschlaufe)', qty: '13 cm' }] : []),
       { group: 'Garn & Nadel', name: 'Polyester-Allesnäher; Jeansnadel 90/14 oder 100/16', qty: '1 Spule' },
     ],
@@ -129,8 +129,8 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'cut', title: 'Zuschneiden', tech: ['zuschnitt', 'knipsen'],
       goal: 'Alle Teile liegen vor dir, Knipse sind gesetzt, die Ausschnitte für die Boxecken sind sauber.',
-      action: 'Schneide 2× Oberteil, 1× Boden und 1× Futter zu. Boden und Futter liegen mit der Unterkante im [[Bruch]]. Schneide die Einlage für Oberteile und Boden gleich zu. Alle [[Knips|Knipse]] 5 mm einschneiden.',
-      check: 'Boden und Futter sind aufgeklappt doppelt so hoch wie im Schnitt, mit einem rechteckigen Ausschnitt in der Mitte jeder Seite.',
+      action: 'Lege die Schnittteile mit dem Fadenlauf-Pfeil parallel zur Webkante. Schneide 2× Oberteil, 1× Boden und 1× Futter zu; Boden und Futter liegen mit der Unterkante im [[Bruch]] (Stoff falten, Bruchkante des Schnitts an die Faltkante). Schneide die Einlage mit den Schnittteilen von Oberteil und Boden zu. Alle [[Knips|Knipse]] 5 mm einschneiden und die Bodenmitte (Faltlinie) an beiden Enden mit einem Knips markieren.',
+      check: 'Boden und Futter sind aufgeklappt doppelt so hoch wie im Schnitt. In der Mitte der linken und der rechten Schmalkante – dort, wo die Faltlinie auf die Kante trifft – ist je ein rechteckiger Ausschnitt.',
       mistake: { problem: 'Boden oder Futter nicht im Bruch geschnitten – zwei Hälften statt einem Teil.', avoid: 'Stoff falten, Bruchkante des Schnitts exakt an die Faltkante legen, erst dann schneiden.' },
       scene: sc.done(40), doctor: ['schief-zugeschnitten'],
     });
@@ -144,7 +144,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'interface', title: 'Einlage aufbügeln', tech: ['einlage', 'buegeln'],
       goal: 'Oberteile und Boden bekommen Stand – der Beutel fällt später nicht in sich zusammen.',
-      action: 'Lege die [[Einlage]] mit der Klebeseite auf die linke Seite von Oberteilen und Boden. Backpapier darüber, je Stelle 10 Sekunden fest drücken, nicht schieben.',
+      action: 'Lege die [[Einlage]] mit der Klebeseite auf die linke Seite von Oberteilen und Boden. Backpapier darüber, Bügeleisen auf Wolle-Stufe ohne Dampf, je Stelle 10 Sekunden fest drücken, nicht schieben.',
       stitch: '–', sa: '–',
       check: 'Die Einlage haftet überall, keine Blasen, Kanten deckungsgleich.',
       mistake: { problem: 'Einlage klebt am Bügeleisen fest.', avoid: 'Klebeseite nach unten zum Stoff, Backpapier zwischen Bügeleisen und Einlage.' },
@@ -161,7 +161,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'upper-base', title: 'Oberteile an den Boden nähen', tech: ['rechts-auf-rechts', 'stecken'],
       goal: 'Aus drei Teilen wird eine lange Außenhülle: Oberteil – Boden – Oberteil.',
-      action: 'Lege ein Oberteil [[rechts auf rechts]] auf die obere Kante des Bodens, Mittelknipse aufeinander. Nähen. Dann das zweite Oberteil genauso an die gegenüberliegende Bodenkante.',
+      action: 'Lege ein Oberteil [[rechts auf rechts]] an eine der beiden Längskanten des Bodens (die Kanten ohne Ausschnitt), Mittelknipse aufeinander. Nähen. Dann das zweite Oberteil genauso an die andere Längskante.',
       stitch: 'Geradstich, 2,8 mm, verriegeln', sa: '10 mm',
       check: 'Beide Oberteile hängen am Boden. Die Ausschnitte im Boden liegen genau an den Seitenkanten.',
       mistake: { problem: 'Oberteil steht seitlich über – die Seitennaht wird später stufig.', avoid: 'Mittelknipse zuerst stecken, dann beide Enden, dann dazwischen.' },
@@ -195,10 +195,10 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'zip1', title: 'Reißverschluss einnähen – Seite 1', tech: ['reissverschluss'],
       goal: 'Die erste Seite des Reißverschlusses sitzt zwischen Außenhülle und Futter.',
-      action: 'Lege ein Oberteil mit der rechten Seite nach oben. Darauf den Reißverschluss mit den Zähnen nach unten, Bandkante bündig zur Oberkante. Darüber das Futter mit der rechten Seite nach unten. Mit Klammern fixieren und mit dem [[Reißverschlussfuß]] nähen.',
+      action: 'Öffne den Reißverschluss zur Hälfte. Lege ein Oberteil mit der rechten Seite nach oben. Lege den Reißverschluss mit der Vorderseite (Seite mit dem Schiebergriff) nach unten darauf, äußere Bandkante bündig mit der Oberkante, an beiden Enden gleich weit überstehend. Lege eine Schmalkante des Futters mit der rechten Seite nach unten darauf, ebenfalls bündig. Mit Klammern fixieren und mit dem [[Reißverschlussfuß]] nähen.',
       stitch: 'Geradstich, 3 mm', sa: 'ca. 8 mm (3 mm neben der Zahnreihe)',
       check: 'Drei Lagen, eine Naht. Der Reißverschluss steht an beiden Enden gleich weit über (je ca. 2 cm).',
-      mistake: { problem: 'Am Schieber wird die Naht krumm.', avoid: 'Vor dem Schieber anhalten, Nadel unten, Füßchen hoch, Schieber hinter das Füßchen ziehen, weiternähen.' },
+      mistake: { problem: 'Am Schieber wird die Naht krumm.', avoid: 'Nähe bis kurz vor den Schieber, lass die Nadel unten, hebe das Füßchen, schiebe den Schieber an der Nadel vorbei nach hinten und nähe weiter.' },
       scene: sc.done(46), doctor: ['rv-wellt'],
     });
   }
@@ -211,7 +211,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'zip1-top', title: 'Seite 1 umklappen und absteppen', tech: ['absteppen', 'reissverschluss'],
       goal: 'Der Stoff liegt flach neben der Zahnreihe, das Futter kann sich nicht im Schieber verfangen.',
-      action: 'Klappe Außenstoff und Futter vom Reißverschluss weg (links auf links). Bügle vorsichtig mit wenig Hitze und steppe 3 mm neben der Kante durch alle Lagen ab.',
+      action: 'Klappe Außenstoff und Futter vom Reißverschluss weg, so dass sie links auf links liegen. Streiche die Kante flach (Baumwolle: mit wenig Hitze bügeln; beschichtetes Futter nicht bügeln) und steppe 3 mm neben der Kante durch alle Lagen ab.',
       stitch: 'Geradstich, 3,2 mm', sa: '–',
       check: 'Zwischen Stoffkante und Zähnen bleiben ca. 3 mm Abstand. Futter liegt glatt hinter dem Außenstoff.',
       mistake: { problem: 'Kunststoff-Zähne beim Bügeln geschmolzen.', avoid: 'Bügeleisen auf Synthetik-Stufe, Tuch darüberlegen, nicht direkt auf die Zahnreihe.' },
@@ -227,7 +227,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'zip2', title: 'Reißverschluss einnähen – Seite 2', tech: ['reissverschluss'],
       goal: 'Außenhülle und Futter bilden jetzt je einen geschlossenen Ring um den Reißverschluss.',
-      action: 'Lege die zweite Oberkante der Außenhülle und die zweite Futterkante genauso um die freie Reißverschlussseite (Außen rechts auf Reißverschluss, Futter rechts auf Futterseite). Nähen, wegklappen, absteppen.',
+      action: 'Lege die Außenhülle mit der rechten Seite nach oben. Klappe ihr freies Ende hoch, so dass die zweite Oberkante bündig an der freien Reißverschlusskante liegt: rechte Seite Außenstoff an der Vorderseite des Reißverschlusses. Führe die zweite Futterkante von der anderen Seite heran: rechte Seite Futter an der Rückseite des Reißverschlusses. Seite 1 liegt dabei im Inneren des entstehenden Schlauchs. Nähen, wegklappen, absteppen.',
       stitch: 'Geradstich, 3 mm; Absteppen 3,2 mm', sa: 'ca. 8 mm',
       check: 'Schließe den Reißverschluss probehalber: Beide Oberteile treffen sich exakt, die Mittelknipse liegen gegenüber.',
       mistake: { problem: 'Beide Seiten gegeneinander verschoben.', avoid: 'Vor dem Nähen Reißverschluss schließen und die Lage der Mittelknipse auf dem Band mit Kreide markieren.' },
@@ -267,7 +267,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'sides', title: loop ? 'Seitennähte nähen, Schlaufe mitfassen' : 'Seitennähte nähen', tech: ['rechts-auf-rechts', 'wendeoeffnung', 'stecken'],
       goal: 'Außen und Futter sind an beiden Seiten geschlossen – bis auf die Ecken-Ausschnitte und die Wendeöffnung.',
-      action: `Lege Außen auf Außen und Futter auf Futter, jeweils [[rechts auf rechts]]. Die Reißverschluss-Enden zeigen zum Futter.${loop ? ' Schiebe die gefaltete Griffschlaufe an einer Seite zwischen die Außenlagen (Schlaufe zeigt nach innen, Enden bündig zur Kante).' : ''} Nähe beide Seitennähte von der Ecke außen bis zur Ecke im Futter durch. Im Futter an den Knipsen eine [[Wendeöffnung]] lassen.`,
+      action: `Lege Außen auf Außen und Futter auf Futter, jeweils [[rechts auf rechts]]. Lege die Nahtzugaben der Reißverschlussnaht zum Futter hin; die Reißverschlusszähne liegen genau auf der Seitenkante.${loop ? ' Versiegle die Gurtband-Enden mit dem Feuerzeug, falte das Band zur Schlaufe und lege es an einer Seite 2 cm unter der Reißverschlussnaht zwischen die Außenlagen (Schlaufe zeigt nach innen, Enden bündig mit der Kante).' : ''} Nähe beide Seitennähte vom Ausschnitt außen bis zum Ausschnitt im Futter durch. Lass nur in EINER Futter-Seitennaht zwischen den beiden Knipsen ca. 10 cm offen ([[Wendeöffnung]]) und verriegele an beiden Enden.`,
       stitch: 'Geradstich, 2,8 mm, an der Öffnung verriegeln', sa: '10 mm',
       check: 'Die Naht kreuzt den Reißverschluss nahe dessen Ende. Die Ausschnitte an den unteren Ecken bleiben offen.',
       mistake: { problem: 'Nadel bricht beim Überqueren des Reißverschlusses.', avoid: 'Nur Spiral-Reißverschluss verwenden und die letzten Stiche über die Zähne mit dem Handrad nähen.' },
@@ -288,9 +288,9 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
     out.push({
       id: 'boxing', title: 'Boxecken nähen (4×)', tech: ['boxecke'],
       goal: 'Der Beutel bekommt einen flachen Boden mit genau der gewünschten Tiefe.',
-      action: `Ziehe jeden Ecken-Ausschnitt auseinander, bis die Seitennaht genau auf der Bodenmitte liegt. Die offenen Kanten bilden eine gerade Linie von ${de(W / 10)} cm. Quer nähen. Zwei Ecken außen, zwei im Futter.`,
+      action: `Ziehe jeden Ecken-Ausschnitt auseinander, bis die Seitennaht genau auf der Bodenmitte (Knips) liegt. Die offenen Kanten bilden eine gerade Linie. Nähe quer, 10 mm von der Kante – die genähte Linie ist ${de(W / 10)} cm lang. Zwei Ecken außen, zwei im Futter.`,
       stitch: 'Geradstich, 2,8 mm, doppelt verriegeln', sa: '10 mm',
-      check: `Jede Bodennaht ist ${de(W / 10)} cm lang, die Seitennaht trifft genau ihre Mitte.`,
+      check: `Jede genähte Bodennaht ist ${de(W / 10)} cm lang, die Seitennaht trifft genau ihre Mitte.`,
       mistake: { problem: 'Die Seitennaht liegt nicht auf der Bodenmitte – der Beutel steht schief.', avoid: 'Nahtzugaben der Seitennaht zu verschiedenen Seiten legen und mit einer Nadel exakt durch die Bodenmitte stechen.' },
       scene: sc.done(40), doctor: ['boden-schief'],
     });
@@ -304,7 +304,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof kitDims>, loop: boolean): S
       id: 'turn', title: 'Wenden', tech: ['wenden'],
       goal: 'Außenstoff und Futter liegen richtig herum.',
       action: 'Greife durch die Wendeöffnung im Futter und den offenen Reißverschluss. Ziehe den Beutel vollständig auf die rechte Seite. Ecken von innen ausformen.',
-      check: 'Außen siehst du den Oberstoff mit Kontrastboden, der Reißverschluss liegt oben, die Ecken stehen.',
+      check: 'Außen siehst du den Oberstoff mit Kontrastboden, der Reißverschluss liegt oben. Das Futter hängt wie ein Sack aus dem Reißverschluss heraus – das ist richtig, es wird gleich eingeschoben.',
       mistake: { problem: 'Beim Wenden reißt die Naht an der Öffnung.', avoid: 'Ganz langsam ziehen und an der Öffnung gut verriegelt haben (Schritt Seitennähte).' },
       scene: sc.done(50), doctor: ['ecken-rund'],
     });

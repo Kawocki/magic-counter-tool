@@ -9,7 +9,7 @@ import { Piece, rectEdges, sa4 } from '../core/piece';
 import type { PatternDef, Params, Draft, Step } from '../core/pattern';
 import { str, bool } from '../core/pattern';
 import { SceneBuilder } from '../core/scene';
-import { lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
+import { commonPrep, lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
 
 export interface Tool { n: string; l: number; w: number; t?: number }
 
@@ -66,6 +66,7 @@ function build(p: Params): Draft {
     grain: [pt(W * 0.15, H * 0.25), pt(W * 0.15, H * 0.75)],
     marks: F ? [{ kind: 'fold', pts: [pt(0, F), pt(W, F)], label: 'Klappe umlegen' }] : [],
     labelAt: pt(W * 0.55, H * 0.55),
+    note: F ? `Oben sind ${de(F / 10)} cm Schutzklappe enthalten – Klappenmarke an beiden Seitenkanten mit Kreide setzen.` : undefined,
   };
   const inner: Piece = {
     id: 'inner', name: 'Innenteil', material: 'lining', count: 1,
@@ -141,8 +142,8 @@ function build(p: Params): Draft {
   const steps = buildSteps(pieces, d, xb, xs, closure);
 
   return {
-    pieces, seams, steps,
-    sizeLabel: `${de(W / 10)} × ${de(H / 10)} cm, ${tools.length} Fächer`,
+    prep: commonPrep(), pieces, seams, steps,
+    sizeLabel: `B ${de(W / 10)} × H ${de(H / 10)} cm, ${tools.length} Fächer`,
     summary: [
       { label: 'Fertig offen (B × H)', value: `${de(W / 10)} × ${de(H / 10)} cm` },
       { label: 'Fächer', value: `${tools.length}` },
@@ -164,7 +165,7 @@ function build(p: Params): Draft {
         ? [{ group: 'Kurzwaren' as const, name: 'Köperband oder weiches Gurtband 20 mm', qty: `${de(d.tie / 10)} cm` }]
         : [{ group: 'Kurzwaren' as const, name: 'Gurtband 25 mm', qty: `${de((Math.round(Math.PI * d.D + 250) + 140) / 10)} cm` }, { group: 'Hardware' as const, name: 'Steckschnalle 25 mm', qty: '1' }]),
     ],
-    tools: ['Nähmaschine mit Geradstich', 'Stoffschere', 'Lineal (mind. 50 cm)', 'Schneiderkreide oder Trickmarker', 'Stecknadeln oder Stoffklammern', 'Bügeleisen', 'Stumpfer Stab zum Ecken-Ausformen (z. B. Essstäbchen)'],
+    tools: ['Nähmaschine mit Geradstich', 'Stoffschere', 'Lineal (mind. 50 cm) und Geodreieck oder Anschlagwinkel', 'Feuerzeug (Gurtbandenden versiegeln)', 'Schneiderkreide oder Trickmarker', 'Stecknadeln oder Stoffklammern', 'Bügeleisen', 'Stumpfer Stab zum Ecken-Ausformen (z. B. Essstäbchen)'],
   };
 }
 
@@ -182,9 +183,9 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     s.label(pt(W / 2, -20), 'Außenteil'); s.label(pt(W * 1.5 + 60, -20), 'Innenteil'); s.label(pt(W + 30, H + 60 + hp + 34), 'Taschenstreifen');
     steps.push({
       id: 'cut', title: 'Teile zuschneiden und markieren', tech: ['zuschnitt', 'knipsen'],
-      goal: 'Drei Stoffteile liegen fertig vor dir, alle Knipse sind eingeschnitten.',
-      action: 'Schneide Außenteil, Innenteil und Taschenstreifen an der durchgezogenen Linie zu und schneide jeden [[Knips]] 5 mm tief ein.',
-      check: 'Die Kanten sind gerade, die Ecken rechtwinklig. Die Knipse sind sichtbar, aber nicht tiefer als 5 mm.',
+      goal: 'Drei Stoffteile liegen fertig vor dir, alle Knipse und Markierungen sind übertragen.',
+      action: 'Lege jedes Schnittteil mit dem Fadenlauf-Pfeil parallel zur Webkante und schneide Außenteil, Innenteil und Taschenstreifen an der durchgezogenen Außenlinie zu (1 cm [[Nahtzugabe]] ist enthalten). Schneide jeden [[Knips]] 5 mm tief ein und übertrage mit Kreide die Linie „Oberkante Taschen“ auf die rechte Seite des Innenteils.',
+      check: 'Kanten gerade, Ecken rechtwinklig, Knipse höchstens 5 mm tief. An beiden Seitenkanten von Außen- und Innenteil sitzt der Knips für die Schutzklappe.',
       mistake: { problem: 'Knipse zu tief eingeschnitten – sie reichen über die Nählinie.', avoid: 'Schneide nur mit der Scherenspitze und höchstens halb so tief wie die [[Nahtzugabe]].' },
       scene: s.done(40), doctor: ['schief-zugeschnitten'],
     });
@@ -200,7 +201,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     steps.push({
       id: 'hem-press', title: 'Oberkante Taschenstreifen umbügeln', tech: ['buegeln', 'saum'],
       goal: 'Die obere Kante bekommt einen sauberen [[doppelt umgeschlagener Saum|doppelten Saum]], der nicht ausfranst.',
-      action: 'Lege den Streifen mit der linken Seite nach oben. Bügle die Oberkante 15 mm nach unten, dann noch einmal 15 mm.',
+      action: 'Lege den Streifen mit der linken Seite nach oben. Falte die lange Oberkante 15 mm zu dir hin um, so dass sie auf der linken Seite liegt, und bügle. Falte noch einmal 15 mm in dieselbe Richtung und bügle.',
       sa: '2 × 15 mm', check: 'Die offene Schnittkante ist im Saum verschwunden. Der Saum ist überall gleich breit (15 mm).',
       mistake: { problem: 'Saum wird ungleich breit.', avoid: 'Schneide dir einen Pappstreifen mit 15-mm-Markierung als [[Bügelschablone]].' },
       scene: s.done(50),
@@ -218,7 +219,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
       id: 'hem-sew', title: 'Saum absteppen', tech: ['absteppen', 'saum'],
       goal: 'Der Saum ist fest und sieht von außen sauber aus.',
       action: 'Steppe den umgebügelten Saum von der rechten Seite aus 12 mm unter der Oberkante ab. Am Anfang und Ende [[verriegeln]].',
-      stitch: 'Geradstich, Stichlänge 3,5 mm', sa: '–',
+      stitch: 'Geradstich 3,5 mm · Oberfaden Topstitch-Garn, Unterfaden Allesnäher', sa: '–',
       check: 'Die Naht läuft parallel zur Kante und hat auf der Rückseite den inneren Saumbruch erfasst.',
       mistake: { problem: 'Naht verfehlt hinten den Saumbruch.', avoid: 'Stecke den Saum vorher alle 8 cm fest und kontrolliere hinten nach den ersten 5 cm.' },
       scene: s.done(50), doctor: ['naht-schief'],
@@ -228,16 +229,16 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
   {
     const s = S0();
     const inn = s.piece('inner', 'rs', W / 2, H / 2);
+    s.rect(0, H - hp, W, hp, 'contrast', 'rs', { key: 'strip' });
     for (let i = 1; i < xb.length - 1; i++) s.mark([inn.pt(pt(xb[i], H - hp)), inn.pt(pt(xb[i], H))]);
-    s.mark([inn.pt(pt(0, H - hp)), inn.pt(pt(W, H - hp))]);
-    s.label(inn.pt(pt(W / 2, H - hp - 14)), 'Oberkante Taschen');
+    s.label(inn.pt(pt(W / 2, H - hp - 14)), 'Linien auf den Streifen: Knips unten → Knips oben');
     if (xb.length > 2) s.dim(inn.pt(pt(xb[0], H + 25)), inn.pt(pt(xb[1], H + 25)), `${de((xb[1] - xb[0]) / 10)} cm`);
     steps.push({
-      id: 'mark', title: 'Kanallinien auf das Innenteil zeichnen', tech: ['anzeichnen'],
-      goal: 'Du siehst genau, wo später jedes Fach abgenäht wird.',
-      action: 'Verbinde auf der rechten Seite des Innenteils jeden Knips an der Unterkante mit einem senkrechten Kreidestrich bis zur Linie „Oberkante Taschen“.',
-      check: `Du hast ${xb.length - 2} senkrechte Linien. Jede steht im rechten Winkel zur Unterkante.`,
-      mistake: { problem: 'Linien laufen schräg – die Fächer werden oben enger oder weiter.', avoid: 'Lege das Lineal an der Unterkante an (Geodreieck oder Winkel), nicht nach Augenmaß.' },
+      id: 'mark', title: 'Kanallinien auf den Taschenstreifen zeichnen', tech: ['anzeichnen'],
+      goal: 'Du siehst auf dem Streifen genau, wo jedes Fach abgenäht wird.',
+      action: 'Ziehe auf dem festgehefteten Taschenstreifen von jedem Kanalknips an der Unterkante eine senkrechte Kreidelinie bis zum passenden Knips an der Saumkante. Halte den Streifen dabei an der Linie glatt – die Mehrweite zwischen zwei Linien wölbt sich nach oben, das ist richtig.',
+      check: `Auf dem Streifen stehen ${xb.length - 2} senkrechte Linien, jede im rechten Winkel zur Unterkante.`,
+      mistake: { problem: 'Linien laufen schräg – die Fächer werden oben enger oder weiter.', avoid: 'Lege ein Geodreieck oder einen Winkel an der Unterkante an, nicht nach Augenmaß.' },
       scene: s.done(40),
     });
   }
@@ -259,7 +260,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     steps.push({
       id: 'pleats', title: 'Taschenstreifen auflegen und Falten legen', tech: ['falten', 'stecken'],
       goal: 'Der Streifen ist unten genauso breit wie das Innenteil. Die Mehrweite bildet später den Bauch jedes Fachs.',
-      action: 'Lege den Streifen rechts oben auf das Innenteil, Unterkanten bündig. Lege in jedem Fach unten eine [[Falte]]: Einfachknips auf Doppelknips schieben, Falte nach links legen, feststecken.',
+      action: 'Lege den Streifen mit der rechten (schönen) Seite nach oben auf die rechte Seite des Innenteils: Unterkanten genau aufeinander, Saum oben, Seitenkanten bündig. Jedes Fach hat unten einen Einfach- und einen Doppelknips: Fasse den Stoff am Einfachknips, lege ihn genau auf den Doppelknips und stecke die so entstandene [[Falte]] mit einer Nadel quer zur Unterkante fest. Alle Falten liegen in dieselbe Richtung.',
       check: 'Die Kanalknipse von Streifen und Innenteil liegen genau übereinander. Die Seitenkanten sind bündig.',
       mistake: { problem: 'Am Ende bleibt Streifen übrig oder fehlt.', avoid: 'Arbeite von links nach rechts und kontrolliere nach jeder Falte, ob der nächste Kanalknips passt.' },
       scene: s.done(40),
@@ -278,7 +279,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
       action: 'Nähe den Streifen an der Unterkante und den beiden Seiten 5 mm von der Kante fest ([[Heften]] mit der Maschine).',
       stitch: 'Geradstich, Stichlänge 4 mm', sa: '5 mm (liegt in der Nahtzugabe)',
       check: 'Die Naht liegt vollständig innerhalb der 10-mm-Nahtzugabe. Alle Falten sind erfasst.',
-      mistake: { problem: 'Falte springt beim Nähen auf.', avoid: 'Nähe langsam über jede Falte und entferne die Nadel erst kurz vor dem Füßchen.' },
+      mistake: { problem: 'Falte springt beim Nähen auf.', avoid: 'Ziehe jede Stecknadel heraus, kurz bevor sie unter das Nähfüßchen kommt, und nähe über die Falten mit dem Handrad.' },
       scene: s.done(40),
     });
   }
@@ -292,10 +293,10 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     steps.push({
       id: 'channels', title: 'Fächer abnähen', tech: ['absteppen', 'verriegeln'],
       goal: 'Jedes Werkzeug bekommt sein eigenes Fach.',
-      action: 'Nähe jede Kreidelinie von der Taschenoberkante bis zur Unterkante ab. Beginne oben und [[verriegeln|verriegele]] dort dreifach.',
-      stitch: 'Geradstich, Stichlänge 3,0 mm', sa: '–',
+      action: 'Nähe jede Kreidelinie auf dem Taschenstreifen ab. Beginne an der Saumkante und nähe dort dreimal vor und zurück ([[verriegeln]]), dann bis zur Unterkante; dort einfach verriegeln.',
+      stitch: 'Geradstich 3,0 mm · Ober- und Unterfaden Allesnäher', sa: '–',
       check: 'Jede Naht beginnt genau an der Saumkante und ist oben dreifach vor- und zurückgenäht.',
-      mistake: { problem: 'Oben reißen die Fächer nach einiger Zeit auf.', avoid: 'Die Oberkante trägt die meiste Last: dreimal vor und zurück nähen oder ein kleines Dreieck nähen.' },
+      mistake: { problem: 'Oben reißen die Fächer nach einiger Zeit auf.', avoid: 'Die Oberkante trägt die meiste Last: dreimal vor und zurück nähen. Noch stabiler ist ein Dreieck: 5 mm schräg nach rechts, 5 mm waagerecht zurück zur Linie, dann die Linie hinunter.' },
       scene: s.done(40), doctor: ['naht-reisst', 'naht-schief'],
     });
   }
@@ -317,9 +318,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     steps.push({
       id: 'tie', title: closure === 'band' ? 'Bindeband auf das Außenteil heften' : 'Gurtschlaufe auf das Außenteil heften', tech: ['heften'],
       goal: 'Der Verschluss wird später in der Naht mitgefasst und sitzt bombenfest.',
-      action: closure === 'band'
-        ? 'Falte das Bindeband in der Mitte. Lege den Bruch an den Knips der linken Kante (rechte Stoffseite oben), Bandenden zeigen nach innen. 5 mm von der Kante festnähen.'
-        : 'Fädle das Schnallen-Gegenstück auf die kurze Schlaufe, lege die Schlaufe doppelt an den Knips der linken Kante (Schnalle zeigt nach innen). 5 mm von der Kante festnähen.',
+      action: `Versiegle zuerst die Bandenden (Gurtband: kurz mit dem Feuerzeug anschmelzen; Köperband: zweimal 5 mm einschlagen und absteppen). Lege das Außenteil mit der rechten Seite nach oben, Klappenseite oben. ${closure === 'band' ? 'Falte das Band in der Mitte und lege den Bruch quer zur linken Seitenkante, bündig mit der Schnittkante auf Höhe des Knipses. Beide Bandenden liegen flach Richtung Mitte.' : 'Fädle das Schnallen-Gegenstück auf die kurze Schlaufe und lege sie doppelt quer an den Knips der linken Kante, Schnalle zeigt zur Mitte.'} Nähe das Band 5 mm von der Kante fest.`,
       stitch: 'Geradstich, Stichlänge 3 mm, zweimal hin und zurück', sa: '5 mm',
       check: 'Das Band zeigt zur Mitte des Außenteils. Nichts ragt über die Außenkante hinaus.',
       mistake: { problem: 'Band zeigt nach außen – nach dem Wenden hängt es innen.', avoid: 'Merksatz: Alles, was später außen sein soll, zeigt vor dem Wenden nach innen.' },
@@ -339,8 +338,8 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     steps.push({
       id: 'sew-around', title: 'Außen- und Innenteil rundherum zusammennähen', tech: ['rechts-auf-rechts', 'wendeoeffnung'],
       goal: 'Beide Lagen sind verbunden. Durch eine Öffnung wird später gewendet.',
-      action: `Lege Innenteil und Außenteil [[rechts auf rechts]] (Taschen nach innen) und stecke rundherum. Nähe einmal herum und lass an der Oberkante in der Mitte ${de(gap / 10)} cm offen ([[Wendeöffnung]]).`,
-      stitch: 'Geradstich, Stichlänge 3,0 mm, Anfang und Ende verriegeln', sa: '10 mm',
+      action: `Lege Innenteil und Außenteil [[rechts auf rechts]] (Taschen nach innen) und stecke rundherum. Nähe einmal herum, 10 mm von der Kante. 10 mm vor jeder Ecke: Nadel im Stoff lassen, Füßchen heben, Stoff um 90° drehen, Füßchen senken, weiternähen. Lass an der Klappenseite (gegenüber den Taschen) in der Mitte ${de(gap / 10)} cm offen ([[Wendeöffnung]]) und verriegele an beiden Enden der Öffnung.`,
+      stitch: 'Geradstich 3,0 mm · über die Falten an der Unterkante mit dem Handrad', sa: '10 mm',
       check: 'Die Naht liegt 10 mm von der Kante. Die Bandenden sind nicht mitgefasst (nur die Mitte in der Naht).',
       mistake: { problem: 'Bandenden versehentlich in der Seitennaht mitgenäht.', avoid: 'Rolle die Bandenden zur Mitte zusammen und stecke sie mit einer Nadel fest, bevor du nähst.' },
       scene: s.done(50), doctor: ['stoff-schiebt'],
@@ -376,7 +375,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     steps.push({
       id: 'turn', title: 'Wenden und Ecken ausformen', tech: ['wenden'],
       goal: 'Alle rechten Seiten sind außen, die Taschen liegen innen sichtbar.',
-      action: 'Ziehe alles durch die [[Wendeöffnung]] nach außen. Schiebe jede Ecke von innen mit einem stumpfen Stab vorsichtig heraus.',
+      action: 'Greife mit der Hand durch die [[Wendeöffnung]] bis in die gegenüberliegende Ecke, fasse sie und ziehe sie heraus. Wiederhole das mit allen Ecken, ziehe auch das Band heraus und forme jede Ecke von innen mit einem stumpfen Stab aus.',
       check: 'Vier spitze Ecken, keine Falten in den Nähten. Von der Taschenseite aus gesehen hängt das Band jetzt an der rechten Kante.',
       mistake: { problem: 'Mit der Scherenspitze ausgeformt – Loch in der Ecke.', avoid: 'Nur stumpfe Werkzeuge verwenden: Essstäbchen, Bleistift mit abgebrochener Spitze, Ausformer.' },
       scene: s.done(50), doctor: ['ecken-rund'],
@@ -394,7 +393,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
       goal: 'Die Kanten liegen scharf, die Öffnung ist sauber eingeschlagen.',
       action: 'Bügle rundherum die Kante flach. Die Naht soll genau auf der Kante liegen. Schlage an der Öffnung beide Nahtzugaben 10 mm nach innen und bügle sie mit.',
       check: 'Von außen ist kein Innenstoff zu sehen. Die Öffnung ist eine gerade, geschlossene Kante.',
-      mistake: { problem: 'Innenteil „rollt“ nach außen und ist an der Kante sichtbar.', avoid: 'Rolle die Naht zwischen den Fingern genau auf die Kante, bevor das Bügeleisen draufkommt.' },
+      mistake: { problem: 'Innenteil „rollt“ nach außen und ist an der Kante sichtbar.', avoid: 'Rolle die Naht zwischen den Fingern genau auf die Kante, bevor das Bügeleisen draufkommt. Gewachsten Canvas nicht bügeln, sondern mit Fingernagel oder Falzbein falzen.' },
       scene: s.done(50),
     });
   }
@@ -409,7 +408,7 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
       id: 'topstitch', title: 'Rundherum absteppen', tech: ['absteppen'],
       goal: 'Die Wendeöffnung ist geschlossen, die Kante sieht nach Werkstatt aus.',
       action: 'Steppe einmal rundherum 4 mm von der Kante ab. An den Ecken Nadel unten lassen, Füßchen heben, drehen.',
-      stitch: 'Geradstich, Stichlänge 3,5 mm (Topstitch-Garn)', sa: '–',
+      stitch: 'Geradstich 3,5 mm · Oberfaden Topstitch-Garn, Unterfaden Allesnäher · an der Unterkante mit dem Handrad', sa: '–',
       check: 'Die Wendeöffnung ist zugenäht. Der Abstand zur Kante ist überall gleich.',
       mistake: { problem: 'Abstand schwankt.', avoid: 'Orientiere dich an einer Markierung auf der Stichplatte oder nimm ein [[Kantenlineal]].' },
       scene: s.done(50), doctor: ['naht-schief', 'stiche-ungleich'],
@@ -424,13 +423,14 @@ function buildSteps(pieces: Piece[], d: ReturnType<typeof rollDims>, xb: number[
     steps.push({
       id: 'finish', title: F ? 'Schutzklappe umlegen und einrollen' : 'Einsortieren und einrollen', tech: ['buegeln'],
       goal: 'Die Rolle ist fertig und hält dein Werkzeug sicher.',
-      action: F ? 'Lege die Klappe entlang der Knipse nach innen über die Werkzeugenden und bügle den Bruch. Rolle von links nach rechts und binde zu.' : 'Stecke die Werkzeuge ein, rolle von links nach rechts und schließe die Rolle.',
+      action: `${F ? 'Falte die Klappe an den Kreidemarken nach innen und bügle den Bruch – noch ohne Werkzeug. Stecke dann die Werkzeuge ein und klappe die Klappe darüber.' : 'Stecke die Werkzeuge ein.'} Rolle von links nach rechts (Taschenseite oben, Verschluss an der rechten Kante). ${closure === 'band' ? 'Führe das Band zweimal herum und binde eine Schleife.' : 'Lege den Gurt herum und klicke die Schnalle zu.'}`,
       check: 'Kein Werkzeug rutscht heraus, wenn du die gerollte Rolle senkrecht hältst.',
       mistake: { problem: 'Rolle geht immer wieder auf.', avoid: 'Fest rollen und das Band zweimal herumführen, dann schleifen.' },
       scene: s.done(40),
     });
   }
-  return steps;
+  const order = ['cut', 'hem-press', 'hem-sew', 'pleats', 'baste', 'mark', 'channels', 'tie', 'sew-around', 'corners', 'turn', 'press', 'topstitch', 'finish'];
+  return steps.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
 
 function mockup(p: Params, dr: Draft): string {

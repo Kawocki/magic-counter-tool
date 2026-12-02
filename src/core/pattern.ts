@@ -66,6 +66,8 @@ export interface Draft {
   summary: { label: string; value: string }[];
   /** Zusatzinfos/Warnungen aus der Berechnung (z. B. Bedarf) */
   notes: string[];
+  /** „Bevor du anfängst“: gilt für alle Schritte */
+  prep?: string[];
   /** Name der Größe/Variante für Teilbeschriftung */
   sizeLabel: string;
 }

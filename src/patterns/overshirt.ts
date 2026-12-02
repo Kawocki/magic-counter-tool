@@ -10,7 +10,7 @@ import { Piece, rectEdges, sa4, reflect } from '../core/piece';
 import type { PatternDef, Params, Draft, Step } from '../core/pattern';
 import { num, str } from '../core/pattern';
 import { SceneBuilder } from '../core/scene';
-import { lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
+import { commonPrep, lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
 import { SIZES, bodyFor, SIZE_SOURCE } from './sizes';
 
 const SA = 10, HEM = 25, CUFF_H = 60, EXT = 20, FACING = 70, CAP_EASE = 8;
@@ -122,7 +122,7 @@ function build(p: Params): Draft {
       ] : []),
     ],
     labelAt: pt(Cw * 0.55, (AD + GL) / 2 + 20),
-    note: 'Knopflöcher nur auf dem linken Vorderteil (getragen), Knöpfe rechts.',
+    note: 'Der Beleg ist angeschnitten: Das Vorderteil ist an der vorderen Kante 9 cm breiter (2 cm Übertritt + 7 cm Beleg). Dieser Streifen wird an der Linie „Vorderkante“ nach innen geklappt. Knopflöcher nur links (getragen).',
   };
   // --- Passe ---
   const yoke: Piece = {
@@ -158,7 +158,7 @@ function build(p: Params): Draft {
   const capB = capF.map((q) => pt(-q.x, q.y)).reverse(); // hinten unten → Mitte
   const LcapF = polyLen(capF);
   const sleeve: Piece = {
-    id: 'sleeve', name: 'Ärmel', material: 'outer', count: 2,
+    id: 'sleeve', name: 'Ärmel', material: 'outer', count: 2, mirror: true,
     edges: [
       { id: 'capB', pts: capB, sa: SA, name: 'Ärmelkugel hinten' },
       { id: 'capF', pts: capF, sa: SA, name: 'Ärmelkugel vorn' },
@@ -261,6 +261,7 @@ function build(p: Params): Draft {
     }
   }
   pieces.push(ifCollar, ifCuff, ifFacing);
+  if (pockets === 'flap') { const fl = pieces.find((x) => x.id === 'flap')!; pieces.push({ ...fl, id: 'if-flap', name: 'Einlage Oberpatte', material: 'interfacing', count: 2, notches: [], marks: [], note: 'In die beiden Oberpatten – dort sitzt das Knopfloch.' }); }
 
   const backArm = (polyLen(armYoke) + polyLen(armBack));
   const seams = [
@@ -279,7 +280,7 @@ function build(p: Params): Draft {
   const sz = str(p, 'size');
   const measured = SIZES.map(String).includes(sz) && JSON.stringify(bodyFor(+sz)) === JSON.stringify({ size: +sz, chest: d.C, height: d.HT, neck: d.N, shoulder: d.SW, arm: d.AL, wrist: d.WR });
   return {
-    pieces, seams, steps: steps(pieces, d, pockets),
+    prep: commonPrep(), pieces, seams, steps: steps(pieces, d, pockets),
     sizeLabel: measured ? `Gr. ${sz}, ${d.fit.label}` : `Maß (Brust ${de(d.C / 10)}), ${d.fit.label}`,
     summary: [
       { label: 'Brustweite fertig', value: `${de((4 * Cw) / 10)} cm` },
@@ -295,8 +296,8 @@ function build(p: Params): Draft {
     materials: [
       { group: 'Stoff', name: 'Oberstoff: Baumwoll-Canvas, Twill, Cord oder leichter Denim (250–400 g/m²)', qty: '', fabric: 'outer', note: 'Vorher waschen – Baumwolle läuft ein.' },
       { group: 'Einlage', name: 'Leichte gewebte Bügeleinlage', qty: '', fabric: 'interfacing' },
-      { group: 'Kurzwaren', name: `Knöpfe 18–20 mm (Workwear: 4-Loch oder Jeansknopf)`, qty: `${nB(d) + (pockets === 'flap' ? 2 : 0)} + 1 Ersatz` },
-      { group: 'Garn & Nadel', name: 'Polyester-Allesnäher (Nähte), Topstitch-Garn (Absteppen), Jeansnadel 90/14–100/16', qty: 'je 1 Spule, Allesnäher 2' },
+      { group: 'Kurzwaren', name: `4-Loch-Knöpfe 18–20 mm (zum Annähen)`, qty: `${nB(d) + (pockets === 'flap' ? 2 : 0)} + 1 Ersatz` },
+      { group: 'Garn & Nadel', name: 'Polyester-Allesnäher (Nähte, immer Unterfaden), Topstitch-Garn (nur Oberfaden zum Absteppen), Jeans- oder Topstitch-Nadel 100/16', qty: 'Allesnäher 2 Spulen, Topstitch 1' },
     ],
     tools: ['Nähmaschine mit Zickzack und Knopflochprogramm', 'Bügeleisen, Bügelbrett, Ärmelbrett hilfreich', 'Maßband, Lineal, Kreide', 'Pfeiltrenner (Knopflöcher öffnen)', 'Stecknadeln', 'Stoffschere'],
   };
@@ -325,8 +326,8 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     const mb = box('cuff'); sc.piece('cuff', 'rs', x + mb.w / 2, yb.h + cb.h + 160 + mb.h / 2);
     out.push({
       id: 'cut', title: 'Zuschneiden und markieren', tech: ['zuschnitt', 'knipsen', 'anzeichnen'],
-      goal: 'Alle Teile sind zugeschnitten, Knipse eingeschnitten, Taschen- und Knopfpositionen übertragen.',
-      action: 'Schneide alle Teile nach Legeplan zu (Vorderteil 2× gegengleich, Rücken und Passe im [[Bruch]]). Schneide die [[Knips|Knipse]] ein und übertrage Taschenecken und Knopflochmarken mit Kreide auf die rechte Stoffseite.',
+      goal: 'Alle Teile sind zugeschnitten und markiert. Das Vorderteil ist an der vorderen Kante breiter: Dieser Streifen ist der angeschnittene [[Beleg]] mit [[Untertritt|Übertritt]], er wird später nach innen geklappt.',
+      action: 'Wasche den Stoff vorher so, wie du das Hemd später waschen wirst. Lege die Schnittteile mit dem Fadenlauf-Pfeil parallel zur Webkante und schneide nach Legeplan zu: Vorderteile und Ärmel je 2× [[gegengleich]] (Stoff doppelt legen), Rückenteil und Passe im [[Bruch]]. Schneide die [[Knips|Knipse]] ein und übertrage Taschenecken und Pattenansatz mit Kreide auf die rechte Stoffseite. Die Knopflochmarken überträgst du erst später.',
       check: 'Ärmel: vorn ein Knips, hinten zwei. Vorderteile: ein linkes und ein rechtes.',
       mistake: { problem: 'Zwei gleiche Vorderteile geschnitten.', avoid: 'Stoff doppelt legen (rechts auf rechts) – dann entstehen automatisch zwei spiegelbildliche Teile.' },
       scene: sc.done(50), doctor: ['schief-zugeschnitten'],
@@ -342,7 +343,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'interface', title: 'Einlage aufbügeln', tech: ['einlage'],
       goal: 'Knopfleiste, Oberkragen und Manschetten bekommen Stand.',
-      action: 'Bügle die [[Einlage]] auf die linke Seite: an beiden Vorderteilen auf Beleg und Übertritt (bis zur vorderen Mitte), auf einen Kragen (wird der Oberkragen) und auf je eine Hälfte der Manschetten.',
+      action: 'Bügle die [[Einlage]] auf die linke Seite (Baumwoll-Stufe ohne Dampf, je Stelle 10 s pressen, nicht schieben): an beiden Vorderteilen auf Beleg und Übertritt bis zur vorderen Mitte, auf einen Kragen (wird der Oberkragen), auf je eine Hälfte der Manschetten bis zur Faltlinie (diese Hälfte liegt später außen) und – falls Patten – auf die beiden Oberpatten.',
       check: 'Einlage haftet überall, keine Blasen. Nur EIN Kragenteil hat Einlage.',
       mistake: { problem: 'Einlage auf der rechten Seite aufgebügelt.', avoid: 'Rechte Seite = schöne Seite. Einlage immer auf die linke, später unsichtbare Seite.' },
       scene: sc.done(50), doctor: ['einlage-blasen'],
@@ -376,7 +377,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'pocket-sew', title: 'Brusttaschen aufsteppen', tech: ['aufgesetzte-tasche', 'absteppen', 'verriegeln'],
       goal: 'Die Taschen sitzen gerade an der Markierung und halten auch schwere Sachen.',
-      action: 'Lege jede Tasche mit den Ecken auf die Kreidepunkte und stecke sie fest. Steppe 2 mm von der Kante rundherum (offen bleibt nur oben). An beiden oberen Ecken ein kleines Dreieck nähen.',
+      action: 'Lege jede Tasche mit den Ecken auf die Kreidepunkte und stecke sie fest. Steppe 2 mm von der Kante an der linken Seite, am Boden und an der rechten Seite entlang – oben bleibt offen. An jeder oberen Ecke ein Dreieck nähen: 1 cm waagerecht nach innen, dann schräg zurück zur Kante.',
       stitch: 'Geradstich 3,5 mm, Topstitch-Garn', sa: '2 mm (knappkantig)',
       check: 'Beide Taschen auf gleicher Höhe (Vorderteile aufeinanderlegen und vergleichen).',
       mistake: { problem: 'Tasche verrutscht beim Nähen und sitzt schief.', avoid: 'Mit 4–6 Nadeln quer stecken, ein Streifen Klebeband entlang der Oberkante hilft beim Ausrichten.' },
@@ -390,13 +391,41 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     sc.stitch([pt(0, 0), pt(0, fb.h - 15), pt(fb.w / 2, fb.h), pt(fb.w, fb.h - 15), pt(fb.w, 0)]);
     sc.label(pt(fb.w / 2, -24), 'Zwei Patten rechts auf rechts, oben offen');
     out.push({
-      id: 'flap', title: 'Patten nähen und anbringen', tech: ['rechts-auf-rechts', 'wenden', 'absteppen', 'knopfloch'],
-      goal: 'Jede Tasche bekommt eine Patte, die sie verschließt.',
-      action: 'Lege je zwei Pattenteile [[rechts auf rechts]], nähe Seiten und Spitze, schneide die Spitze zurück, wende und bügle. 5 mm absteppen, [[Knopfloch]] nähen. Dann die Patte mit der Kante nach oben 15 mm über der Tasche auf die Linie „Pattenansatz“ nähen, nach unten klappen und 6 mm darunter absteppen.',
+      id: 'flap', title: 'Patten nähen und wenden', tech: ['rechts-auf-rechts', 'wenden', 'absteppen', 'knopfloch'],
+      goal: 'Jede Tasche bekommt eine saubere, abgesteppte Patte.',
+      action: 'Lege je eine Oberpatte (mit Einlage) und eine Unterpatte [[rechts auf rechts]] und nähe Seiten und Spitze; die gerade Ansatzkante bleibt offen. Spitze zurückschneiden, wenden, ausformen, bügeln und 5 mm absteppen.',
       stitch: 'Geradstich 2,8 mm; Absteppen 3,5 mm', sa: '10 mm',
-      check: 'Die heruntergeklappte Patte deckt die Taschenöffnung, Knopfloch liegt mittig über der Tasche.',
+      check: 'Beide Patten sind gleich, die Spitze ist spitz, die Unterpatte ist von oben nicht zu sehen.',
       mistake: { problem: 'Patte nach dem Herunterklappen zu hoch – Taschenöffnung sichtbar.', avoid: 'Vor dem Annähen Patte probehalber herunterklappen und die Lage prüfen.' },
       scene: sc.done(40), doctor: ['ecken-rund'],
+    });
+    const sc2 = S();
+    sc2.piece('flap', 'rs', fb.cx, fb.cy, { key: 'flap1', sa: false });
+    sc2.edgeLine([pt(fb.w / 2, fb.h - 34), pt(fb.w / 2, fb.h - 13)]);
+    sc2.label(pt(fb.w / 2, -20), 'Senkrechtes Knopfloch mittig über der Spitze');
+    out.push({
+      id: 'flap-hole', title: 'Knopfloch in die Patten nähen', tech: ['knopfloch'],
+      goal: 'Jede Patte kann geschlossen werden.',
+      action: 'Nähe in jede Patte an der Markierung ein senkrechtes [[Knopfloch]] (Oberpatte oben) und öffne es mit dem Pfeiltrenner.',
+      stitch: 'Knopflochprogramm, vorher auf Reststück mit Einlage testen', sa: '–',
+      check: 'Das Knopfloch sitzt mittig, der Knopf geht mit leichtem Druck hindurch.',
+      mistake: { problem: 'Knopfloch reißt aus.', avoid: 'Nur in die Patte mit Einlage nähen und eine Stecknadel quer ans Ende stecken, bevor du aufschneidest.' },
+      scene: sc2.done(40),
+    });
+    const sc3 = S();
+    nat(sc3, 'front', 'rs', 0, 0, { sa: false });
+    sc3.shape([pt(pX - 2, pTop - 15), pt(pX + pw + 2, pTop - 15), pt(pX + pw + 2, pTop - 55), pt(pX + pw / 2, pTop - 70), pt(pX - 2, pTop - 55)], 'outer', 'ws', { key: 'flapUp' });
+    sc3.stitch([pt(pX - 2, pTop - 25), pt(pX + pw + 2, pTop - 25)]);
+    sc3.curveArrow(pt(pX + pw + 30, pTop - 60), pt(pX + pw + 30, pTop + 10), -0.5, true);
+    sc3.label(pt(pX + pw / 2, pTop - 90), 'Spitze nach oben annähen, dann nach unten klappen');
+    out.push({
+      id: 'flap-attach', title: 'Patten annähen', tech: ['rechts-auf-rechts', 'absteppen'],
+      goal: 'Die Patte sitzt über der Taschenöffnung und deckt sie ab.',
+      action: 'Lege die Patte mit der Spitze nach oben und der offenen Kante nach unten auf die Linie „Pattenansatz“, Unterpatte liegt auf dem Vorderteil. Nähe 10 mm von der Kante, schneide die Nahtzugabe auf 4 mm zurück, klappe die Patte nach unten und steppe 6 mm unter dem Bruch ab – so ist die Schnittkante eingeschlossen.',
+      stitch: 'Geradstich 2,8 mm · Absteppen 3,5 mm', sa: '10 mm, dann auf 4 mm zurückschneiden',
+      check: 'Die heruntergeklappte Patte deckt die Taschenöffnung, das Knopfloch liegt mittig über der Tasche.',
+      mistake: { problem: 'Patte zu hoch – Taschenöffnung sichtbar.', avoid: 'Vor dem Nähen Patte probehalber herunterklappen und die Lage prüfen.' },
+      scene: sc3.done(40),
     });
   }
   {
@@ -409,7 +438,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
       id: 'yoke', title: 'Passe an das Rückenteil nähen', tech: ['passe', 'rechts-auf-rechts', 'versaeubern'],
       goal: 'Rückenteil und Passe sind verbunden – die typische Workwear-Linie über den Schultern.',
       action: 'Lege die Passe [[rechts auf rechts]] auf die Oberkante des Rückenteils, hintere Mitten aufeinander. Nähen, Nahtzugaben zusammen [[Versäubern|versäubern]], nach oben zur Passe bügeln und von rechts 6 mm auf der Passe absteppen.',
-      stitch: 'Geradstich 2,8 mm · Zickzack 4/1,5 · Absteppen 3,5 mm', sa: '10 mm',
+      stitch: 'Geradstich 2,8 mm · Zickzack (Breite 4 mm, Länge 1,5 mm) · Absteppen 3,5 mm', sa: '10 mm',
       check: 'Die Passennaht verläuft waagerecht, die Steppnaht liegt auf der Passe.',
       mistake: { problem: 'Passe falsch herum angesetzt (Halsausschnitt unten).', avoid: 'Die Rundung des Halsausschnitts zeigt nach oben, weg vom Rückenteil.' },
       scene: sc.done(40), doctor: ['naht-wellt'],
@@ -431,6 +460,21 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
       scene: sc.done(40), doctor: ['naht-wellt', 'stoff-schiebt'],
     });
   }
+  {
+    const sc = S();
+    nat(sc, 'front', 'ws', 0, 0, { sa: true });
+    sc.stitch([pt(-EXT - FACING + 3, fnd + 20), pt(-EXT - FACING + 3, GL + 20)]);
+    sc.label(pt(-EXT - FACING - 20, fnd + 140), 'Belegkante', 'end');
+    out.push({
+      id: 'facing-edge', title: 'Belegkanten versäubern', tech: ['versaeubern'],
+      goal: 'Die lange Innenkante des Belegs franst später innen nicht aus.',
+      action: 'Versäubere an beiden Vorderteilen die lange Innenkante des Belegs mit Zickzack – oder schlage sie 5 mm nach links um und steppe sie ab.',
+      stitch: 'Zickzack: Breite 4 mm, Länge 1,5 mm, rechte Nadelposition knapp über die Kante', sa: '–',
+      check: 'Die Kante ist auf ganzer Länge eingefasst, der Stoff wellt sich nicht.',
+      mistake: { problem: 'Zickzack zieht die Kante zusammen.', avoid: 'Stichlänge auf 2 mm erhöhen und den Stoff nicht ziehen.' },
+      scene: sc.done(40), doctor: ['naht-wellt'],
+    });
+  }
   // Kragen
   {
     const sc = S();
@@ -448,7 +492,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
       action: 'Lege Oberkragen (mit Einlage) und Unterkragen [[rechts auf rechts]]. Nähe von der einen Ansatzkante über die Spitze, die ganze Außenkante entlang, über die zweite Spitze bis zur anderen Ansatzkante. Die Ansatzkante bleibt offen.',
       stitch: 'Geradstich 2,5 mm (an den Spitzen 1,5 mm)', sa: '10 mm',
       check: 'Beide Spitzen sind gleich – lege den Kragen in der Mitte gefaltet aufeinander und vergleiche.',
-      mistake: { problem: 'Spitzen ungleich lang.', avoid: 'Spitzen vorher mit Kreide anzeichnen und genau auf der Linie nähen; an der Spitze einen Querstich machen.' },
+      mistake: { problem: 'Spitzen ungleich lang.', avoid: 'Spitzen vorher mit Kreide anzeichnen und genau auf der Linie nähen; an der Spitze 1–2 Stiche quer nähen statt spitz zu drehen.' },
       scene: sc.done(40), doctor: ['kragen-spitzen'],
     });
   }
@@ -492,8 +536,8 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'collar-baste', title: 'Kragen an den Halsausschnitt heften', tech: ['kragen', 'heften'],
       goal: 'Der Kragen sitzt an der richtigen Stelle, bevor die endgültige Naht kommt.',
-      action: 'Lege den Kragen mit dem Unterkragen auf die rechte Seite des Halsausschnitts. Hintere Mitte auf hintere Mitte, Kragenknipse auf die Schulternähte, Kragenenden genau auf die Vorderkanten. Beide Kragenlagen 6 mm von der Kante festheften.',
-      stitch: 'Heftstich 4–5 mm', sa: '6 mm (innerhalb der Nahtzugabe)',
+      action: 'Lege den Kragen so auf die rechte Seite des Halsausschnitts, dass der Unterkragen den Stoff berührt und der Oberkragen (mit Einlage) zu dir zeigt. Hintere Mitte auf hintere Mitte, Kragenknipse auf die Schulternähte, Kragenenden genau auf die Knipse der Vorderkante. Beide Kragenlagen 8 mm von der Kante festheften.',
+      stitch: 'Heftstich 4–5 mm', sa: '8 mm (innerhalb der Nahtzugabe)',
       check: 'Die Kragenenden enden genau an der Knipsmarke der Vorderkante, nicht davor und nicht danach.',
       mistake: { problem: 'Kragen zu kurz oder zu lang für den Halsausschnitt.', avoid: 'Erst die drei Knipspunkte (Mitte, Schultern) stecken, dann die Enden, dann dazwischen leicht dehnen bzw. einhalten.' },
       scene: sc.done(46),
@@ -517,9 +561,9 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'neck-seam', title: 'Halsausschnitt nähen (Beleg und Schrägstreifen)', tech: ['kragen', 'rechts-auf-rechts'],
       goal: 'Kragen, Belege und Schrägstreifen sind in einer Naht mit dem Halsausschnitt verbunden.',
-      action: 'Klappe jeden Beleg an der Vorderkante [[rechts auf rechts]] über das Kragenende. Lege den [[Schrägband|Schrägstreifen]] über die hintere Halsnaht, so dass er die Belegenden je 3 cm überlappt. Nähe den Halsausschnitt von Vorderkante zu Vorderkante durch alle Lagen.',
+      action: `Klappe jeden [[Beleg]] an der Linie „[[Vorderkante]]“ so um, dass seine rechte Seite auf dem Kragenende liegt – der Kragen liegt jetzt zwischen Vorderteil und Beleg. Lege den [[Schrägband|Schrägstreifen]] (4 cm breit, ${de((2 * polyLen(d.neckB) + 80) / 10)} cm lang) mit der rechten Seite nach unten auf den Kragen, Schnittkante bündig mit dem Halsausschnitt, die Enden je 3 cm über die umgeklappten Belege. Nähe den Halsausschnitt 10 mm von der Kante von Vorderkante zu Vorderkante durch alle Lagen.`,
       stitch: 'Geradstich 2,5 mm', sa: '10 mm',
-      check: 'Die Naht liegt genau auf der Heftnaht oder knapp daneben (Richtung Körper). Kragenenden sind vollständig zwischen Beleg und Vorderteil.',
+      check: 'Die Naht liegt 2 mm neben der Heftnaht Richtung Körper. Die Kragenenden sind vollständig zwischen Beleg und Vorderteil gefasst.',
       mistake: { problem: 'Beleg an der falschen Linie umgeschlagen.', avoid: 'Die Vorderkante ist die Linie mit der Markierung „Vorderkante“ – 2 cm vor der vorderen Mitte.' },
       scene: sc.done(50),
     });
@@ -536,9 +580,9 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'neck-finish', title: 'Belege wenden, Schrägstreifen festnähen', tech: ['ecken', 'wenden', 'absteppen'],
       goal: 'Der Halsausschnitt ist innen sauber: vorn Belege, hinten ein schmales Band.',
-      action: 'Schneide die Nahtzugaben auf 5 mm zurück, [[Knips|knipse]] die Rundung alle 1,5 cm bis 2 mm vor die Naht ein. Wende die Belege nach innen. Lege den Schrägstreifen über die Nahtzugabe nach unten, schlage seine Kante 5 mm ein und nähe ihn knappkantig fest.',
+      action: 'Schneide die Nahtzugaben auf 5 mm zurück und schneide die Rundung alle 1,5 cm bis 2 mm vor die Naht ein. Wende die Belege nach innen. Lege den Schrägstreifen über die Nahtzugabe nach unten, schlage seine lange Kante 5 mm ein, schiebe seine Enden unter die Belegkanten und nähe ihn knappkantig fest.',
       stitch: 'Geradstich 3 mm', sa: '–',
-      check: 'Innen sieht man hinten nur das Band, keine offene Schnittkante. Der Kragen steht hoch.',
+      check: 'Innen sieht man hinten nur das Band. Außen ist die Steppnaht knapp unter der Kragennaht sichtbar – das ist gewollt. Der Kragen klappt sauber um.',
       mistake: { problem: 'Halsausschnitt wirft Falten.', avoid: 'Rundung ausreichend einknipsen – sonst kann sich die Nahtzugabe nicht flach legen.' },
       scene: sc.done(40), doctor: ['naht-wellt'],
     });
@@ -562,7 +606,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'sleeve-set', title: 'Ärmel einsetzen (flach)', tech: ['aermel', 'versaeubern', 'absteppen'],
       goal: 'Die Ärmel sitzen im Armloch, solange das Teil noch flach liegt – viel einfacher als im geschlossenen Teil.',
-      action: 'Lege die Ärmelkugel [[rechts auf rechts]] an das Armloch: Mittelknips auf die Schulternaht, Einfachknips auf vorn, Doppelknips auf hinten. Stecke die [[Mehrweite]] gleichmäßig dazwischen und nähe mit dem Ärmel unten. Zusammen versäubern, zum Körper bügeln, 6 mm absteppen.',
+      action: 'Lege die Ärmelkugel [[rechts auf rechts]] an das Armloch: Mittelknips auf die Schulternaht, Einfachknips auf vorn, Doppelknips auf hinten. Stecke die [[Mehrweite]] gleichmäßig dazwischen und nähe mit dem Ärmel nach unten (zum Transporteur), Rumpf oben. Zusammen versäubern, zum Körper bügeln und 6 mm absteppen – aber nur bis 2 cm vor das Unterarm-Ende.',
       stitch: 'Geradstich 2,8 mm · Zickzack · Absteppen 3,5 mm', sa: '10 mm',
       check: 'Keine Falten in der Kugel. Linker und rechter Ärmel sind gleich lang.',
       mistake: { problem: 'Ärmel vertauscht – Knipse passen nicht.', avoid: 'Einfachknips = vorn, Doppelknips = hinten. Vor dem Nähen an beiden Seiten prüfen.' },
@@ -588,7 +632,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
       action: 'Lege Vorder- und Rückenteil [[rechts auf rechts]], Ärmel ebenso gefaltet. Die Armlochnähte unter dem Arm treffen genau aufeinander. Nähe in einem Zug vom Ärmelende bis zum Saum. Zusammen versäubern.',
       stitch: 'Geradstich 2,8 mm · Zickzack', sa: '10 mm',
       check: 'Unter dem Arm treffen sich die Armlochnähte als Kreuz, ohne Versatz.',
-      mistake: { problem: 'Versatz am Unterarm.', avoid: 'Zuerst die Kreuzung unter dem Arm stecken (Nahtzugaben in verschiedene Richtungen), dann zu den Enden hin.' },
+      mistake: { problem: 'Versatz am Unterarm.', avoid: 'Zuerst die Kreuzung unter dem Arm stecken: Nahtzugaben der beiden Armlochnähte in verschiedene Richtungen legen und eine Stecknadel genau durch beide Nähte stechen. Dann zu den Enden hin.' },
       scene: sc.done(40),
     });
   }
@@ -605,7 +649,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'cuff', title: 'Manschetten nähen und ansetzen', tech: ['manschette', 'versaeubern', 'absteppen'],
       goal: 'Die Ärmel haben einen festen Abschluss, durch den die Hand passt – ohne Schlitz und Knopf.',
-      action: 'Nähe jede Manschette an den Schmalseiten [[rechts auf rechts]] zu einem Ring. Falte sie längs, links auf links. Schiebe den Ring über das Ärmelende (rechte Seite Ärmel außen), Ringnaht auf Ärmelnaht, offene Kanten bündig. Rundherum nähen, versäubern, zum Ärmel bügeln, 6 mm auf dem Ärmel absteppen.',
+      action: 'Nähe jede Manschette an den Schmalseiten [[rechts auf rechts]] zu einem Ring. Falte sie längs, links auf links; die Hälfte mit Einlage liegt außen. Schiebe den Ring über das Ende des rechts gewendeten Ärmels, Ringnaht auf Ärmelnaht, offene Kanten bündig – Ärmelende und Manschette sind gleich weit. Rundherum nähen, versäubern, zum Ärmel bügeln und 6 mm auf dem Ärmel absteppen.',
       stitch: 'Geradstich 2,8 mm · Zickzack · Absteppen 3,5 mm', sa: '10 mm',
       check: `Manschette ${de(cuffLen / 10)} cm Umfang – deine Hand passt durch. Naht liegt glatt.`,
       mistake: { problem: 'Manschette verdreht angenäht (Ringnaht nicht auf Ärmelnaht).', avoid: 'Erst die beiden Nähte aufeinanderstecken, dann gegenüber die Knipse.' },
@@ -623,8 +667,8 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'hem-corner', title: 'Saumecke am Beleg nähen', tech: ['ecken', 'wenden'],
       goal: 'Die untere Ecke der Knopfleiste wird spitz und sauber.',
-      action: 'Klappe den Beleg unten [[rechts auf rechts]] nach außen. Nähe quer auf Höhe der Saumlinie (25 mm über der Kante) vom Bruch bis zur Belegkante. Ecke zurückschneiden, wenden, ausformen.',
-      stitch: 'Geradstich 2,5 mm', sa: '25 mm (Saumzugabe)',
+      action: 'Klappe den Beleg an der Linie „[[Vorderkante]]“ so um, dass seine rechte Seite auf der rechten Seite des Vorderteils liegt. Ziehe 25 mm über der Unterkante eine waagerechte Kreidelinie vom Bruch bis zur Belegkante und nähe darauf. Ecke zurückschneiden, wenden, ausformen.',
+      stitch: 'Geradstich 2,5 mm', sa: 'Nahtposition: 25 mm über der Unterkante',
       check: 'Nach dem Wenden liegt die Saumzugabe am Beleg sauber nach innen, die Ecke ist rechtwinklig.',
       mistake: { problem: 'Ecke beult aus.', avoid: 'Nahtzugabe in der Ecke schräg bis 2 mm an die Naht zurückschneiden.' },
       scene: sc.done(50), doctor: ['ecken-rund'],
@@ -670,7 +714,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'buttonholes', title: 'Knopflöcher nähen', tech: ['knopfloch'],
       goal: 'Die linke Vorderseite (getragen) hat Knopflöcher an den markierten Stellen.',
-      action: `Nähe auf dem linken Vorderteil (getragen) ${d.buttons.length} senkrechte [[Knopfloch|Knopflöcher]] auf der vorderen Mitte, 22 mm lang. Erst ein Probeknopfloch auf einem Reststück mit Einlage! Mit dem Pfeiltrenner öffnen.`,
+      action: `Übertrage die Knopflochmarken vom Schnitt mit Kreide auf das linke Vorderteil (getragen) und nähe dort ${d.buttons.length} senkrechte [[Knopfloch|Knopflöcher]] auf der vorderen Mitte, 22 mm lang. Erst ein Probeknopfloch auf einem Reststück mit Einlage! Mit dem Pfeiltrenner öffnen.`,
       stitch: 'Knopflochprogramm der Maschine', sa: '–',
       check: 'Der Knopf geht mit leichtem Druck durch das Knopfloch.',
       mistake: { problem: 'Beim Aufschneiden über das Ende hinaus geschnitten.', avoid: 'Eine Stecknadel quer ans Ende des Knopflochs stecken, dann vom anderen Ende her aufschneiden.' },
@@ -686,7 +730,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof draftShirt>, pockets: strin
     out.push({
       id: 'buttons', title: 'Knöpfe annähen und fertig bügeln', tech: ['knopfloch', 'buegeln'],
       goal: 'Die Jacke ist fertig.',
-      action: 'Lege die Vorderteile übereinander, stich mit Kreide durch jedes Knopfloch und nähe die Knöpfe auf dem rechten Vorderteil an diesen Punkten an (mit 2–3 mm Stiel).' + (pockets === 'flap' ? ' Patten-Knöpfe auf die Taschen.' : '') + ' Alles noch einmal bügeln.',
+      action: `Lege das linke Vorderteil (mit Knopflöchern) über das rechte, vordere Mitten aufeinander. Stich eine Stecknadel durch die Mitte jedes Knopflochs ins rechte Vorderteil und markiere die Stelle mit Kreide. Nähe dort die Knöpfe mit doppeltem Allesnäher (oder Knopflochgarn) an, mit 2–3 mm Stiel.${pockets === 'flap' ? ' Pattenknöpfe: Patte herunterklappen und genauso durch das Knopfloch markieren.' : ''} Zum Schluss alles bügeln.` + (pockets === 'flap' ? ' Patten-Knöpfe auf die Taschen.' : '') + ' Alles noch einmal bügeln.',
       stitch: 'Von Hand, doppelter Faden', sa: '–',
       check: 'Geschlossen liegen die Vorderkanten bündig übereinander, nichts zieht schräg.',
       mistake: { problem: 'Knopf zu fest angenäht – Leiste wellt sich.', avoid: 'Einen Zahnstocher zwischen Knopf und Stoff legen, darüber nähen, danach den Faden unter dem Knopf umwickeln (Stiel).' },

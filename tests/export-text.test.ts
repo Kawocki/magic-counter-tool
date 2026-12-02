@@ -9,7 +9,8 @@ it('Textfassung der Anleitungen schreiben', () => {
   for (const def of PATTERNS) {
     const d = def.build(def.defaults);
     md += `\n\n## ${def.nr} ${def.title} (${d.sizeLabel})\n\n${def.intro}\n\n### Teile\n`;
-    for (const p of d.pieces) md += `- ${p.name}: ${p.notion ? p.notion.label : cutLabel(p)}${p.note ? ' – ' + p.note : ''}\n`;
+    for (const p of d.pieces) md += `- ${p.name}: ${p.notion ? `${p.count}× ${p.notion.label}` : cutLabel(p)}${p.note ? ' – ' + p.note : ''}\n`;
+    if (d.prep?.length) md += `\n### Bevor du anfängst\n${d.prep.map((x) => '- ' + x).join('\n')}\n`;
     md += `\n### Material\n`;
     for (const m of d.materials) md += `- ${m.group}: ${m.name}${m.qty ? ' – ' + m.qty : ''}\n`;
     md += `\n### Werkzeug\n${d.tools.map((t) => '- ' + t).join('\n')}\n`;

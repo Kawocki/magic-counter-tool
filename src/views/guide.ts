@@ -58,6 +58,7 @@ export function renderGuide(el: HTMLElement, def: PatternDef, d: Draft) {
           ${done.size ? '<button class="btn ghost sm" data-reset>Fortschritt zurücksetzen</button>' : ''}
         </div>
       </div>
+      ${d.prep?.length ? `<details class="prep" ${done.size ? '' : 'open'}><summary>Bevor du anfängst – ${d.prep.length} Grundregeln für alle Schritte</summary><ul>${d.prep.map((x) => `<li>${rich(x)}</li>`).join('')}</ul></details>` : ''}
       <div class="steps">${all ? d.steps.map((s, i) => stepCard(def, d, s, i, done.has(s.id))).join('') : stepCard(def, d, d.steps[cur], cur, done.has(d.steps[cur].id))}</div>
       ${all ? '' : `<nav class="pager" aria-label="Schritt-Navigation">
         <button class="btn ghost" data-prev ${cur === 0 ? 'disabled' : ''}>${icon.arrowL} Zurück</button>

@@ -3,15 +3,24 @@
 Automatisch erzeugt aus den Musterdefinitionen. [[Begriff]] = Glossar-Verweis.
 
 
-## 01 Werkzeugrolle (31,3 × 32,6 cm, 7 Fächer)
+## 01 Werkzeugrolle (B 31,3 × H 32,6 cm, 7 Fächer)
 
 Dein erstes Projekt: nur gerade Nähte, keine Rundungen. Du lernst Zuschnitt, Bügeln, Säumen, Absteppen und das Wenden – die Grundlage für alles Weitere. Die Fächer berechnet die Plattform aus Länge und Querschnitt deines Werkzeugs.
 
 ### Teile
-- Außenteil: 1× Oberstoff
+- Außenteil: 1× Oberstoff – Oben sind 8,1 cm Schutzklappe enthalten – Klappenmarke an beiden Seitenkanten mit Kreide setzen.
 - Innenteil: 1× Futter
 - Taschenstreifen: 1× Kontraststoff – Oberkante: erst 15 mm, dann nochmal 15 mm nach links umbügeln.
-- Bindeband: Köperband/Gurtband 20 mm, 100 cm
+- Bindeband: 1× Köperband/Gurtband 20 mm, 100 cm
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
 
 ### Material
 - Stoff: Oberstoff außen: Canvas oder gewachster Canvas, 300–400 g/m²
@@ -24,21 +33,22 @@ Dein erstes Projekt: nur gerade Nähte, keine Rundungen. Du lernst Zuschnitt, B�
 ### Werkzeug
 - Nähmaschine mit Geradstich
 - Stoffschere
-- Lineal (mind. 50 cm)
+- Lineal (mind. 50 cm) und Geodreieck oder Anschlagwinkel
+- Feuerzeug (Gurtbandenden versiegeln)
 - Schneiderkreide oder Trickmarker
 - Stecknadeln oder Stoffklammern
 - Bügeleisen
 - Stumpfer Stab zum Ecken-Ausformen (z. B. Essstäbchen)
 
 ### Schritt 1: Teile zuschneiden und markieren
-- **Ziel:** Drei Stoffteile liegen fertig vor dir, alle Knipse sind eingeschnitten.
-- **Handlung:** Schneide Außenteil, Innenteil und Taschenstreifen an der durchgezogenen Linie zu und schneide jeden [[Knips]] 5 mm tief ein.
-- **So sieht es richtig aus:** Die Kanten sind gerade, die Ecken rechtwinklig. Die Knipse sind sichtbar, aber nicht tiefer als 5 mm.
+- **Ziel:** Drei Stoffteile liegen fertig vor dir, alle Knipse und Markierungen sind übertragen.
+- **Handlung:** Lege jedes Schnittteil mit dem Fadenlauf-Pfeil parallel zur Webkante und schneide Außenteil, Innenteil und Taschenstreifen an der durchgezogenen Außenlinie zu (1 cm [[Nahtzugabe]] ist enthalten). Schneide jeden [[Knips]] 5 mm tief ein und übertrage mit Kreide die Linie „Oberkante Taschen“ auf die rechte Seite des Innenteils.
+- **So sieht es richtig aus:** Kanten gerade, Ecken rechtwinklig, Knipse höchstens 5 mm tief. An beiden Seitenkanten von Außen- und Innenteil sitzt der Knips für die Schutzklappe.
 - **Typischer Fehler:** Knipse zu tief eingeschnitten – sie reichen über die Nählinie. – **Vermeiden:** Schneide nur mit der Scherenspitze und höchstens halb so tief wie die [[Nahtzugabe]].
 
 ### Schritt 2: Oberkante Taschenstreifen umbügeln
 - **Ziel:** Die obere Kante bekommt einen sauberen [[doppelt umgeschlagener Saum|doppelten Saum]], der nicht ausfranst.
-- **Handlung:** Lege den Streifen mit der linken Seite nach oben. Bügle die Oberkante 15 mm nach unten, dann noch einmal 15 mm.
+- **Handlung:** Lege den Streifen mit der linken Seite nach oben. Falte die lange Oberkante 15 mm zu dir hin um, so dass sie auf der linken Seite liegt, und bügle. Falte noch einmal 15 mm in dieselbe Richtung und bügle.
 - **Nahtzugabe:** 2 × 15 mm
 - **So sieht es richtig aus:** Die offene Schnittkante ist im Saum verschwunden. Der Saum ist überall gleich breit (15 mm).
 - **Typischer Fehler:** Saum wird ungleich breit. – **Vermeiden:** Schneide dir einen Pappstreifen mit 15-mm-Markierung als [[Bügelschablone]].
@@ -46,42 +56,42 @@ Dein erstes Projekt: nur gerade Nähte, keine Rundungen. Du lernst Zuschnitt, B�
 ### Schritt 3: Saum absteppen
 - **Ziel:** Der Saum ist fest und sieht von außen sauber aus.
 - **Handlung:** Steppe den umgebügelten Saum von der rechten Seite aus 12 mm unter der Oberkante ab. Am Anfang und Ende [[verriegeln]].
-- **Stich:** Geradstich, Stichlänge 3,5 mm
+- **Stich:** Geradstich 3,5 mm · Oberfaden Topstitch-Garn, Unterfaden Allesnäher
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Die Naht läuft parallel zur Kante und hat auf der Rückseite den inneren Saumbruch erfasst.
 - **Typischer Fehler:** Naht verfehlt hinten den Saumbruch. – **Vermeiden:** Stecke den Saum vorher alle 8 cm fest und kontrolliere hinten nach den ersten 5 cm.
 
-### Schritt 4: Kanallinien auf das Innenteil zeichnen
-- **Ziel:** Du siehst genau, wo später jedes Fach abgenäht wird.
-- **Handlung:** Verbinde auf der rechten Seite des Innenteils jeden Knips an der Unterkante mit einem senkrechten Kreidestrich bis zur Linie „Oberkante Taschen“.
-- **So sieht es richtig aus:** Du hast 6 senkrechte Linien. Jede steht im rechten Winkel zur Unterkante.
-- **Typischer Fehler:** Linien laufen schräg – die Fächer werden oben enger oder weiter. – **Vermeiden:** Lege das Lineal an der Unterkante an (Geodreieck oder Winkel), nicht nach Augenmaß.
-
-### Schritt 5: Taschenstreifen auflegen und Falten legen
+### Schritt 4: Taschenstreifen auflegen und Falten legen
 - **Ziel:** Der Streifen ist unten genauso breit wie das Innenteil. Die Mehrweite bildet später den Bauch jedes Fachs.
-- **Handlung:** Lege den Streifen rechts oben auf das Innenteil, Unterkanten bündig. Lege in jedem Fach unten eine [[Falte]]: Einfachknips auf Doppelknips schieben, Falte nach links legen, feststecken.
+- **Handlung:** Lege den Streifen mit der rechten (schönen) Seite nach oben auf die rechte Seite des Innenteils: Unterkanten genau aufeinander, Saum oben, Seitenkanten bündig. Jedes Fach hat unten einen Einfach- und einen Doppelknips: Fasse den Stoff am Einfachknips, lege ihn genau auf den Doppelknips und stecke die so entstandene [[Falte]] mit einer Nadel quer zur Unterkante fest. Alle Falten liegen in dieselbe Richtung.
 - **So sieht es richtig aus:** Die Kanalknipse von Streifen und Innenteil liegen genau übereinander. Die Seitenkanten sind bündig.
 - **Typischer Fehler:** Am Ende bleibt Streifen übrig oder fehlt. – **Vermeiden:** Arbeite von links nach rechts und kontrolliere nach jeder Falte, ob der nächste Kanalknips passt.
 
-### Schritt 6: Unterkante und Seiten festheften
+### Schritt 5: Unterkante und Seiten festheften
 - **Ziel:** Falten und Streifen können beim Kanalnähen nicht mehr verrutschen.
 - **Handlung:** Nähe den Streifen an der Unterkante und den beiden Seiten 5 mm von der Kante fest ([[Heften]] mit der Maschine).
 - **Stich:** Geradstich, Stichlänge 4 mm
 - **Nahtzugabe:** 5 mm (liegt in der Nahtzugabe)
 - **So sieht es richtig aus:** Die Naht liegt vollständig innerhalb der 10-mm-Nahtzugabe. Alle Falten sind erfasst.
-- **Typischer Fehler:** Falte springt beim Nähen auf. – **Vermeiden:** Nähe langsam über jede Falte und entferne die Nadel erst kurz vor dem Füßchen.
+- **Typischer Fehler:** Falte springt beim Nähen auf. – **Vermeiden:** Ziehe jede Stecknadel heraus, kurz bevor sie unter das Nähfüßchen kommt, und nähe über die Falten mit dem Handrad.
+
+### Schritt 6: Kanallinien auf den Taschenstreifen zeichnen
+- **Ziel:** Du siehst auf dem Streifen genau, wo jedes Fach abgenäht wird.
+- **Handlung:** Ziehe auf dem festgehefteten Taschenstreifen von jedem Kanalknips an der Unterkante eine senkrechte Kreidelinie bis zum passenden Knips an der Saumkante. Halte den Streifen dabei an der Linie glatt – die Mehrweite zwischen zwei Linien wölbt sich nach oben, das ist richtig.
+- **So sieht es richtig aus:** Auf dem Streifen stehen 6 senkrechte Linien, jede im rechten Winkel zur Unterkante.
+- **Typischer Fehler:** Linien laufen schräg – die Fächer werden oben enger oder weiter. – **Vermeiden:** Lege ein Geodreieck oder einen Winkel an der Unterkante an, nicht nach Augenmaß.
 
 ### Schritt 7: Fächer abnähen
 - **Ziel:** Jedes Werkzeug bekommt sein eigenes Fach.
-- **Handlung:** Nähe jede Kreidelinie von der Taschenoberkante bis zur Unterkante ab. Beginne oben und [[verriegeln|verriegele]] dort dreifach.
-- **Stich:** Geradstich, Stichlänge 3,0 mm
+- **Handlung:** Nähe jede Kreidelinie auf dem Taschenstreifen ab. Beginne an der Saumkante und nähe dort dreimal vor und zurück ([[verriegeln]]), dann bis zur Unterkante; dort einfach verriegeln.
+- **Stich:** Geradstich 3,0 mm · Ober- und Unterfaden Allesnäher
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Jede Naht beginnt genau an der Saumkante und ist oben dreifach vor- und zurückgenäht.
-- **Typischer Fehler:** Oben reißen die Fächer nach einiger Zeit auf. – **Vermeiden:** Die Oberkante trägt die meiste Last: dreimal vor und zurück nähen oder ein kleines Dreieck nähen.
+- **Typischer Fehler:** Oben reißen die Fächer nach einiger Zeit auf. – **Vermeiden:** Die Oberkante trägt die meiste Last: dreimal vor und zurück nähen. Noch stabiler ist ein Dreieck: 5 mm schräg nach rechts, 5 mm waagerecht zurück zur Linie, dann die Linie hinunter.
 
 ### Schritt 8: Bindeband auf das Außenteil heften
 - **Ziel:** Der Verschluss wird später in der Naht mitgefasst und sitzt bombenfest.
-- **Handlung:** Falte das Bindeband in der Mitte. Lege den Bruch an den Knips der linken Kante (rechte Stoffseite oben), Bandenden zeigen nach innen. 5 mm von der Kante festnähen.
+- **Handlung:** Versiegle zuerst die Bandenden (Gurtband: kurz mit dem Feuerzeug anschmelzen; Köperband: zweimal 5 mm einschlagen und absteppen). Lege das Außenteil mit der rechten Seite nach oben, Klappenseite oben. Falte das Band in der Mitte und lege den Bruch quer zur linken Seitenkante, bündig mit der Schnittkante auf Höhe des Knipses. Beide Bandenden liegen flach Richtung Mitte. Nähe das Band 5 mm von der Kante fest.
 - **Stich:** Geradstich, Stichlänge 3 mm, zweimal hin und zurück
 - **Nahtzugabe:** 5 mm
 - **So sieht es richtig aus:** Das Band zeigt zur Mitte des Außenteils. Nichts ragt über die Außenkante hinaus.
@@ -89,8 +99,8 @@ Dein erstes Projekt: nur gerade Nähte, keine Rundungen. Du lernst Zuschnitt, B�
 
 ### Schritt 9: Außen- und Innenteil rundherum zusammennähen
 - **Ziel:** Beide Lagen sind verbunden. Durch eine Öffnung wird später gewendet.
-- **Handlung:** Lege Innenteil und Außenteil [[rechts auf rechts]] (Taschen nach innen) und stecke rundherum. Nähe einmal herum und lass an der Oberkante in der Mitte 12,5 cm offen ([[Wendeöffnung]]).
-- **Stich:** Geradstich, Stichlänge 3,0 mm, Anfang und Ende verriegeln
+- **Handlung:** Lege Innenteil und Außenteil [[rechts auf rechts]] (Taschen nach innen) und stecke rundherum. Nähe einmal herum, 10 mm von der Kante. 10 mm vor jeder Ecke: Nadel im Stoff lassen, Füßchen heben, Stoff um 90° drehen, Füßchen senken, weiternähen. Lass an der Klappenseite (gegenüber den Taschen) in der Mitte 12,5 cm offen ([[Wendeöffnung]]) und verriegele an beiden Enden der Öffnung.
+- **Stich:** Geradstich 3,0 mm · über die Falten an der Unterkante mit dem Handrad
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Die Naht liegt 10 mm von der Kante. Die Bandenden sind nicht mitgefasst (nur die Mitte in der Naht).
 - **Typischer Fehler:** Bandenden versehentlich in der Seitennaht mitgenäht. – **Vermeiden:** Rolle die Bandenden zur Mitte zusammen und stecke sie mit einer Nadel fest, bevor du nähst.
@@ -103,7 +113,7 @@ Dein erstes Projekt: nur gerade Nähte, keine Rundungen. Du lernst Zuschnitt, B�
 
 ### Schritt 11: Wenden und Ecken ausformen
 - **Ziel:** Alle rechten Seiten sind außen, die Taschen liegen innen sichtbar.
-- **Handlung:** Ziehe alles durch die [[Wendeöffnung]] nach außen. Schiebe jede Ecke von innen mit einem stumpfen Stab vorsichtig heraus.
+- **Handlung:** Greife mit der Hand durch die [[Wendeöffnung]] bis in die gegenüberliegende Ecke, fasse sie und ziehe sie heraus. Wiederhole das mit allen Ecken, ziehe auch das Band heraus und forme jede Ecke von innen mit einem stumpfen Stab aus.
 - **So sieht es richtig aus:** Vier spitze Ecken, keine Falten in den Nähten. Von der Taschenseite aus gesehen hängt das Band jetzt an der rechten Kante.
 - **Typischer Fehler:** Mit der Scherenspitze ausgeformt – Loch in der Ecke. – **Vermeiden:** Nur stumpfe Werkzeuge verwenden: Essstäbchen, Bleistift mit abgebrochener Spitze, Ausformer.
 
@@ -111,19 +121,19 @@ Dein erstes Projekt: nur gerade Nähte, keine Rundungen. Du lernst Zuschnitt, B�
 - **Ziel:** Die Kanten liegen scharf, die Öffnung ist sauber eingeschlagen.
 - **Handlung:** Bügle rundherum die Kante flach. Die Naht soll genau auf der Kante liegen. Schlage an der Öffnung beide Nahtzugaben 10 mm nach innen und bügle sie mit.
 - **So sieht es richtig aus:** Von außen ist kein Innenstoff zu sehen. Die Öffnung ist eine gerade, geschlossene Kante.
-- **Typischer Fehler:** Innenteil „rollt“ nach außen und ist an der Kante sichtbar. – **Vermeiden:** Rolle die Naht zwischen den Fingern genau auf die Kante, bevor das Bügeleisen draufkommt.
+- **Typischer Fehler:** Innenteil „rollt“ nach außen und ist an der Kante sichtbar. – **Vermeiden:** Rolle die Naht zwischen den Fingern genau auf die Kante, bevor das Bügeleisen draufkommt. Gewachsten Canvas nicht bügeln, sondern mit Fingernagel oder Falzbein falzen.
 
 ### Schritt 13: Rundherum absteppen
 - **Ziel:** Die Wendeöffnung ist geschlossen, die Kante sieht nach Werkstatt aus.
 - **Handlung:** Steppe einmal rundherum 4 mm von der Kante ab. An den Ecken Nadel unten lassen, Füßchen heben, drehen.
-- **Stich:** Geradstich, Stichlänge 3,5 mm (Topstitch-Garn)
+- **Stich:** Geradstich 3,5 mm · Oberfaden Topstitch-Garn, Unterfaden Allesnäher · an der Unterkante mit dem Handrad
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Die Wendeöffnung ist zugenäht. Der Abstand zur Kante ist überall gleich.
 - **Typischer Fehler:** Abstand schwankt. – **Vermeiden:** Orientiere dich an einer Markierung auf der Stichplatte oder nimm ein [[Kantenlineal]].
 
 ### Schritt 14: Schutzklappe umlegen und einrollen
 - **Ziel:** Die Rolle ist fertig und hält dein Werkzeug sicher.
-- **Handlung:** Lege die Klappe entlang der Knipse nach innen über die Werkzeugenden und bügle den Bruch. Rolle von links nach rechts und binde zu.
+- **Handlung:** Falte die Klappe an den Kreidemarken nach innen und bügle den Bruch – noch ohne Werkzeug. Stecke dann die Werkzeuge ein und klappe die Klappe darüber. Rolle von links nach rechts (Taschenseite oben, Verschluss an der rechten Kante). Führe das Band zweimal herum und binde eine Schleife.
 - **So sieht es richtig aus:** Kein Werkzeug rutscht heraus, wenn du die gerollte Rolle senkrecht hältst.
 - **Typischer Fehler:** Rolle geht immer wieder auf. – **Vermeiden:** Fest rollen und das Band zweimal herumführen, dann schleifen.
 
@@ -138,15 +148,24 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 - Futter: 1× Futter, im Stoffbruch
 - Einlage Oberteil: 2× Einlage – Wie Oberteil zuschneiden.
 - Einlage Boden: 1× Einlage, im Stoffbruch – Wie Boden zuschneiden (im Bruch).
-- Reißverschluss: Spiral-Reißverschluss Größe 5, mind. 39 cm
-- Griffschlaufe: Gurtband 25 mm, 13 cm
+- Reißverschluss: 1× Spiral-Reißverschluss Größe 5, mind. 41 cm
+- Griffschlaufe: 1× Gurtband 25 mm, 13 cm
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
 
 ### Material
 - Stoff: Oberstoff: Canvas, Cordura oder gewachster Canvas
-- Stoff: Boden: Kontraststoff, robust (z. B. Cordura 500D oder Kunstleder)
-- Stoff: Futter: beschichtetes Nylon/Polyester (abwaschbar) oder Baumwolle
+- Stoff: Boden: Kontraststoff, robust (z. B. Cordura 500D oder fester Canvas – kein Kunstleder, es verträgt keine Bügeleinlage)
+- Stoff: Futter: Baumwolle oder beschichtetes Nylon (abwaschbar; glänzende Seite = rechte Seite, nicht bügeln)
 - Einlage: Mittelschwere Bügeleinlage (z. B. gewebte Einlage)
-- Kurzwaren: Spiral-Reißverschluss (Nylon) Größe 5, Meterware oder fertig – 39 cm + 1 Schieber
+- Kurzwaren: Spiral-Reißverschluss (Nylon) Größe 5, fertig konfektioniert (für Anfänger einfacher als Meterware) – mind. 41 cm
 - Kurzwaren: Gurtband 25 mm (Griffschlaufe) – 13 cm
 - Garn & Nadel: Polyester-Allesnäher; Jeansnadel 90/14 oder 100/16 – 1 Spule
 
@@ -161,13 +180,13 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 
 ### Schritt 1: Zuschneiden
 - **Ziel:** Alle Teile liegen vor dir, Knipse sind gesetzt, die Ausschnitte für die Boxecken sind sauber.
-- **Handlung:** Schneide 2× Oberteil, 1× Boden und 1× Futter zu. Boden und Futter liegen mit der Unterkante im [[Bruch]]. Schneide die Einlage für Oberteile und Boden gleich zu. Alle [[Knips|Knipse]] 5 mm einschneiden.
-- **So sieht es richtig aus:** Boden und Futter sind aufgeklappt doppelt so hoch wie im Schnitt, mit einem rechteckigen Ausschnitt in der Mitte jeder Seite.
+- **Handlung:** Lege die Schnittteile mit dem Fadenlauf-Pfeil parallel zur Webkante. Schneide 2× Oberteil, 1× Boden und 1× Futter zu; Boden und Futter liegen mit der Unterkante im [[Bruch]] (Stoff falten, Bruchkante des Schnitts an die Faltkante). Schneide die Einlage mit den Schnittteilen von Oberteil und Boden zu. Alle [[Knips|Knipse]] 5 mm einschneiden und die Bodenmitte (Faltlinie) an beiden Enden mit einem Knips markieren.
+- **So sieht es richtig aus:** Boden und Futter sind aufgeklappt doppelt so hoch wie im Schnitt. In der Mitte der linken und der rechten Schmalkante – dort, wo die Faltlinie auf die Kante trifft – ist je ein rechteckiger Ausschnitt.
 - **Typischer Fehler:** Boden oder Futter nicht im Bruch geschnitten – zwei Hälften statt einem Teil. – **Vermeiden:** Stoff falten, Bruchkante des Schnitts exakt an die Faltkante legen, erst dann schneiden.
 
 ### Schritt 2: Einlage aufbügeln
 - **Ziel:** Oberteile und Boden bekommen Stand – der Beutel fällt später nicht in sich zusammen.
-- **Handlung:** Lege die [[Einlage]] mit der Klebeseite auf die linke Seite von Oberteilen und Boden. Backpapier darüber, je Stelle 10 Sekunden fest drücken, nicht schieben.
+- **Handlung:** Lege die [[Einlage]] mit der Klebeseite auf die linke Seite von Oberteilen und Boden. Backpapier darüber, Bügeleisen auf Wolle-Stufe ohne Dampf, je Stelle 10 Sekunden fest drücken, nicht schieben.
 - **Stich:** –
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Die Einlage haftet überall, keine Blasen, Kanten deckungsgleich.
@@ -175,7 +194,7 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 
 ### Schritt 3: Oberteile an den Boden nähen
 - **Ziel:** Aus drei Teilen wird eine lange Außenhülle: Oberteil – Boden – Oberteil.
-- **Handlung:** Lege ein Oberteil [[rechts auf rechts]] auf die obere Kante des Bodens, Mittelknipse aufeinander. Nähen. Dann das zweite Oberteil genauso an die gegenüberliegende Bodenkante.
+- **Handlung:** Lege ein Oberteil [[rechts auf rechts]] an eine der beiden Längskanten des Bodens (die Kanten ohne Ausschnitt), Mittelknipse aufeinander. Nähen. Dann das zweite Oberteil genauso an die andere Längskante.
 - **Stich:** Geradstich, 2,8 mm, verriegeln
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Beide Oberteile hängen am Boden. Die Ausschnitte im Boden liegen genau an den Seitenkanten.
@@ -191,15 +210,15 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 
 ### Schritt 5: Reißverschluss einnähen – Seite 1
 - **Ziel:** Die erste Seite des Reißverschlusses sitzt zwischen Außenhülle und Futter.
-- **Handlung:** Lege ein Oberteil mit der rechten Seite nach oben. Darauf den Reißverschluss mit den Zähnen nach unten, Bandkante bündig zur Oberkante. Darüber das Futter mit der rechten Seite nach unten. Mit Klammern fixieren und mit dem [[Reißverschlussfuß]] nähen.
+- **Handlung:** Öffne den Reißverschluss zur Hälfte. Lege ein Oberteil mit der rechten Seite nach oben. Lege den Reißverschluss mit der Vorderseite (Seite mit dem Schiebergriff) nach unten darauf, äußere Bandkante bündig mit der Oberkante, an beiden Enden gleich weit überstehend. Lege eine Schmalkante des Futters mit der rechten Seite nach unten darauf, ebenfalls bündig. Mit Klammern fixieren und mit dem [[Reißverschlussfuß]] nähen.
 - **Stich:** Geradstich, 3 mm
 - **Nahtzugabe:** ca. 8 mm (3 mm neben der Zahnreihe)
 - **So sieht es richtig aus:** Drei Lagen, eine Naht. Der Reißverschluss steht an beiden Enden gleich weit über (je ca. 2 cm).
-- **Typischer Fehler:** Am Schieber wird die Naht krumm. – **Vermeiden:** Vor dem Schieber anhalten, Nadel unten, Füßchen hoch, Schieber hinter das Füßchen ziehen, weiternähen.
+- **Typischer Fehler:** Am Schieber wird die Naht krumm. – **Vermeiden:** Nähe bis kurz vor den Schieber, lass die Nadel unten, hebe das Füßchen, schiebe den Schieber an der Nadel vorbei nach hinten und nähe weiter.
 
 ### Schritt 6: Seite 1 umklappen und absteppen
 - **Ziel:** Der Stoff liegt flach neben der Zahnreihe, das Futter kann sich nicht im Schieber verfangen.
-- **Handlung:** Klappe Außenstoff und Futter vom Reißverschluss weg (links auf links). Bügle vorsichtig mit wenig Hitze und steppe 3 mm neben der Kante durch alle Lagen ab.
+- **Handlung:** Klappe Außenstoff und Futter vom Reißverschluss weg, so dass sie links auf links liegen. Streiche die Kante flach (Baumwolle: mit wenig Hitze bügeln; beschichtetes Futter nicht bügeln) und steppe 3 mm neben der Kante durch alle Lagen ab.
 - **Stich:** Geradstich, 3,2 mm
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Zwischen Stoffkante und Zähnen bleiben ca. 3 mm Abstand. Futter liegt glatt hinter dem Außenstoff.
@@ -207,7 +226,7 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 
 ### Schritt 7: Reißverschluss einnähen – Seite 2
 - **Ziel:** Außenhülle und Futter bilden jetzt je einen geschlossenen Ring um den Reißverschluss.
-- **Handlung:** Lege die zweite Oberkante der Außenhülle und die zweite Futterkante genauso um die freie Reißverschlussseite (Außen rechts auf Reißverschluss, Futter rechts auf Futterseite). Nähen, wegklappen, absteppen.
+- **Handlung:** Lege die Außenhülle mit der rechten Seite nach oben. Klappe ihr freies Ende hoch, so dass die zweite Oberkante bündig an der freien Reißverschlusskante liegt: rechte Seite Außenstoff an der Vorderseite des Reißverschlusses. Führe die zweite Futterkante von der anderen Seite heran: rechte Seite Futter an der Rückseite des Reißverschlusses. Seite 1 liegt dabei im Inneren des entstehenden Schlauchs. Nähen, wegklappen, absteppen.
 - **Stich:** Geradstich, 3 mm; Absteppen 3,2 mm
 - **Nahtzugabe:** ca. 8 mm
 - **So sieht es richtig aus:** Schließe den Reißverschluss probehalber: Beide Oberteile treffen sich exakt, die Mittelknipse liegen gegenüber.
@@ -221,7 +240,7 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 
 ### Schritt 9: Seitennähte nähen, Schlaufe mitfassen
 - **Ziel:** Außen und Futter sind an beiden Seiten geschlossen – bis auf die Ecken-Ausschnitte und die Wendeöffnung.
-- **Handlung:** Lege Außen auf Außen und Futter auf Futter, jeweils [[rechts auf rechts]]. Die Reißverschluss-Enden zeigen zum Futter. Schiebe die gefaltete Griffschlaufe an einer Seite zwischen die Außenlagen (Schlaufe zeigt nach innen, Enden bündig zur Kante). Nähe beide Seitennähte von der Ecke außen bis zur Ecke im Futter durch. Im Futter an den Knipsen eine [[Wendeöffnung]] lassen.
+- **Handlung:** Lege Außen auf Außen und Futter auf Futter, jeweils [[rechts auf rechts]]. Lege die Nahtzugaben der Reißverschlussnaht zum Futter hin; die Reißverschlusszähne liegen genau auf der Seitenkante. Versiegle die Gurtband-Enden mit dem Feuerzeug, falte das Band zur Schlaufe und lege es an einer Seite 2 cm unter der Reißverschlussnaht zwischen die Außenlagen (Schlaufe zeigt nach innen, Enden bündig mit der Kante). Nähe beide Seitennähte vom Ausschnitt außen bis zum Ausschnitt im Futter durch. Lass nur in EINER Futter-Seitennaht zwischen den beiden Knipsen ca. 10 cm offen ([[Wendeöffnung]]) und verriegele an beiden Enden.
 - **Stich:** Geradstich, 2,8 mm, an der Öffnung verriegeln
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Die Naht kreuzt den Reißverschluss nahe dessen Ende. Die Ausschnitte an den unteren Ecken bleiben offen.
@@ -229,16 +248,16 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 
 ### Schritt 10: Boxecken nähen (4×)
 - **Ziel:** Der Beutel bekommt einen flachen Boden mit genau der gewünschten Tiefe.
-- **Handlung:** Ziehe jeden Ecken-Ausschnitt auseinander, bis die Seitennaht genau auf der Bodenmitte liegt. Die offenen Kanten bilden eine gerade Linie von 11 cm. Quer nähen. Zwei Ecken außen, zwei im Futter.
+- **Handlung:** Ziehe jeden Ecken-Ausschnitt auseinander, bis die Seitennaht genau auf der Bodenmitte (Knips) liegt. Die offenen Kanten bilden eine gerade Linie. Nähe quer, 10 mm von der Kante – die genähte Linie ist 11 cm lang. Zwei Ecken außen, zwei im Futter.
 - **Stich:** Geradstich, 2,8 mm, doppelt verriegeln
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Jede Bodennaht ist 11 cm lang, die Seitennaht trifft genau ihre Mitte.
+- **So sieht es richtig aus:** Jede genähte Bodennaht ist 11 cm lang, die Seitennaht trifft genau ihre Mitte.
 - **Typischer Fehler:** Die Seitennaht liegt nicht auf der Bodenmitte – der Beutel steht schief. – **Vermeiden:** Nahtzugaben der Seitennaht zu verschiedenen Seiten legen und mit einer Nadel exakt durch die Bodenmitte stechen.
 
 ### Schritt 11: Wenden
 - **Ziel:** Außenstoff und Futter liegen richtig herum.
 - **Handlung:** Greife durch die Wendeöffnung im Futter und den offenen Reißverschluss. Ziehe den Beutel vollständig auf die rechte Seite. Ecken von innen ausformen.
-- **So sieht es richtig aus:** Außen siehst du den Oberstoff mit Kontrastboden, der Reißverschluss liegt oben, die Ecken stehen.
+- **So sieht es richtig aus:** Außen siehst du den Oberstoff mit Kontrastboden, der Reißverschluss liegt oben. Das Futter hängt wie ein Sack aus dem Reißverschluss heraus – das ist richtig, es wird gleich eingeschoben.
 - **Typischer Fehler:** Beim Wenden reißt die Naht an der Öffnung. – **Vermeiden:** Ganz langsam ziehen und an der Öffnung gut verriegelt haben (Schritt Seitennähte).
 
 ### Schritt 12: Wendeöffnung schließen
@@ -261,10 +280,10 @@ Hier kommen drei neue Techniken dazu: Reißverschluss einnähen, Futter einsetze
 Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohne Schlitz machen es einfacher als ein Hemd – trotzdem lernst du Kragen, Passe, Ärmel und Knopflöcher. Der Schnitt wird aus deiner Größe oder deinen Körpermaßen konstruiert.
 
 ### Teile
-- Vorderteil: 2× Oberstoff, gegengleich – Knopflöcher nur auf dem linken Vorderteil (getragen), Knöpfe rechts.
+- Vorderteil: 2× Oberstoff, gegengleich – Der Beleg ist angeschnitten: Das Vorderteil ist an der vorderen Kante 9 cm breiter (2 cm Übertritt + 7 cm Beleg). Dieser Streifen wird an der Linie „Vorderkante“ nach innen geklappt. Knopflöcher nur links (getragen).
 - Rückenpasse: 1× Oberstoff, im Stoffbruch
 - Rückenteil: 1× Oberstoff, im Stoffbruch
-- Ärmel: 2× Oberstoff
+- Ärmel: 2× Oberstoff, gegengleich
 - Manschette: 2× Oberstoff
 - Kragen: 2× Oberstoff, im Stoffbruch – Einmal als Oberkragen (mit Einlage), einmal als Unterkragen.
 - Schrägstreifen: 1× Oberstoff – Schräg zum Fadenlauf (45°) – dadurch legt er sich um die Rundung.
@@ -273,12 +292,22 @@ Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohn
 - Einlage Oberkragen: 1× Einlage, im Stoffbruch
 - Einlage Manschette: 2× Einlage – Nur auf die äußere Hälfte bis zur Faltlinie.
 - Einlage Beleg: 2× Einlage, gegengleich – Auf Beleg und Übertritt (bis vordere Mitte).
+- Einlage Oberpatte: 2× Einlage – In die beiden Oberpatten – dort sitzt das Knopfloch.
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
 
 ### Material
 - Stoff: Oberstoff: Baumwoll-Canvas, Twill, Cord oder leichter Denim (250–400 g/m²)
 - Einlage: Leichte gewebte Bügeleinlage
-- Kurzwaren: Knöpfe 18–20 mm (Workwear: 4-Loch oder Jeansknopf) – 9 + 1 Ersatz
-- Garn & Nadel: Polyester-Allesnäher (Nähte), Topstitch-Garn (Absteppen), Jeansnadel 90/14–100/16 – je 1 Spule, Allesnäher 2
+- Kurzwaren: 4-Loch-Knöpfe 18–20 mm (zum Annähen) – 9 + 1 Ersatz
+- Garn & Nadel: Polyester-Allesnäher (Nähte, immer Unterfaden), Topstitch-Garn (nur Oberfaden zum Absteppen), Jeans- oder Topstitch-Nadel 100/16 – Allesnäher 2 Spulen, Topstitch 1
 
 ### Werkzeug
 - Nähmaschine mit Zickzack und Knopflochprogramm
@@ -289,14 +318,14 @@ Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohn
 - Stoffschere
 
 ### Schritt 1: Zuschneiden und markieren
-- **Ziel:** Alle Teile sind zugeschnitten, Knipse eingeschnitten, Taschen- und Knopfpositionen übertragen.
-- **Handlung:** Schneide alle Teile nach Legeplan zu (Vorderteil 2× gegengleich, Rücken und Passe im [[Bruch]]). Schneide die [[Knips|Knipse]] ein und übertrage Taschenecken und Knopflochmarken mit Kreide auf die rechte Stoffseite.
+- **Ziel:** Alle Teile sind zugeschnitten und markiert. Das Vorderteil ist an der vorderen Kante breiter: Dieser Streifen ist der angeschnittene [[Beleg]] mit [[Untertritt|Übertritt]], er wird später nach innen geklappt.
+- **Handlung:** Wasche den Stoff vorher so, wie du das Hemd später waschen wirst. Lege die Schnittteile mit dem Fadenlauf-Pfeil parallel zur Webkante und schneide nach Legeplan zu: Vorderteile und Ärmel je 2× [[gegengleich]] (Stoff doppelt legen), Rückenteil und Passe im [[Bruch]]. Schneide die [[Knips|Knipse]] ein und übertrage Taschenecken und Pattenansatz mit Kreide auf die rechte Stoffseite. Die Knopflochmarken überträgst du erst später.
 - **So sieht es richtig aus:** Ärmel: vorn ein Knips, hinten zwei. Vorderteile: ein linkes und ein rechtes.
 - **Typischer Fehler:** Zwei gleiche Vorderteile geschnitten. – **Vermeiden:** Stoff doppelt legen (rechts auf rechts) – dann entstehen automatisch zwei spiegelbildliche Teile.
 
 ### Schritt 2: Einlage aufbügeln
 - **Ziel:** Knopfleiste, Oberkragen und Manschetten bekommen Stand.
-- **Handlung:** Bügle die [[Einlage]] auf die linke Seite: an beiden Vorderteilen auf Beleg und Übertritt (bis zur vorderen Mitte), auf einen Kragen (wird der Oberkragen) und auf je eine Hälfte der Manschetten.
+- **Handlung:** Bügle die [[Einlage]] auf die linke Seite (Baumwoll-Stufe ohne Dampf, je Stelle 10 s pressen, nicht schieben): an beiden Vorderteilen auf Beleg und Übertritt bis zur vorderen Mitte, auf einen Kragen (wird der Oberkragen), auf je eine Hälfte der Manschetten bis zur Faltlinie (diese Hälfte liegt später außen) und – falls Patten – auf die beiden Oberpatten.
 - **So sieht es richtig aus:** Einlage haftet überall, keine Blasen. Nur EIN Kragenteil hat Einlage.
 - **Typischer Fehler:** Einlage auf der rechten Seite aufgebügelt. – **Vermeiden:** Rechte Seite = schöne Seite. Einlage immer auf die linke, später unsichtbare Seite.
 
@@ -310,29 +339,45 @@ Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohn
 
 ### Schritt 4: Brusttaschen aufsteppen
 - **Ziel:** Die Taschen sitzen gerade an der Markierung und halten auch schwere Sachen.
-- **Handlung:** Lege jede Tasche mit den Ecken auf die Kreidepunkte und stecke sie fest. Steppe 2 mm von der Kante rundherum (offen bleibt nur oben). An beiden oberen Ecken ein kleines Dreieck nähen.
+- **Handlung:** Lege jede Tasche mit den Ecken auf die Kreidepunkte und stecke sie fest. Steppe 2 mm von der Kante an der linken Seite, am Boden und an der rechten Seite entlang – oben bleibt offen. An jeder oberen Ecke ein Dreieck nähen: 1 cm waagerecht nach innen, dann schräg zurück zur Kante.
 - **Stich:** Geradstich 3,5 mm, Topstitch-Garn
 - **Nahtzugabe:** 2 mm (knappkantig)
 - **So sieht es richtig aus:** Beide Taschen auf gleicher Höhe (Vorderteile aufeinanderlegen und vergleichen).
 - **Typischer Fehler:** Tasche verrutscht beim Nähen und sitzt schief. – **Vermeiden:** Mit 4–6 Nadeln quer stecken, ein Streifen Klebeband entlang der Oberkante hilft beim Ausrichten.
 
-### Schritt 5: Patten nähen und anbringen
-- **Ziel:** Jede Tasche bekommt eine Patte, die sie verschließt.
-- **Handlung:** Lege je zwei Pattenteile [[rechts auf rechts]], nähe Seiten und Spitze, schneide die Spitze zurück, wende und bügle. 5 mm absteppen, [[Knopfloch]] nähen. Dann die Patte mit der Kante nach oben 15 mm über der Tasche auf die Linie „Pattenansatz“ nähen, nach unten klappen und 6 mm darunter absteppen.
+### Schritt 5: Patten nähen und wenden
+- **Ziel:** Jede Tasche bekommt eine saubere, abgesteppte Patte.
+- **Handlung:** Lege je eine Oberpatte (mit Einlage) und eine Unterpatte [[rechts auf rechts]] und nähe Seiten und Spitze; die gerade Ansatzkante bleibt offen. Spitze zurückschneiden, wenden, ausformen, bügeln und 5 mm absteppen.
 - **Stich:** Geradstich 2,8 mm; Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Die heruntergeklappte Patte deckt die Taschenöffnung, Knopfloch liegt mittig über der Tasche.
+- **So sieht es richtig aus:** Beide Patten sind gleich, die Spitze ist spitz, die Unterpatte ist von oben nicht zu sehen.
 - **Typischer Fehler:** Patte nach dem Herunterklappen zu hoch – Taschenöffnung sichtbar. – **Vermeiden:** Vor dem Annähen Patte probehalber herunterklappen und die Lage prüfen.
 
-### Schritt 6: Passe an das Rückenteil nähen
+### Schritt 6: Knopfloch in die Patten nähen
+- **Ziel:** Jede Patte kann geschlossen werden.
+- **Handlung:** Nähe in jede Patte an der Markierung ein senkrechtes [[Knopfloch]] (Oberpatte oben) und öffne es mit dem Pfeiltrenner.
+- **Stich:** Knopflochprogramm, vorher auf Reststück mit Einlage testen
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Das Knopfloch sitzt mittig, der Knopf geht mit leichtem Druck hindurch.
+- **Typischer Fehler:** Knopfloch reißt aus. – **Vermeiden:** Nur in die Patte mit Einlage nähen und eine Stecknadel quer ans Ende stecken, bevor du aufschneidest.
+
+### Schritt 7: Patten annähen
+- **Ziel:** Die Patte sitzt über der Taschenöffnung und deckt sie ab.
+- **Handlung:** Lege die Patte mit der Spitze nach oben und der offenen Kante nach unten auf die Linie „Pattenansatz“, Unterpatte liegt auf dem Vorderteil. Nähe 10 mm von der Kante, schneide die Nahtzugabe auf 4 mm zurück, klappe die Patte nach unten und steppe 6 mm unter dem Bruch ab – so ist die Schnittkante eingeschlossen.
+- **Stich:** Geradstich 2,8 mm · Absteppen 3,5 mm
+- **Nahtzugabe:** 10 mm, dann auf 4 mm zurückschneiden
+- **So sieht es richtig aus:** Die heruntergeklappte Patte deckt die Taschenöffnung, das Knopfloch liegt mittig über der Tasche.
+- **Typischer Fehler:** Patte zu hoch – Taschenöffnung sichtbar. – **Vermeiden:** Vor dem Nähen Patte probehalber herunterklappen und die Lage prüfen.
+
+### Schritt 8: Passe an das Rückenteil nähen
 - **Ziel:** Rückenteil und Passe sind verbunden – die typische Workwear-Linie über den Schultern.
 - **Handlung:** Lege die Passe [[rechts auf rechts]] auf die Oberkante des Rückenteils, hintere Mitten aufeinander. Nähen, Nahtzugaben zusammen [[Versäubern|versäubern]], nach oben zur Passe bügeln und von rechts 6 mm auf der Passe absteppen.
-- **Stich:** Geradstich 2,8 mm · Zickzack 4/1,5 · Absteppen 3,5 mm
+- **Stich:** Geradstich 2,8 mm · Zickzack (Breite 4 mm, Länge 1,5 mm) · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Die Passennaht verläuft waagerecht, die Steppnaht liegt auf der Passe.
 - **Typischer Fehler:** Passe falsch herum angesetzt (Halsausschnitt unten). – **Vermeiden:** Die Rundung des Halsausschnitts zeigt nach oben, weg vom Rückenteil.
 
-### Schritt 7: Schulternähte schließen
+### Schritt 9: Schulternähte schließen
 - **Ziel:** Vorder- und Rückenteile hängen an den Schultern zusammen.
 - **Handlung:** Lege die Schulter jedes Vorderteils [[rechts auf rechts]] an die Schulter der Passe. Nähen, zusammen versäubern, zur Passe bügeln und 6 mm auf der Passe absteppen ([[Kappnaht|falsche Kappnaht]]).
 - **Stich:** Geradstich 2,8 mm · Zickzack · Absteppen 3,5 mm
@@ -340,15 +385,23 @@ Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohn
 - **So sieht es richtig aus:** Halsausschnitt und Armloch gehen an der Schulternaht ohne Stufe ineinander über.
 - **Typischer Fehler:** Stufe am Halspunkt. – **Vermeiden:** Zuerst am Halsausschnitt bündig stecken, dann zum Armloch hin.
 
-### Schritt 8: Kragen nähen
+### Schritt 10: Belegkanten versäubern
+- **Ziel:** Die lange Innenkante des Belegs franst später innen nicht aus.
+- **Handlung:** Versäubere an beiden Vorderteilen die lange Innenkante des Belegs mit Zickzack – oder schlage sie 5 mm nach links um und steppe sie ab.
+- **Stich:** Zickzack: Breite 4 mm, Länge 1,5 mm, rechte Nadelposition knapp über die Kante
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Die Kante ist auf ganzer Länge eingefasst, der Stoff wellt sich nicht.
+- **Typischer Fehler:** Zickzack zieht die Kante zusammen. – **Vermeiden:** Stichlänge auf 2 mm erhöhen und den Stoff nicht ziehen.
+
+### Schritt 11: Kragen nähen
 - **Ziel:** Ober- und Unterkragen sind an Außenkante und Spitzen verbunden.
 - **Handlung:** Lege Oberkragen (mit Einlage) und Unterkragen [[rechts auf rechts]]. Nähe von der einen Ansatzkante über die Spitze, die ganze Außenkante entlang, über die zweite Spitze bis zur anderen Ansatzkante. Die Ansatzkante bleibt offen.
 - **Stich:** Geradstich 2,5 mm (an den Spitzen 1,5 mm)
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Beide Spitzen sind gleich – lege den Kragen in der Mitte gefaltet aufeinander und vergleiche.
-- **Typischer Fehler:** Spitzen ungleich lang. – **Vermeiden:** Spitzen vorher mit Kreide anzeichnen und genau auf der Linie nähen; an der Spitze einen Querstich machen.
+- **Typischer Fehler:** Spitzen ungleich lang. – **Vermeiden:** Spitzen vorher mit Kreide anzeichnen und genau auf der Linie nähen; an der Spitze 1–2 Stiche quer nähen statt spitz zu drehen.
 
-### Schritt 9: Kragen wenden und absteppen
+### Schritt 12: Kragen wenden und absteppen
 - **Ziel:** Ein flacher Kragen mit scharfen Spitzen.
 - **Handlung:** Schneide die Nahtzugabe an den Spitzen schräg zurück, wende den Kragen und forme die Spitzen mit einem stumpfen Stab aus. Bügle so, dass die Naht 1 mm zum Unterkragen rollt. Steppe die Außenkante und Spitzen 6 mm ab.
 - **Stich:** Absteppen 3,5 mm
@@ -356,63 +409,63 @@ Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohn
 - **So sieht es richtig aus:** Von oben ist die Naht nicht zu sehen. Die Spitzen sind spitz.
 - **Typischer Fehler:** Unterkragen ist von oben sichtbar. – **Vermeiden:** Beim Bügeln die Naht bewusst einen Hauch auf die Unterseite rollen.
 
-### Schritt 10: Kragen an den Halsausschnitt heften
+### Schritt 13: Kragen an den Halsausschnitt heften
 - **Ziel:** Der Kragen sitzt an der richtigen Stelle, bevor die endgültige Naht kommt.
-- **Handlung:** Lege den Kragen mit dem Unterkragen auf die rechte Seite des Halsausschnitts. Hintere Mitte auf hintere Mitte, Kragenknipse auf die Schulternähte, Kragenenden genau auf die Vorderkanten. Beide Kragenlagen 6 mm von der Kante festheften.
+- **Handlung:** Lege den Kragen so auf die rechte Seite des Halsausschnitts, dass der Unterkragen den Stoff berührt und der Oberkragen (mit Einlage) zu dir zeigt. Hintere Mitte auf hintere Mitte, Kragenknipse auf die Schulternähte, Kragenenden genau auf die Knipse der Vorderkante. Beide Kragenlagen 8 mm von der Kante festheften.
 - **Stich:** Heftstich 4–5 mm
-- **Nahtzugabe:** 6 mm (innerhalb der Nahtzugabe)
+- **Nahtzugabe:** 8 mm (innerhalb der Nahtzugabe)
 - **So sieht es richtig aus:** Die Kragenenden enden genau an der Knipsmarke der Vorderkante, nicht davor und nicht danach.
 - **Typischer Fehler:** Kragen zu kurz oder zu lang für den Halsausschnitt. – **Vermeiden:** Erst die drei Knipspunkte (Mitte, Schultern) stecken, dann die Enden, dann dazwischen leicht dehnen bzw. einhalten.
 
-### Schritt 11: Halsausschnitt nähen (Beleg und Schrägstreifen)
+### Schritt 14: Halsausschnitt nähen (Beleg und Schrägstreifen)
 - **Ziel:** Kragen, Belege und Schrägstreifen sind in einer Naht mit dem Halsausschnitt verbunden.
-- **Handlung:** Klappe jeden Beleg an der Vorderkante [[rechts auf rechts]] über das Kragenende. Lege den [[Schrägband|Schrägstreifen]] über die hintere Halsnaht, so dass er die Belegenden je 3 cm überlappt. Nähe den Halsausschnitt von Vorderkante zu Vorderkante durch alle Lagen.
+- **Handlung:** Klappe jeden [[Beleg]] an der Linie „[[Vorderkante]]“ so um, dass seine rechte Seite auf dem Kragenende liegt – der Kragen liegt jetzt zwischen Vorderteil und Beleg. Lege den [[Schrägband|Schrägstreifen]] (4 cm breit, 24 cm lang) mit der rechten Seite nach unten auf den Kragen, Schnittkante bündig mit dem Halsausschnitt, die Enden je 3 cm über die umgeklappten Belege. Nähe den Halsausschnitt 10 mm von der Kante von Vorderkante zu Vorderkante durch alle Lagen.
 - **Stich:** Geradstich 2,5 mm
 - **Nahtzugabe:** 10 mm
-- **So sieht es richtig aus:** Die Naht liegt genau auf der Heftnaht oder knapp daneben (Richtung Körper). Kragenenden sind vollständig zwischen Beleg und Vorderteil.
+- **So sieht es richtig aus:** Die Naht liegt 2 mm neben der Heftnaht Richtung Körper. Die Kragenenden sind vollständig zwischen Beleg und Vorderteil gefasst.
 - **Typischer Fehler:** Beleg an der falschen Linie umgeschlagen. – **Vermeiden:** Die Vorderkante ist die Linie mit der Markierung „Vorderkante“ – 2 cm vor der vorderen Mitte.
 
-### Schritt 12: Belege wenden, Schrägstreifen festnähen
+### Schritt 15: Belege wenden, Schrägstreifen festnähen
 - **Ziel:** Der Halsausschnitt ist innen sauber: vorn Belege, hinten ein schmales Band.
-- **Handlung:** Schneide die Nahtzugaben auf 5 mm zurück, [[Knips|knipse]] die Rundung alle 1,5 cm bis 2 mm vor die Naht ein. Wende die Belege nach innen. Lege den Schrägstreifen über die Nahtzugabe nach unten, schlage seine Kante 5 mm ein und nähe ihn knappkantig fest.
+- **Handlung:** Schneide die Nahtzugaben auf 5 mm zurück und schneide die Rundung alle 1,5 cm bis 2 mm vor die Naht ein. Wende die Belege nach innen. Lege den Schrägstreifen über die Nahtzugabe nach unten, schlage seine lange Kante 5 mm ein, schiebe seine Enden unter die Belegkanten und nähe ihn knappkantig fest.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** –
-- **So sieht es richtig aus:** Innen sieht man hinten nur das Band, keine offene Schnittkante. Der Kragen steht hoch.
+- **So sieht es richtig aus:** Innen sieht man hinten nur das Band. Außen ist die Steppnaht knapp unter der Kragennaht sichtbar – das ist gewollt. Der Kragen klappt sauber um.
 - **Typischer Fehler:** Halsausschnitt wirft Falten. – **Vermeiden:** Rundung ausreichend einknipsen – sonst kann sich die Nahtzugabe nicht flach legen.
 
-### Schritt 13: Ärmel einsetzen (flach)
+### Schritt 16: Ärmel einsetzen (flach)
 - **Ziel:** Die Ärmel sitzen im Armloch, solange das Teil noch flach liegt – viel einfacher als im geschlossenen Teil.
-- **Handlung:** Lege die Ärmelkugel [[rechts auf rechts]] an das Armloch: Mittelknips auf die Schulternaht, Einfachknips auf vorn, Doppelknips auf hinten. Stecke die [[Mehrweite]] gleichmäßig dazwischen und nähe mit dem Ärmel unten. Zusammen versäubern, zum Körper bügeln, 6 mm absteppen.
+- **Handlung:** Lege die Ärmelkugel [[rechts auf rechts]] an das Armloch: Mittelknips auf die Schulternaht, Einfachknips auf vorn, Doppelknips auf hinten. Stecke die [[Mehrweite]] gleichmäßig dazwischen und nähe mit dem Ärmel nach unten (zum Transporteur), Rumpf oben. Zusammen versäubern, zum Körper bügeln und 6 mm absteppen – aber nur bis 2 cm vor das Unterarm-Ende.
 - **Stich:** Geradstich 2,8 mm · Zickzack · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Keine Falten in der Kugel. Linker und rechter Ärmel sind gleich lang.
 - **Typischer Fehler:** Ärmel vertauscht – Knipse passen nicht. – **Vermeiden:** Einfachknips = vorn, Doppelknips = hinten. Vor dem Nähen an beiden Seiten prüfen.
 
-### Schritt 14: Seiten- und Ärmelnaht schließen
+### Schritt 17: Seiten- und Ärmelnaht schließen
 - **Ziel:** Das Teil ist ein Hemd: Ärmel und Körper sind auf beiden Seiten geschlossen.
 - **Handlung:** Lege Vorder- und Rückenteil [[rechts auf rechts]], Ärmel ebenso gefaltet. Die Armlochnähte unter dem Arm treffen genau aufeinander. Nähe in einem Zug vom Ärmelende bis zum Saum. Zusammen versäubern.
 - **Stich:** Geradstich 2,8 mm · Zickzack
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Unter dem Arm treffen sich die Armlochnähte als Kreuz, ohne Versatz.
-- **Typischer Fehler:** Versatz am Unterarm. – **Vermeiden:** Zuerst die Kreuzung unter dem Arm stecken (Nahtzugaben in verschiedene Richtungen), dann zu den Enden hin.
+- **Typischer Fehler:** Versatz am Unterarm. – **Vermeiden:** Zuerst die Kreuzung unter dem Arm stecken: Nahtzugaben der beiden Armlochnähte in verschiedene Richtungen legen und eine Stecknadel genau durch beide Nähte stechen. Dann zu den Enden hin.
 
-### Schritt 15: Manschetten nähen und ansetzen
+### Schritt 18: Manschetten nähen und ansetzen
 - **Ziel:** Die Ärmel haben einen festen Abschluss, durch den die Hand passt – ohne Schlitz und Knopf.
-- **Handlung:** Nähe jede Manschette an den Schmalseiten [[rechts auf rechts]] zu einem Ring. Falte sie längs, links auf links. Schiebe den Ring über das Ärmelende (rechte Seite Ärmel außen), Ringnaht auf Ärmelnaht, offene Kanten bündig. Rundherum nähen, versäubern, zum Ärmel bügeln, 6 mm auf dem Ärmel absteppen.
+- **Handlung:** Nähe jede Manschette an den Schmalseiten [[rechts auf rechts]] zu einem Ring. Falte sie längs, links auf links; die Hälfte mit Einlage liegt außen. Schiebe den Ring über das Ende des rechts gewendeten Ärmels, Ringnaht auf Ärmelnaht, offene Kanten bündig – Ärmelende und Manschette sind gleich weit. Rundherum nähen, versäubern, zum Ärmel bügeln und 6 mm auf dem Ärmel absteppen.
 - **Stich:** Geradstich 2,8 mm · Zickzack · Absteppen 3,5 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Manschette 26,5 cm Umfang – deine Hand passt durch. Naht liegt glatt.
 - **Typischer Fehler:** Manschette verdreht angenäht (Ringnaht nicht auf Ärmelnaht). – **Vermeiden:** Erst die beiden Nähte aufeinanderstecken, dann gegenüber die Knipse.
 
-### Schritt 16: Saumecke am Beleg nähen
+### Schritt 19: Saumecke am Beleg nähen
 - **Ziel:** Die untere Ecke der Knopfleiste wird spitz und sauber.
-- **Handlung:** Klappe den Beleg unten [[rechts auf rechts]] nach außen. Nähe quer auf Höhe der Saumlinie (25 mm über der Kante) vom Bruch bis zur Belegkante. Ecke zurückschneiden, wenden, ausformen.
+- **Handlung:** Klappe den Beleg an der Linie „[[Vorderkante]]“ so um, dass seine rechte Seite auf der rechten Seite des Vorderteils liegt. Ziehe 25 mm über der Unterkante eine waagerechte Kreidelinie vom Bruch bis zur Belegkante und nähe darauf. Ecke zurückschneiden, wenden, ausformen.
 - **Stich:** Geradstich 2,5 mm
-- **Nahtzugabe:** 25 mm (Saumzugabe)
+- **Nahtzugabe:** Nahtposition: 25 mm über der Unterkante
 - **So sieht es richtig aus:** Nach dem Wenden liegt die Saumzugabe am Beleg sauber nach innen, die Ecke ist rechtwinklig.
 - **Typischer Fehler:** Ecke beult aus. – **Vermeiden:** Nahtzugabe in der Ecke schräg bis 2 mm an die Naht zurückschneiden.
 
-### Schritt 17: Saum nähen
+### Schritt 20: Saum nähen
 - **Ziel:** Die Unterkante ist rundum sauber abgeschlossen.
 - **Handlung:** Bügle die Saumzugabe erst 10 mm, dann 15 mm nach links um und stecke sie fest. Steppe von Beleg zu Beleg 13 mm über der Unterkante ab.
 - **Stich:** Geradstich 3,5 mm
@@ -420,7 +473,7 @@ Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohn
 - **So sieht es richtig aus:** Der Saum ist überall gleich breit, die Seitennähte liegen flach im Saum.
 - **Typischer Fehler:** Saum verdreht sich an den Seitennähten. – **Vermeiden:** Versäuberte Nahtzugaben im Saum nach hinten legen und mit einer Nadel fixieren.
 
-### Schritt 18: Vorderkante und Beleg absteppen
+### Schritt 21: Vorderkante und Beleg absteppen
 - **Ziel:** Der Beleg ist fixiert und kann nicht herausrutschen – typisch Workwear: zwei sichtbare Steppnähte.
 - **Handlung:** Bügle die Vorderkante scharf. Steppe von rechts 6 mm neben der Vorderkante vom Kragen bis zum Saum. Steppe eine zweite Naht so, dass sie innen die Belegkante fasst (ca. 6,5 cm von der Kante).
 - **Stich:** Geradstich 3,5 mm, Topstitch-Garn
@@ -428,17 +481,17 @@ Dein erstes Kleidungsstück. Die überschnittene Schulter und die Manschette ohn
 - **So sieht es richtig aus:** Beide Vorderkanten sehen gleich aus, die innere Naht hat den Beleg überall erfasst.
 - **Typischer Fehler:** Innere Naht verfehlt den Beleg. – **Vermeiden:** Belegkante innen mit Nadeln von rechts markieren und an den Nadeln entlang steppen.
 
-### Schritt 19: Knopflöcher nähen
+### Schritt 22: Knopflöcher nähen
 - **Ziel:** Die linke Vorderseite (getragen) hat Knopflöcher an den markierten Stellen.
-- **Handlung:** Nähe auf dem linken Vorderteil (getragen) 7 senkrechte [[Knopfloch|Knopflöcher]] auf der vorderen Mitte, 22 mm lang. Erst ein Probeknopfloch auf einem Reststück mit Einlage! Mit dem Pfeiltrenner öffnen.
+- **Handlung:** Übertrage die Knopflochmarken vom Schnitt mit Kreide auf das linke Vorderteil (getragen) und nähe dort 7 senkrechte [[Knopfloch|Knopflöcher]] auf der vorderen Mitte, 22 mm lang. Erst ein Probeknopfloch auf einem Reststück mit Einlage! Mit dem Pfeiltrenner öffnen.
 - **Stich:** Knopflochprogramm der Maschine
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Der Knopf geht mit leichtem Druck durch das Knopfloch.
 - **Typischer Fehler:** Beim Aufschneiden über das Ende hinaus geschnitten. – **Vermeiden:** Eine Stecknadel quer ans Ende des Knopflochs stecken, dann vom anderen Ende her aufschneiden.
 
-### Schritt 20: Knöpfe annähen und fertig bügeln
+### Schritt 23: Knöpfe annähen und fertig bügeln
 - **Ziel:** Die Jacke ist fertig.
-- **Handlung:** Lege die Vorderteile übereinander, stich mit Kreide durch jedes Knopfloch und nähe die Knöpfe auf dem rechten Vorderteil an diesen Punkten an (mit 2–3 mm Stiel). Patten-Knöpfe auf die Taschen. Alles noch einmal bügeln.
+- **Handlung:** Lege das linke Vorderteil (mit Knopflöchern) über das rechte, vordere Mitten aufeinander. Stich eine Stecknadel durch die Mitte jedes Knopflochs ins rechte Vorderteil und markiere die Stelle mit Kreide. Nähe dort die Knöpfe mit doppeltem Allesnäher (oder Knopflochgarn) an, mit 2–3 mm Stiel. Pattenknöpfe: Patte herunterklappen und genauso durch das Knopfloch markieren. Zum Schluss alles bügeln. Patten-Knöpfe auf die Taschen. Alles noch einmal bügeln.
 - **Stich:** Von Hand, doppelter Faden
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Geschlossen liegen die Vorderkanten bündig übereinander, nichts zieht schräg.
@@ -455,22 +508,31 @@ Das Gesellenstück: Lastnähte mit Box-X, Gurtband und Schnallen, ein runder Bod
 - Boden: 1× Kontraststoff
 - Trägerpolster: 4× Kontraststoff, gegengleich – Je Träger 2 Lagen (oben und unten).
 - Verstärkung Träger: 1× Kontraststoff – Innen hinter die Trägerbefestigung.
-- Schaumstoff Träger: Schaumstoff 6–8 mm, 4,7 × 32 cm
-- Trägergurt unten: Gurtband 25 mm, 90 cm – durch Leiterschnalle, Länge verstellbar
-- Bodenschlaufe: Gurtband 25 mm, 14 cm – hält die Leiterschnalle unten
-- Griffschlaufe: Gurtband 25 mm, 20 cm – oben am Rücken
-- Rollverschluss Stecker: Gurtband 25 mm, 32 cm – mit verstellbarem Stecker
-- Rollverschluss Buchse: Gurtband 25 mm, 12 cm – hält die Buchse
+- Schaumstoff Träger: 2× Schaumstoff 6–8 mm, 4,7 × 26 cm
+- Trägergurt unten: 2× Gurtband 25 mm, 90 cm – durch Leiterschnalle, Länge verstellbar
+- Bodenschlaufe: 2× Gurtband 25 mm, 14 cm – hält die Leiterschnalle unten
+- Griffschlaufe: 1× Gurtband 25 mm, 20 cm – oben am Rücken
+- Rollverschluss Stecker: 1× Gurtband 25 mm, 32 cm – mit verstellbarem Stecker
+- Rollverschluss Buchse: 1× Gurtband 25 mm, 12 cm – hält die Buchse
 - Laptopfach: 1× Futter – Fach liegt innen am Rücken; Seiten und Unterkante werden in den Nähten mitgefasst.
 - Flaschentasche: 1× Oberstoff – Unten eine Falte legen (Knips auf Doppelknips) → 7,5 cm breit aufnähen.
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
 
 ### Material
 - Stoff: Oberstoff: Cordura 500D/1000D, gewachster Canvas oder X-Pac
 - Stoff: Boden und Träger: Kontraststoff, sehr robust (Cordura 1000D)
-- Stoff: Laptopfach: gepolsterter Stoff oder Cordura + 5 mm Schaum
+- Stoff: Laptopfach: Cordura oder fester Canvas, einlagig (im Schnitt als „Futter“ geführt)
 - Kurzwaren: Gurtband 25 mm (Polyester oder Nylon) – 272 cm
 - Kurzwaren: Einfassband/Ripsband 20–25 mm (Nähte innen) – 240 cm
-- Kurzwaren: Schaumstoff (Isomatte/PE-Schaum) 6–8 mm – 2 × 4,7 × 32 cm
+- Kurzwaren: Schaumstoff (Isomatte/PE-Schaum) 6–8 mm – 2 × 4,7 × 26 cm
 - Kurzwaren: Gummiband 15 mm – 1 × 9,5 cm
 - Hardware: Leiterschnalle 25 mm – 2
 - Hardware: Steckschnalle 25 mm (Rollverschluss) – 1
@@ -487,21 +549,21 @@ Das Gesellenstück: Lastnähte mit Box-X, Gurtband und Schnallen, ein runder Bod
 
 ### Schritt 1: Zuschneiden, Gurtband ablängen und versiegeln
 - **Ziel:** Alle Stoffteile und Gurtbandstücke liegen bereit, nichts franst.
-- **Handlung:** Schneide alle Stoffteile nach Legeplan zu und setze die Knipse. Schneide die Gurtbänder laut Materialliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
-- **So sieht es richtig aus:** Gurtbandenden sind hart und glatt, nicht verkohlt. Die Trägermarkierungen sind auf der rechten Seite des Rückenteils.
+- **Handlung:** Schneide alle Stoffteile nach Legeplan zu (Fadenlauf parallel zur Webkante) und setze die Knipse. Übertrage mit Kreide auf die rechte Seite: Trägerrechtecke und Griffmarke (Rückenteil), Flaschentaschen-Position und Seitenmitten (Vorderteil); schreibe „hinten“ in die Nahtzugabe des Bodens. Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
+- **So sieht es richtig aus:** Gurtbandenden sind hart und glatt, nicht verkohlt. Bei Cordura liegt die beschichtete (glänzende oder gummierte) Seite links – die Kreidemarken sind auf der anderen, rechten Seite.
 - **Typischer Fehler:** Gurtbandende verbrannt und schwarz. – **Vermeiden:** Flamme nur kurz von der Seite an die Kante halten – das Ende soll glänzen, nicht brennen.
 
 ### Schritt 2: Trägerpolster nähen
 - **Ziel:** Zwei Stoffhüllen für die Träger.
-- **Handlung:** Lege je zwei Trägerpolster [[rechts auf rechts]] (eine linke und eine rechte Form). Nähe Oberkante und beide Längskanten, das schmale Gurtende bleibt offen.
+- **Handlung:** Lege je ein linkes und ein rechtes Polster [[rechts auf rechts]]. Nähe Oberkante und beide Längskanten; das schmale Gurtende bleibt offen. Schneide die oberen Ecken schräg bis 2 mm vor die Naht zurück.
 - **Stich:** Geradstich 3 mm
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Zwei Hüllen, unten offen. Ecken oben zurückgeschnitten.
-- **Typischer Fehler:** Beide Träger sind gleich statt gespiegelt. – **Vermeiden:** Polster vor dem Nähen nebeneinanderlegen: Die Schrägen am Gurtende zeigen zueinander.
+- **Typischer Fehler:** Beide Träger sind gleich statt gespiegelt. – **Vermeiden:** Polster vor dem Nähen paarweise nebeneinanderlegen. Beim Annähen zeigen die Schrägen beider Träger später nach außen.
 
 ### Schritt 3: Wenden, Schaum einschieben, Gurt einsetzen
 - **Ziel:** Gepolsterte Träger, unten mit Gurtband fest verbunden.
-- **Handlung:** Wende die Hüllen. Schiebe den Schaum bis oben hinein. Schiebe 5 cm Trägergurt in das offene Ende, schlage die Stoffkanten 10 mm nach innen und nähe eine [[Box-X-Naht]] durch Stoff und Gurt. Dann die Längskanten 5 mm absteppen.
+- **Handlung:** Wende die Hüllen. Schiebe den Schaum hinein, so dass oben 5 cm frei bleiben, und steppe oben quer direkt über dem Schaum ab, damit er nicht rutscht. Schlage unten die Stoffkanten 10 mm nach innen, schiebe 5 cm Trägergurt hinein und nähe unterhalb des Schaums eine [[Box-X-Naht]] durch Stoff und Gurt. Zum Schluss die Längskanten 5 mm absteppen.
 - **Stich:** Geradstich 3 mm, Box-X; Absteppen 3,5 mm
 - **Nahtzugabe:** Einschlag 10 mm
 - **So sieht es richtig aus:** Der Gurt sitzt bombenfest – kräftig ziehen hält.
@@ -509,11 +571,11 @@ Das Gesellenstück: Lastnähte mit Box-X, Gurtband und Schnallen, ein runder Bod
 
 ### Schritt 4: Träger und Griff auf das Rückenteil nähen
 - **Ziel:** Die Träger sitzen an der stärksten Stelle des Rucksacks, unterstützt von einer Verstärkung.
-- **Handlung:** Lege die Verstärkung innen (linke Seite) hinter die Trägermarkierung. Lege die Trägeroberkanten außen auf die markierten Rechtecke, die Träger zeigen nach unten-außen, den Griff als Schlaufe darüber. Jeden Träger mit einer [[Box-X-Naht]] durch alle Lagen festnähen.
+- **Handlung:** Hefte die Verstärkung mit Klammern innen (linke Seite) hinter die Trägermarkierung. Lege die Griffschlaufe so, dass ihre beiden Enden 3 cm unter den Trägeroberkanten liegen. Lege die Trägeroberkanten (das schaumfreie Stück) außen auf die markierten Rechtecke, die Träger zeigen nach unten-außen. Nähe jeden Träger samt Griffende mit einer [[Box-X-Naht]] (Rechteck 6,5 × 4,5 cm plus beide Diagonalen) durch alle Lagen und [[verriegeln|verriegele]] Anfang und Ende.
 - **Stich:** Geradstich 3 mm, Box-X, Anfang und Ende vernähen
 - **Nahtzugabe:** –
 - **So sieht es richtig aus:** Beide Träger gleich hoch und gleich weit von der Mitte. Innen ist die Verstärkung überall mitgefasst.
-- **Typischer Fehler:** Träger reißen später aus. – **Vermeiden:** Box-X immer mit Verstärkung dahinter und mindestens zweimal über die Ränder des Rechtecks nähen.
+- **Typischer Fehler:** Träger reißen später aus. – **Vermeiden:** Box-X immer mit Verstärkung dahinter und mindestens zweimal über die Ränder des Rechtecks nähen. Vorher ein Probestück mit allen Lagen nähen; geht die Nadel nicht durch, mit dem Handrad nähen oder diese Naht in einer Polsterei nähen lassen.
 
 ### Schritt 5: Laptopfach einsetzen
 - **Ziel:** Ein Fach innen am Rücken, das den Laptop flach am Körper hält.
@@ -525,18 +587,18 @@ Das Gesellenstück: Lastnähte mit Box-X, Gurtband und Schnallen, ein runder Bod
 
 ### Schritt 6: Flaschentasche aufnähen
 - **Ziel:** Eine Außentasche, die Flaschen bis ca. 7,5 cm Durchmesser sicher hält.
-- **Handlung:** Bügle die Oberkante 15 mm und noch einmal 15 mm um und steppe den Tunnel. Ziehe das Gummi mit einer Sicherheitsnadel ein und nähe es an beiden Enden fest. Lege unten die [[Falte]] (Einfachknips auf Doppelknips), bügle Seiten und Boden 10 mm um und steppe die Tasche zentriert auf die Seitenmitte des Vorderteils (Markierung).
+- **Handlung:** Bügle die Oberkante 10 mm und dann 20 mm zur linken Seite um und steppe 18 mm unter der Kante ab (Tunnel). Ziehe das Gummi mit einer Sicherheitsnadel ein und nähe es an beiden Enden fest. Lege unten die [[Falte]] (Einfachknips auf Doppelknips), bügle Seiten und Boden 10 mm um und steppe die Tasche auf die Seitenmitte des Vorderteils (Markierung; bei einer Tasche die rechte Seite, vom Rücken aus gesehen).
 - **Stich:** Tunnel 3,5 mm · Aufsteppen 3 mm, oben dreifach verriegeln
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Die Tasche steht oben bauchig ab, unten liegt sie flach mit Falte.
 - **Typischer Fehler:** Gummi beim Aufnähen mitgefangen und verdreht. – **Vermeiden:** Gummi-Enden zuerst innerhalb der Nahtzugabe fixieren, dann erst die Tasche aufnähen.
 
-### Schritt 7: Bodenschlaufen mit Leiterschnallen anheften
+### Schritt 7: Bodenschlaufen mit Leiterschnallen annähen
 - **Ziel:** Unten am Rücken sitzen die Schnallen für die Trägergurte.
-- **Handlung:** Fädle je eine Bodenschlaufe durch eine [[Leiterschnalle]] und lege sie doppelt. Hefte beide Schlaufen unten an den Ecken des Rückenteils auf die rechte Seite, 25 mm von der Seitenkante, offene Enden bündig mit der Unterkante, Schnalle zeigt nach oben.
-- **Stich:** Heften 4 mm, zweimal
+- **Handlung:** Fädle je eine Bodenschlaufe durch eine [[Leiterschnalle]] und lege sie doppelt. Lege beide Schlaufen unten an den Ecken des Rückenteils auf die rechte Seite, 25 mm von der Seitenkante, offene Enden bündig mit der Unterkante, Schnalle zeigt nach oben. Nähe jede Schlaufe mit zwei Reihen (3 mm und 7 mm von der Kante) fest.
+- **Stich:** Geradstich 3 mm, zwei Reihen, jeweils hin und zurück
 - **Nahtzugabe:** 5 mm
-- **So sieht es richtig aus:** Nach dem Einsetzen des Bodens werden die Schlaufen in der Bodennaht gefasst.
+- **So sieht es richtig aus:** Die Schlaufen halten schon jetzt kräftigem Zug stand; später fasst die Bodennaht sie ein drittes Mal.
 - **Typischer Fehler:** Schlaufe zeigt nach unten und hängt am Ende im Boden. – **Vermeiden:** Merksatz: Teile, die außen sein sollen, zeigen vor dem Zusammennähen nach innen (vom Rand weg).
 
 ### Schritt 8: Seitennähte schließen
@@ -555,31 +617,31 @@ Das Gesellenstück: Lastnähte mit Box-X, Gurtband und Schnallen, ein runder Bod
 - **So sieht es richtig aus:** Das Band umschließt die Kante auf beiden Seiten. Keine Fäden schauen heraus.
 - **Typischer Fehler:** Unterseite des Bandes verfehlt. – **Vermeiden:** Band vorher um die Kante bügeln oder mit Klammern alle 5 cm sichern.
 
-### Schritt 10: Rollverschluss-Gurte anheften
-- **Ziel:** Oben an beiden Seiten hängt je eine Schnallenhälfte.
-- **Handlung:** Fädle Stecker und Buchse auf ihre Gurte. Hefte sie auf der rechten Seite an die oberen Knipse (Seitenmitten), Gurtenden 20 mm über die Oberkante hinaus, Schnallen zeigen nach unten.
-- **Stich:** Heften 4 mm
-- **Nahtzugabe:** –
-- **So sieht es richtig aus:** Beide Gurte liegen senkrecht auf den Seitenmitten.
-- **Typischer Fehler:** Gurt sitzt außermittig – Rolle wird schief. – **Vermeiden:** Seitenmitte am Rucksack nachmessen, nicht schätzen.
-
-### Schritt 11: Rollkante säumen
+### Schritt 10: Rollkante säumen
 - **Ziel:** Eine feste Kante, um die sich der Rucksack sauber einrollen lässt.
-- **Handlung:** Bügle die Oberkante rundum 20 mm und noch einmal 20 mm nach innen (niedrige Temperatur bei Synthetik). Steppe 17 mm unter der Kante ab. Klappe die Gurte nach oben und steppe sie an der Kante noch einmal fest.
+- **Handlung:** Bügle die Oberkante rundum 20 mm und noch einmal 20 mm zur linken Seite um (Synthetik-Stufe, Tuch dazwischen) und steppe 17 mm unter der Kante ab.
 - **Stich:** Geradstich 3,5 mm
 - **Nahtzugabe:** 2 × 20 mm
-- **So sieht es richtig aus:** Die Schnallen stehen nach dem Hochklappen über die Kante hinaus.
+- **So sieht es richtig aus:** Der Saum ist rundum gleich breit, die Seitennähte liegen flach darin.
 - **Typischer Fehler:** Saum wellt sich an den Seitennähten. – **Vermeiden:** Eingefasste Seitennähte im Saum nach hinten legen und dort besonders langsam nähen.
+
+### Schritt 11: Rollverschluss-Gurte annähen
+- **Ziel:** Oben an beiden Seiten hängt je eine Schnallenhälfte.
+- **Handlung:** Fädle Stecker und Buchse auf ihre Gurte. Lege jeden Gurt mit 3 cm Länge innen auf den Saum an den Seitenmitten (Knipse); die Schnalle steht oben über die Kante hinaus. Nähe jeden Gurt mit einer [[Box-X-Naht]] durch Saum und Gurt fest.
+- **Stich:** Geradstich 3 mm, Box-X
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Beide Gurte stehen senkrecht über den Seitenmitten, die Schnallen zeigen nach oben.
+- **Typischer Fehler:** Gurt sitzt außermittig – Rolle wird schief. – **Vermeiden:** Seitenmitte am Rucksack nachmessen, nicht schätzen.
 
 ### Schritt 12: Boden vorbereiten
 - **Ziel:** Du siehst genau, welcher Punkt des Bodens auf welche Stelle des Mantels gehört.
-- **Handlung:** Prüfe die Knipse am Boden: zwei für die Seitennähte (in den hinteren Rundungen), je einer für Seitenmitte links/rechts und vordere Mitte, einer hinten Mitte. Knipse am Mantel unten genauso.
+- **Handlung:** Der [[Mantel]] ist der Schlauch aus Vorder- und Rückenteil. Prüfe die Knipse am Boden: zwei für die Seitennähte (in den hinteren Rundungen), je einer für Seitenmitte links und rechts, vordere und hintere Mitte. Setze an der Unterkante des Mantels dieselben Knipse, falls sie fehlen.
 - **So sieht es richtig aus:** Am Mantel liegen die Seitennähte genau gegenüber den Rundungs-Knipsen des Bodens.
 - **Typischer Fehler:** Boden um 180° verdreht eingesetzt. – **Vermeiden:** Die Seite mit „hinten“ gehört an das Rückenteil mit den Trägern.
 
 ### Schritt 13: Boden einsetzen
 - **Ziel:** Der Rucksack hat einen stabilen, flachen Boden.
-- **Handlung:** Wende den Mantel auf links. Stecke den Boden [[rechts auf rechts]] ein: zuerst die sechs Knipse, dann dazwischen. Knipse die Mantel-Nahtzugabe an den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein, damit sie sich um die Kurve legt. Nähe mit dem Mantel oben rundherum.
+- **Handlung:** Rolle Träger und Gurte zur Mitte und klammere sie fest – nichts darf an der Unterkante liegen. Schneide die Nahtzugabe des Mantels an den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Wende den Mantel auf links und stecke den Boden [[rechts auf rechts]] ein: zuerst die Knipse, dann dazwischen. Nähe so, dass der Mantel oben und der Boden unten auf der Maschine liegt; über den Bodenschlaufen dreimal hin und zurück.
 - **Stich:** Geradstich 3 mm, an den Rundungen langsam
 - **Nahtzugabe:** 10 mm
 - **So sieht es richtig aus:** Keine Falten an den Rundungen, die Bodenschlaufen sind in der Naht gefasst.
@@ -595,6 +657,6 @@ Das Gesellenstück: Lastnähte mit Box-X, Gurtband und Schnallen, ein runder Bod
 
 ### Schritt 15: Wenden, Gurte einfädeln, testen
 - **Ziel:** Der Rucksack ist fertig und einsatzbereit.
-- **Handlung:** Wende den Rucksack auf rechts und forme den Boden aus. Fädle die Trägergurte von unten durch die Leiterschnallen. Rolle die Oberkante mindestens dreimal ein und schließe die Steckschnalle über dem Rucksack.
+- **Handlung:** Wende den Rucksack auf rechts und forme den Boden aus. Führe jeden Trägergurt von unten durch den ersten Schlitz der Leiterschnalle, über den Mittelsteg und zurück durch den zweiten Schlitz. Schlage das Gurtende 2 cm um und steppe es fest (Stopper). Rolle die Oberkante mindestens dreimal ein und schließe die Steckschnalle über dem Rucksack.
 - **So sieht es richtig aus:** Mit 5 kg Inhalt kräftig am Griff und an den Trägern ziehen: nichts gibt nach.
 - **Typischer Fehler:** Trägergurt rutscht durch die Leiterschnalle. – **Vermeiden:** Gurt so einfädeln, dass er über den Mittelsteg zurückläuft; das Gurtende 2 cm umschlagen und vernähen (Stopper).

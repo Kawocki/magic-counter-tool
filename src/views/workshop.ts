@@ -30,9 +30,9 @@ export function renderWorkshop(root: HTMLElement, def: PatternDef) {
       <div class="progress big"><i id="ws-bar"></i></div>
       <div id="ws-step" class="ws-step"></div>
       <div class="ws-nav">
-        <button class="btn huge ghost" id="ws-prev">${icon.arrowL}<span>Zurück</span></button>
+        <button class="btn huge ghost" id="ws-prev" aria-label="Zurück">${icon.arrowL}<span>Zurück</span></button>
         <button class="btn huge" id="ws-done">${icon.check}<span>Erledigt &amp; weiter</span></button>
-        <button class="btn huge ghost" id="ws-next"><span>Weiter</span>${icon.arrowR}</button>
+        <button class="btn huge ghost" id="ws-next" aria-label="Weiter"><span>Weiter</span>${icon.arrowR}</button>
       </div>
       <p class="ws-hint" id="ws-hint">Tasten: ← → wechseln · Leertaste = erledigt · Bildschirm bleibt an, solange diese Ansicht offen ist.</p>
       <dialog id="ws-consent"><h2>Sprachsteuerung</h2><p>Die Spracherkennung übernimmt dein Browser. In Chrome und Edge wird die Aufnahme dafür an Server des Browser-Herstellers (z. B. Google) übertragen – Nahtwerk selbst speichert oder sendet nichts. Befehle: „weiter“, „zurück“, „erledigt“, „vorlesen“.</p><div class="row"><button class="btn" value="ok" id="ws-ok">Einverstanden, starten</button><button class="btn ghost" id="ws-no">Abbrechen</button></div></dialog>

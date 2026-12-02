@@ -9,9 +9,9 @@ import { Piece, rectEdges, sa4 } from '../core/piece';
 import type { PatternDef, Params, Draft, Step } from '../core/pattern';
 import { num, str } from '../core/pattern';
 import { SceneBuilder } from '../core/scene';
-import { lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
+import { commonPrep, lookParams, threadOf, weaveDefs, shade, hwColor, f1, de } from './common';
 
-const SA = 10, TOPHEM = 40, R_CORNER = 35, STRAP_W = 65, STRAP_L = 430;
+const SA = 10, TOPHEM = 40, R_CORNER = 35, STRAP_W = 65, STRAP_L = 430, FOAM_L = 260; // Schaum: oben 5 cm, unten ca. 12 cm frei
 
 export const LAPTOPS: Record<string, { w: number; h: number; t: number; label: string }> = {
   none: { w: 0, h: 0, t: 0, label: 'kein Laptopfach' },
@@ -77,7 +77,7 @@ function build(p: Params): Draft {
       { kind: 'line', pts: [pt(0, R), pt(B, R)], label: 'Rollbereich bis hier' },
       { kind: 'line', pts: [pt(B / 2 - 95, yStrap), pt(B / 2 - 30, yStrap), pt(B / 2 - 30, yStrap + 45), pt(B / 2 - 95, yStrap + 45), pt(B / 2 - 95, yStrap)], label: 'Träger L' },
       { kind: 'line', pts: [pt(B / 2 + 30, yStrap), pt(B / 2 + 95, yStrap), pt(B / 2 + 95, yStrap + 45), pt(B / 2 + 30, yStrap + 45), pt(B / 2 + 30, yStrap)], label: 'Träger R' },
-      { kind: 'line', pts: [pt(B / 2 - 25, yStrap - 15), pt(B / 2 + 25, yStrap - 15)], label: 'Griff' },
+      { kind: 'line', pts: [pt(B / 2 - 62, yStrap + 10), pt(B / 2 + 62, yStrap + 10)], label: 'Griffenden unter die Träger' },
       ...(lap.w ? [{ kind: 'line' as const, pts: [pt(0, Hb - Math.round(lap.h * 0.7)), pt(B, Hb - Math.round(lap.h * 0.7))], label: 'Oberkante Laptopfach (innen)' }] : []),
     ],
     labelAt: pt(B / 2, Hb * 0.62),
@@ -98,7 +98,7 @@ function build(p: Params): Draft {
     grain: [pt(STRAP_W / 2, 40), pt(STRAP_W / 2, STRAP_L - 120)], marks: [], labelAt: pt(STRAP_W / 2, STRAP_L * 0.45),
     note: 'Je Träger 2 Lagen (oben und unten).',
   };
-  const foam: Piece = { id: 'foam', name: 'Schaumstoff Träger', material: 'foam', count: 2, edges: rectEdges(STRAP_W - 18, STRAP_L - 110, sa4(0)), notches: [], marks: [], grain: [pt(20, 20), pt(20, 80)], notion: { width: STRAP_W - 18, length: STRAP_L - 110, label: `Schaumstoff 6–8 mm, ${de((STRAP_W - 18) / 10)} × ${de((STRAP_L - 110) / 10)} cm` } };
+  const foam: Piece = { id: 'foam', name: 'Schaumstoff Träger', material: 'foam', count: 2, edges: rectEdges(STRAP_W - 18, FOAM_L, sa4(0)), notches: [], marks: [], grain: [pt(20, 20), pt(20, 80)], notion: { width: STRAP_W - 18, length: FOAM_L, label: `Schaumstoff 6–8 mm, ${de((STRAP_W - 18) / 10)} × ${de(FOAM_L / 10)} cm` } };
   const w25 = (id: string, name: string, len: number, count: number, label: string): Piece => ({ id, name, material: 'webbing', count, edges: rectEdges(25, len, sa4(0)), notches: [], marks: [], grain: [pt(12, 10), pt(12, 50)], notion: { width: 25, length: len, label: `Gurtband 25 mm, ${de(len / 10)} cm – ${label}` } });
   const pieces: Piece[] = [front, back, base, strap, reinf, foam,
     w25('webStrap', 'Trägergurt unten', 900, 2, 'durch Leiterschnalle, Länge verstellbar'),
@@ -138,7 +138,7 @@ function build(p: Params): Draft {
   ];
   void U_body;
   return {
-    pieces, seams, steps: steps(pieces, d, bottle, bs, bd),
+    prep: commonPrep(), pieces, seams, steps: steps(pieces, d, bottle, bs, bd),
     sizeLabel: `${de(W / 10)} × ${de(D / 10)} × ${de(H / 10)} cm, ${de(d.vol, 0)} l`,
     summary: [
       { label: 'Volumen (gerollt)', value: `ca. ${de(d.vol, 0)} l` },
@@ -155,10 +155,10 @@ function build(p: Params): Draft {
     materials: [
       { group: 'Stoff', name: 'Oberstoff: Cordura 500D/1000D, gewachster Canvas oder X-Pac', qty: '', fabric: 'outer' },
       { group: 'Stoff', name: 'Boden und Träger: Kontraststoff, sehr robust (Cordura 1000D)', qty: '', fabric: 'contrast' },
-      ...(lap.w ? [{ group: 'Stoff' as const, name: 'Laptopfach: gepolsterter Stoff oder Cordura + 5 mm Schaum', qty: '', fabric: 'lining' as const }] : []),
+      ...(lap.w ? [{ group: 'Stoff' as const, name: 'Laptopfach: Cordura oder fester Canvas, einlagig (im Schnitt als „Futter“ geführt)', qty: '', fabric: 'lining' as const }] : []),
       { group: 'Kurzwaren', name: 'Gurtband 25 mm (Polyester oder Nylon)', qty: `${de((2 * 900 + 2 * 140 + 200 + 320 + 120) / 10)} cm` },
       { group: 'Kurzwaren', name: 'Einfassband/Ripsband 20–25 mm (Nähte innen)', qty: `${de((2 * Hb + d.U + 200) / 10)} cm` },
-      { group: 'Kurzwaren', name: 'Schaumstoff (Isomatte/PE-Schaum) 6–8 mm', qty: `2 × ${de((STRAP_W - 18) / 10)} × ${de((STRAP_L - 110) / 10)} cm` },
+      { group: 'Kurzwaren', name: 'Schaumstoff (Isomatte/PE-Schaum) 6–8 mm', qty: `2 × ${de((STRAP_W - 18) / 10)} × ${de(FOAM_L / 10)} cm` },
       ...(bottle !== 'none' ? [{ group: 'Kurzwaren' as const, name: 'Gummiband 15 mm', qty: `${bottle === 'two' ? 2 : 1} × ${de((bd + 20) / 10)} cm` }] : []),
       { group: 'Hardware', name: 'Leiterschnalle 25 mm', qty: '2' },
       { group: 'Hardware', name: 'Steckschnalle 25 mm (Rollverschluss)', qty: '1' },
@@ -182,8 +182,8 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     out.push({
       id: 'cut', title: 'Zuschneiden, Gurtband ablängen und versiegeln', tech: ['zuschnitt', 'knipsen', 'gurtband'],
       goal: 'Alle Stoffteile und Gurtbandstücke liegen bereit, nichts franst.',
-      action: 'Schneide alle Stoffteile nach Legeplan zu und setze die Knipse. Schneide die Gurtbänder laut Materialliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.',
-      check: 'Gurtbandenden sind hart und glatt, nicht verkohlt. Die Trägermarkierungen sind auf der rechten Seite des Rückenteils.',
+      action: 'Schneide alle Stoffteile nach Legeplan zu (Fadenlauf parallel zur Webkante) und setze die Knipse. Übertrage mit Kreide auf die rechte Seite: Trägerrechtecke und Griffmarke (Rückenteil), Flaschentaschen-Position und Seitenmitten (Vorderteil); schreibe „hinten“ in die Nahtzugabe des Bodens. Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.',
+      check: 'Gurtbandenden sind hart und glatt, nicht verkohlt. Bei Cordura liegt die beschichtete (glänzende oder gummierte) Seite links – die Kreidemarken sind auf der anderen, rechten Seite.',
       mistake: { problem: 'Gurtbandende verbrannt und schwarz.', avoid: 'Flamme nur kurz von der Seite an die Kante halten – das Ende soll glänzen, nicht brennen.' },
       scene: sc.done(50), doctor: ['gurt-franst'],
     });
@@ -197,24 +197,25 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     out.push({
       id: 'strap-sew', title: 'Trägerpolster nähen', tech: ['rechts-auf-rechts', 'polster'],
       goal: 'Zwei Stoffhüllen für die Träger.',
-      action: 'Lege je zwei Trägerpolster [[rechts auf rechts]] (eine linke und eine rechte Form). Nähe Oberkante und beide Längskanten, das schmale Gurtende bleibt offen.',
+      action: 'Lege je ein linkes und ein rechtes Polster [[rechts auf rechts]]. Nähe Oberkante und beide Längskanten; das schmale Gurtende bleibt offen. Schneide die oberen Ecken schräg bis 2 mm vor die Naht zurück.',
       stitch: 'Geradstich 3 mm', sa: '10 mm',
       check: 'Zwei Hüllen, unten offen. Ecken oben zurückgeschnitten.',
-      mistake: { problem: 'Beide Träger sind gleich statt gespiegelt.', avoid: 'Polster vor dem Nähen nebeneinanderlegen: Die Schrägen am Gurtende zeigen zueinander.' },
+      mistake: { problem: 'Beide Träger sind gleich statt gespiegelt.', avoid: 'Polster vor dem Nähen paarweise nebeneinanderlegen. Beim Annähen zeigen die Schrägen beider Träger später nach außen.' },
       scene: sc.done(40),
     });
   }
   {
     const sc = S();
     sc.piece('strap', 'rs', STRAP_W / 2, STRAP_L / 2, { sa: false });
-    sc.rect(9, 20, STRAP_W - 18, STRAP_L - 110, 'foam', 'rs', { key: 'foam' });
+    sc.rect(9, 50, STRAP_W - 18, FOAM_L, 'foam', 'rs', { key: 'foam' });
+    sc.stitch([pt(0, 48), pt(STRAP_W, 48)], true);
     sc.webbing([pt(STRAP_W / 2, STRAP_L - 60), pt(STRAP_W / 2, STRAP_L + 160)], 25, 'web');
     sc.stitch([pt(STRAP_W / 2 - 18, STRAP_L - 50), pt(STRAP_W / 2 + 18, STRAP_L - 50), pt(STRAP_W / 2 + 18, STRAP_L - 15), pt(STRAP_W / 2 - 18, STRAP_L - 15), pt(STRAP_W / 2 - 18, STRAP_L - 50), pt(STRAP_W / 2 + 18, STRAP_L - 15), pt(STRAP_W / 2 - 18, STRAP_L - 15), pt(STRAP_W / 2 + 18, STRAP_L - 50)], true);
     sc.label(pt(STRAP_W + 20, STRAP_L - 30), 'Box-X durch alle Lagen', 'start');
     out.push({
       id: 'strap-fill', title: 'Wenden, Schaum einschieben, Gurt einsetzen', tech: ['wenden', 'polster', 'box-x', 'gurtband'],
       goal: 'Gepolsterte Träger, unten mit Gurtband fest verbunden.',
-      action: 'Wende die Hüllen. Schiebe den Schaum bis oben hinein. Schiebe 5 cm Trägergurt in das offene Ende, schlage die Stoffkanten 10 mm nach innen und nähe eine [[Box-X-Naht]] durch Stoff und Gurt. Dann die Längskanten 5 mm absteppen.',
+      action: 'Wende die Hüllen. Schiebe den Schaum hinein, so dass oben 5 cm frei bleiben, und steppe oben quer direkt über dem Schaum ab, damit er nicht rutscht. Schlage unten die Stoffkanten 10 mm nach innen, schiebe 5 cm Trägergurt hinein und nähe unterhalb des Schaums eine [[Box-X-Naht]] durch Stoff und Gurt. Zum Schluss die Längskanten 5 mm absteppen.',
       stitch: 'Geradstich 3 mm, Box-X; Absteppen 3,5 mm', sa: 'Einschlag 10 mm',
       check: 'Der Gurt sitzt bombenfest – kräftig ziehen hält.',
       mistake: { problem: 'Maschine bleibt am dicken Ende stecken.', avoid: 'Handrad benutzen, 110er Nadel, einen Stoffrest als Höhenausgleich hinter das Füßchen legen.' },
@@ -233,10 +234,10 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     out.push({
       id: 'straps-attach', title: 'Träger und Griff auf das Rückenteil nähen', tech: ['box-x', 'gurtband'],
       goal: 'Die Träger sitzen an der stärksten Stelle des Rucksacks, unterstützt von einer Verstärkung.',
-      action: 'Lege die Verstärkung innen (linke Seite) hinter die Trägermarkierung. Lege die Trägeroberkanten außen auf die markierten Rechtecke, die Träger zeigen nach unten-außen, den Griff als Schlaufe darüber. Jeden Träger mit einer [[Box-X-Naht]] durch alle Lagen festnähen.',
+      action: 'Hefte die Verstärkung mit Klammern innen (linke Seite) hinter die Trägermarkierung. Lege die Griffschlaufe so, dass ihre beiden Enden 3 cm unter den Trägeroberkanten liegen. Lege die Trägeroberkanten (das schaumfreie Stück) außen auf die markierten Rechtecke, die Träger zeigen nach unten-außen. Nähe jeden Träger samt Griffende mit einer [[Box-X-Naht]] (Rechteck 6,5 × 4,5 cm plus beide Diagonalen) durch alle Lagen und [[verriegeln|verriegele]] Anfang und Ende.',
       stitch: 'Geradstich 3 mm, Box-X, Anfang und Ende vernähen', sa: '–',
       check: 'Beide Träger gleich hoch und gleich weit von der Mitte. Innen ist die Verstärkung überall mitgefasst.',
-      mistake: { problem: 'Träger reißen später aus.', avoid: 'Box-X immer mit Verstärkung dahinter und mindestens zweimal über die Ränder des Rechtecks nähen.' },
+      mistake: { problem: 'Träger reißen später aus.', avoid: 'Box-X immer mit Verstärkung dahinter und mindestens zweimal über die Ränder des Rechtecks nähen. Vorher ein Probestück mit allen Lagen nähen; geht die Nadel nicht durch, mit dem Handrad nähen oder diese Naht in einer Polsterei nähen lassen.' },
       scene: sc.done(46), doctor: ['naht-reisst', 'zu-dick'],
     });
   }
@@ -268,7 +269,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     out.push({
       id: 'bottle', title: bottle === 'two' ? 'Flaschentaschen aufnähen' : 'Flaschentasche aufnähen', tech: ['falten', 'aufgesetzte-tasche'],
       goal: 'Eine Außentasche, die Flaschen bis ca. 7,5 cm Durchmesser sicher hält.',
-      action: `Bügle die Oberkante 15 mm und noch einmal 15 mm um und steppe den Tunnel. Ziehe das Gummi mit einer Sicherheitsnadel ein und nähe es an beiden Enden fest. Lege unten die [[Falte]] (Einfachknips auf Doppelknips), bügle Seiten und Boden 10 mm um und steppe die Tasche zentriert auf die Seitenmitte des Vorderteils (Markierung).`,
+      action: 'Bügle die Oberkante 10 mm und dann 20 mm zur linken Seite um und steppe 18 mm unter der Kante ab (Tunnel). Ziehe das Gummi mit einer Sicherheitsnadel ein und nähe es an beiden Enden fest. Lege unten die [[Falte]] (Einfachknips auf Doppelknips), bügle Seiten und Boden 10 mm um und steppe die Tasche auf die Seitenmitte des Vorderteils (Markierung; bei einer Tasche die rechte Seite, vom Rücken aus gesehen).',
       stitch: 'Tunnel 3,5 mm · Aufsteppen 3 mm, oben dreifach verriegeln', sa: '10 mm',
       check: 'Die Tasche steht oben bauchig ab, unten liegt sie flach mit Falte.',
       mistake: { problem: 'Gummi beim Aufnähen mitgefangen und verdreht.', avoid: 'Gummi-Enden zuerst innerhalb der Nahtzugabe fixieren, dann erst die Tasche aufnähen.' },
@@ -281,11 +282,11 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     for (const x of [25, B - 25]) { sc.webbing([pt(x, Hb + 5), pt(x, Hb - 80)], 25, 'tab' + x); sc.hw(pt(x, Hb - 80), 'ladder', 0, 25); }
     sc.label(pt(B / 2, Hb + 40), 'Bodenschlaufen mit Leiterschnalle – Schnalle zeigt nach oben');
     out.push({
-      id: 'tabs', title: 'Bodenschlaufen mit Leiterschnallen anheften', tech: ['schnallen', 'heften'],
+      id: 'tabs', title: 'Bodenschlaufen mit Leiterschnallen annähen', tech: ['schnallen', 'heften'],
       goal: 'Unten am Rücken sitzen die Schnallen für die Trägergurte.',
-      action: 'Fädle je eine Bodenschlaufe durch eine [[Leiterschnalle]] und lege sie doppelt. Hefte beide Schlaufen unten an den Ecken des Rückenteils auf die rechte Seite, 25 mm von der Seitenkante, offene Enden bündig mit der Unterkante, Schnalle zeigt nach oben.',
-      stitch: 'Heften 4 mm, zweimal', sa: '5 mm',
-      check: 'Nach dem Einsetzen des Bodens werden die Schlaufen in der Bodennaht gefasst.',
+      action: 'Fädle je eine Bodenschlaufe durch eine [[Leiterschnalle]] und lege sie doppelt. Lege beide Schlaufen unten an den Ecken des Rückenteils auf die rechte Seite, 25 mm von der Seitenkante, offene Enden bündig mit der Unterkante, Schnalle zeigt nach oben. Nähe jede Schlaufe mit zwei Reihen (3 mm und 7 mm von der Kante) fest.',
+      stitch: 'Geradstich 3 mm, zwei Reihen, jeweils hin und zurück', sa: '5 mm',
+      check: 'Die Schlaufen halten schon jetzt kräftigem Zug stand; später fasst die Bodennaht sie ein drittes Mal.',
       mistake: { problem: 'Schlaufe zeigt nach unten und hängt am Ende im Boden.', avoid: 'Merksatz: Teile, die außen sein sollen, zeigen vor dem Zusammennähen nach innen (vom Rand weg).' },
       scene: sc.done(40),
     });
@@ -325,15 +326,16 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
   {
     const sc = S();
     sc.piece('front', 'rs', M / 2, Hb / 2, { key: 'front' });
-    sc.webbing([pt(s1, -40), pt(s1, 120)], 25, 'rollM'); sc.hw(pt(s1, 130), 'buckle-m', 90, 25);
-    sc.webbing([pt(M - s1, -40), pt(M - s1, 60)], 25, 'rollF'); sc.hw(pt(M - s1, 70), 'buckle-f', 90, 25);
-    sc.label(pt(M / 2, -70), 'Verschlussgurte an die Seitenmitten, Schnallen zeigen nach unten');
+    sc.webbing([pt(s1, 30), pt(s1, -60)], 25, 'rollM'); sc.hw(pt(s1, -70), 'buckle-m', -90, 25);
+    sc.webbing([pt(M - s1, 30), pt(M - s1, -40)], 25, 'rollF'); sc.hw(pt(M - s1, -50), 'buckle-f', -90, 25);
+    for (const x of [s1, M - s1]) sc.stitch([pt(x - 12, 2), pt(x + 12, 2), pt(x + 12, 28), pt(x - 12, 28), pt(x - 12, 2), pt(x + 12, 28), pt(x - 12, 28), pt(x + 12, 2)], true);
+    sc.label(pt(M / 2, -100), 'Gurte innen auf den Saum, Schnallen über der Kante, Box-X');
     out.push({
-      id: 'roll-straps', title: 'Rollverschluss-Gurte anheften', tech: ['schnallen', 'heften'],
+      id: 'roll-straps', title: 'Rollverschluss-Gurte annähen', tech: ['schnallen', 'heften'],
       goal: 'Oben an beiden Seiten hängt je eine Schnallenhälfte.',
-      action: 'Fädle Stecker und Buchse auf ihre Gurte. Hefte sie auf der rechten Seite an die oberen Knipse (Seitenmitten), Gurtenden 20 mm über die Oberkante hinaus, Schnallen zeigen nach unten.',
-      stitch: 'Heften 4 mm', sa: '–',
-      check: 'Beide Gurte liegen senkrecht auf den Seitenmitten.',
+      action: 'Fädle Stecker und Buchse auf ihre Gurte. Lege jeden Gurt mit 3 cm Länge innen auf den Saum an den Seitenmitten (Knipse); die Schnalle steht oben über die Kante hinaus. Nähe jeden Gurt mit einer [[Box-X-Naht]] durch Saum und Gurt fest.',
+      stitch: 'Geradstich 3 mm, Box-X', sa: '–',
+      check: 'Beide Gurte stehen senkrecht über den Seitenmitten, die Schnallen zeigen nach oben.',
       mistake: { problem: 'Gurt sitzt außermittig – Rolle wird schief.', avoid: 'Seitenmitte am Rucksack nachmessen, nicht schätzen.' },
       scene: sc.done(50),
     });
@@ -344,13 +346,13 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     sc.fold(pt(0, 0), pt(M, 0));
     sc.stitch([pt(0, 17), pt(M, 17)], true);
     sc.curveArrow(pt(M * 0.4, -55), pt(M * 0.4, 12), -0.5, true);
-    sc.label(pt(M / 2, -70), 'Oberkante 2 × 20 mm einschlagen, Gurte mitfassen, absteppen');
+    sc.label(pt(M / 2, -70), 'Oberkante 2 × 20 mm zur linken Seite einschlagen, absteppen');
     out.push({
       id: 'top-hem', title: 'Rollkante säumen', tech: ['saum', 'absteppen', 'gurtband'],
       goal: 'Eine feste Kante, um die sich der Rucksack sauber einrollen lässt.',
-      action: 'Bügle die Oberkante rundum 20 mm und noch einmal 20 mm nach innen (niedrige Temperatur bei Synthetik). Steppe 17 mm unter der Kante ab. Klappe die Gurte nach oben und steppe sie an der Kante noch einmal fest.',
+      action: 'Bügle die Oberkante rundum 20 mm und noch einmal 20 mm zur linken Seite um (Synthetik-Stufe, Tuch dazwischen) und steppe 17 mm unter der Kante ab.',
       stitch: 'Geradstich 3,5 mm', sa: '2 × 20 mm',
-      check: 'Die Schnallen stehen nach dem Hochklappen über die Kante hinaus.',
+      check: 'Der Saum ist rundum gleich breit, die Seitennähte liegen flach darin.',
       mistake: { problem: 'Saum wellt sich an den Seitennähten.', avoid: 'Eingefasste Seitennähte im Saum nach hinten legen und dort besonders langsam nähen.' },
       scene: sc.done(50), doctor: ['naht-wellt'],
     });
@@ -362,7 +364,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     out.push({
       id: 'base-prep', title: 'Boden vorbereiten', tech: ['knipsen', 'boden-einsetzen'],
       goal: 'Du siehst genau, welcher Punkt des Bodens auf welche Stelle des Mantels gehört.',
-      action: 'Prüfe die Knipse am Boden: zwei für die Seitennähte (in den hinteren Rundungen), je einer für Seitenmitte links/rechts und vordere Mitte, einer hinten Mitte. Knipse am Mantel unten genauso.',
+      action: 'Der [[Mantel]] ist der Schlauch aus Vorder- und Rückenteil. Prüfe die Knipse am Boden: zwei für die Seitennähte (in den hinteren Rundungen), je einer für Seitenmitte links und rechts, vordere und hintere Mitte. Setze an der Unterkante des Mantels dieselben Knipse, falls sie fehlen.',
       check: 'Am Mantel liegen die Seitennähte genau gegenüber den Rundungs-Knipsen des Bodens.',
       mistake: { problem: 'Boden um 180° verdreht eingesetzt.', avoid: 'Die Seite mit „hinten“ gehört an das Rückenteil mit den Trägern.' },
       scene: sc.done(40), doctor: ['boden-schief'],
@@ -378,7 +380,7 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     out.push({
       id: 'base-sew', title: 'Boden einsetzen', tech: ['boden-einsetzen', 'knipsen'],
       goal: 'Der Rucksack hat einen stabilen, flachen Boden.',
-      action: 'Wende den Mantel auf links. Stecke den Boden [[rechts auf rechts]] ein: zuerst die sechs Knipse, dann dazwischen. Knipse die Mantel-Nahtzugabe an den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein, damit sie sich um die Kurve legt. Nähe mit dem Mantel oben rundherum.',
+      action: 'Rolle Träger und Gurte zur Mitte und klammere sie fest – nichts darf an der Unterkante liegen. Schneide die Nahtzugabe des Mantels an den Rundungen alle 1 cm bis 2 mm vor die Nählinie ein. Wende den Mantel auf links und stecke den Boden [[rechts auf rechts]] ein: zuerst die Knipse, dann dazwischen. Nähe so, dass der Mantel oben und der Boden unten auf der Maschine liegt; über den Bodenschlaufen dreimal hin und zurück.',
       stitch: 'Geradstich 3 mm, an den Rundungen langsam', sa: '10 mm',
       check: 'Keine Falten an den Rundungen, die Bodenschlaufen sind in der Naht gefasst.',
       mistake: { problem: 'Falten in den Rundungen.', avoid: 'Mantel ausreichend einknipsen und in der Kurve alle 2–3 Stiche Nadel unten, Füßchen hoch, nachrichten.' },
@@ -410,13 +412,14 @@ function steps(pieces: Piece[], d: ReturnType<typeof packDims>, bottle: string, 
     out.push({
       id: 'finish', title: 'Wenden, Gurte einfädeln, testen', tech: ['wenden', 'schnallen'],
       goal: 'Der Rucksack ist fertig und einsatzbereit.',
-      action: 'Wende den Rucksack auf rechts und forme den Boden aus. Fädle die Trägergurte von unten durch die Leiterschnallen. Rolle die Oberkante mindestens dreimal ein und schließe die Steckschnalle über dem Rucksack.',
+      action: 'Wende den Rucksack auf rechts und forme den Boden aus. Führe jeden Trägergurt von unten durch den ersten Schlitz der Leiterschnalle, über den Mittelsteg und zurück durch den zweiten Schlitz. Schlage das Gurtende 2 cm um und steppe es fest (Stopper). Rolle die Oberkante mindestens dreimal ein und schließe die Steckschnalle über dem Rucksack.',
       check: 'Mit 5 kg Inhalt kräftig am Griff und an den Trägern ziehen: nichts gibt nach.',
       mistake: { problem: 'Trägergurt rutscht durch die Leiterschnalle.', avoid: 'Gurt so einfädeln, dass er über den Mittelsteg zurückläuft; das Gurtende 2 cm umschlagen und vernähen (Stopper).' },
       scene: sc.done(50),
     });
   }
-  return out;
+  const order = ['cut', 'strap-sew', 'strap-fill', 'straps-attach', 'laptop', 'bottle', 'tabs', 'sides', 'bind-sides', 'top-hem', 'roll-straps', 'base-prep', 'base-sew', 'bind-base', 'finish'];
+  return out.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 }
 
 function mockup(p: Params): string {
