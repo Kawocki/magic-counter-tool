@@ -19,4 +19,6 @@ export const VARIANTS: Record<string, [string, Params][]> = {
     ['ohne Laptop, zwei Flaschen', { laptop: 'none', bottle: 'two', W: 260, D: 120, H: 380 }],
     ['16 Zoll groß', { laptop: '16', bottle: 'none', W: 400, D: 200, H: 520, roll: 300 }],
   ],
+  packsack: [['klein', { D: 100, H: 150, contrastBase: false }], ['groß', { D: 350, H: 700 }]],
+  lenkerrolle: [['kurz dünn', { L: 250, D: 120 }], ['lang dick', { L: 480, D: 250 }]],
 };

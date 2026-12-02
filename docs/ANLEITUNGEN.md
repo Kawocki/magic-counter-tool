@@ -660,3 +660,161 @@ Das Gesellenstück: Lastnähte mit Box-X, Gurtband und Schnallen, ein runder Bod
 - **Handlung:** Wende den Rucksack auf rechts und forme den Boden aus. Führe jeden Trägergurt von unten durch den ersten Schlitz der Leiterschnalle, über den Mittelsteg und zurück durch den zweiten Schlitz. Schlage das Gurtende 2 cm um und steppe es fest (Stopper). Rolle die Oberkante mindestens dreimal ein und schließe die Steckschnalle über dem Rucksack.
 - **So sieht es richtig aus:** Mit 5 kg Inhalt kräftig am Griff und an den Trägern ziehen: nichts gibt nach.
 - **Typischer Fehler:** Trägergurt rutscht durch die Leiterschnalle. – **Vermeiden:** Gurt so einfädeln, dass er über den Mittelsteg zurückläuft; das Gurtende 2 cm umschlagen und vernähen (Stopper).
+
+
+## 05 Packsack (Ø 18 × 40 cm, 10 l)
+
+Der schnellste Weg zur eigenen Outdoor-Ausrüstung: ein Schlauch, ein Kreis, ein Rollverschluss. Du übst runde Böden einsetzen und Gurtband verarbeiten – das brauchst du später für jeden Rucksack.
+
+### Teile
+- Mantel: 1× Oberstoff
+- Boden: 1× Kontraststoff
+- Gurt Stecker: 1× Gurtband 20–25 mm, 13 cm
+- Gurt Buchse: 1× Gurtband 20–25 mm, 13 cm
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
+- Wasserdicht: Beschichtete Stoffe (z. B. PU-Nylon) mit der beschichteten Seite nach innen verarbeiten und die Nähte bei Bedarf innen mit Nahtdichtmittel streichen.
+
+### Material
+- Stoff: Mantel: PU-beschichtetes Nylon (70–210D), Ripstop oder Cordura
+- Stoff: Boden: robusterer Kontraststoff (Cordura 500D)
+- Kurzwaren: Gurtband 20 oder 25 mm – 26 cm
+- Hardware: Steckschnalle passend zum Gurtband – 1
+- Garn & Nadel: Polyester-Allesnäher, Microtex- oder Jeansnadel 80/12–90/14 – 1 Spule
+
+### Werkzeug
+- Nähmaschine
+- Stoffklammern (keine Nadeln in beschichteten Stoff)
+- Lineal, Kreide
+- Feuerzeug
+- Optional: Nahtdichtmittel
+
+### Schritt 1: Zuschneiden und Gurtband versiegeln
+- **Ziel:** Alle Teile liegen bereit, die Knipse sind gesetzt, nichts franst.
+- **Handlung:** Schneide den Mantel und den runden Boden zu, Fadenlauf parallel zur Webkante. Setze alle [[Knips|Knipse]] (5 mm). Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
+- **So sieht es richtig aus:** Der Mantel ist ein Rechteck mit Knipsen oben und unten. Gurtbandenden sind glatt und hart.
+- **Typischer Fehler:** Mantel zu schmal geschnitten – der Boden passt nicht. – **Vermeiden:** Kontrollquadrat im Ausdruck nachmessen und an der durchgezogenen Linie schneiden.
+
+### Schritt 2: Verschlussgurte anheften
+- **Ziel:** An der Rollkante sitzen Stecker und Buchse genau gegenüber.
+- **Handlung:** Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege sie auf die rechte Seite des Mantels an die Knipse der Oberkante: offene Gurtenden bündig mit der Kante, Schnalle zeigt vom Stoff weg nach außen. 5 mm von der Kante festnähen.
+- **Stich:** Geradstich 3 mm, zweimal hin und zurück
+- **Nahtzugabe:** 5 mm
+- **So sieht es richtig aus:** Stecker links, Buchse rechts – im Abstand eines halben Umfangs.
+- **Typischer Fehler:** Gurt zeigt nach innen und verschwindet im Saum. – **Vermeiden:** Die Schnalle muss über die Kante hinausstehen, bevor du den Saum umschlägst.
+
+### Schritt 3: Rollkante säumen
+- **Ziel:** Feste Kanten, um die sich der Stoff sauber rollen lässt.
+- **Handlung:** Schlage die Oberkante 20 mm und noch einmal 20 mm zur linken Seite um. Die Gurte stehen dabei nach außen. Steppe 17 mm von der Kante ab.
+- **Stich:** Geradstich 3,5 mm
+- **Nahtzugabe:** 2 × 20 mm
+- **So sieht es richtig aus:** Der Saum ist gleichmäßig breit, die Gurte sind im Saum gefasst und stehen über die Kante.
+- **Typischer Fehler:** Saum wellt sich. – **Vermeiden:** Mit Klammern alle 6 cm fixieren, bei Synthetik nur mit dem Fingernagel falzen statt heiß zu bügeln.
+
+### Schritt 4: Mantel zum Schlauch schließen
+- **Ziel:** Aus dem Rechteck wird ein Schlauch.
+- **Handlung:** Falte den Mantel [[rechts auf rechts]], so dass die beiden Längskanten bündig aufeinanderliegen (Säume genau übereinander). Nähe die Längsnaht. Lege beide Nahtzugaben zur Seite und steppe sie 6 mm neben der Naht von rechts fest ([[Kappnaht|falsche Kappnaht]]).
+- **Stich:** Geradstich 3 mm · Absteppen 3,5 mm
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Die Säume treffen sich an der Naht ohne Stufe.
+- **Typischer Fehler:** Säume versetzt – die Rollkante wird schief. – **Vermeiden:** Zuerst die Säume genau aufeinanderstecken, dann zur anderen Seite.
+
+### Schritt 5: Boden einsetzen
+- **Ziel:** Der Sack hat einen runden, flachen Boden.
+- **Handlung:** Schneide die Nahtzugabe des Mantels unten alle 1,5 cm bis 3 mm vor die Nählinie ein. Lass den Schlauch auf links und stecke den Boden [[rechts auf rechts]] hinein: die vier Bodenknipse auf die vier Mantelknipse (Längsnaht = ein Knips), dann dazwischen. Nähe mit dem Mantel oben rundherum.
+- **Stich:** Geradstich 2,8 mm, langsam, alle 2 cm nachrichten
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Keine Falten im Boden, der Kreis ist gleichmäßig rund.
+- **Typischer Fehler:** Am Ende bleibt Mantel übrig. – **Vermeiden:** Viertel für Viertel stecken – dann verteilt sich die Länge von selbst.
+
+### Schritt 6: Wenden und testen
+- **Ziel:** Dein Teil ist fertig und dicht verschließbar.
+- **Handlung:** Wende den Schlauch auf rechts. Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen. Rolle sie mindestens dreimal ein und schließe die Schnalle.
+- **So sieht es richtig aus:** Gefüllt und geschlossen hält der Verschluss auch kopfüber.
+- **Typischer Fehler:** Verschluss geht unter Last auf. – **Vermeiden:** Eng und mindestens dreimal rollen; die Schnalle nicht über eine halbe Rolle schließen.
+
+
+## 06 Lenkerrolle (Ø 17 × 36 cm, 8 l)
+
+Fahrrad-Projekt Nummer eins: Schlafsack oder Jacke an den Lenker, wasserdicht, ohne Gestell. Die Länge kommt aus der freien Breite deines Lenkers.
+
+### Teile
+- Mantel: 1× Oberstoff
+- Gurt Stecker: 2× Gurtband 20 mm, 13 cm
+- Gurt Buchse: 2× Gurtband 20 mm, 13 cm
+- Klettgurt: 3× Klettband-Gurt 20–25 mm (Haken + Flausch, z. B. „One-Wrap“), 40 cm
+
+### Bevor du anfängst
+- Vorwaschen: Baumwolle und Canvas vor dem Zuschnitt so waschen und trocknen wie später das fertige Teil – sie laufen 3–5 % ein. Gewachsten Canvas, Cordura und beschichtete Stoffe nicht waschen.
+- Garn: Für alle Nähte Ober- und Unterfaden Allesnäher (Polyester). Nur zum sichtbaren Absteppen kommt Topstitch-Garn in den Oberfaden; der Unterfaden bleibt Allesnäher. Dann die Oberfadenspannung etwas erhöhen.
+- Probenaht: Vor jedem neuen Stich (Absteppen, Zickzack, Knopfloch) erst auf einem Reststück mit gleicher Lagenzahl testen.
+- Bügeln: Baumwolle/Canvas auf Baumwoll-Stufe; Synthetik (Cordura, Nylon) auf Synthetik-Stufe mit Tuch dazwischen. Gewachsten Canvas und beschichtete Stoffe nicht bügeln – Kanten mit Fingernagel oder Falzbein scharf falzen.
+- Nach jeder Naht: zuerst flach bügeln, so wie sie genäht wurde, dann in die angegebene Richtung.
+- Nadeln: Stecknadeln kurz vor dem Füßchen herausziehen, nie darübernähen. Bei Cordura, beschichteten oder gewachsten Stoffen Klammern statt Nadeln – Löcher bleiben sonst sichtbar.
+- Dicke Stellen: Über mehr als 4 Lagen langsam mit dem Handrad nähen. Liegt das Füßchen schief, einen gefalteten Stoffrest hinter die Stufe legen.
+- Lenker vorher messen: freie Breite zwischen Bremshebeln und Schaltern (minus 2 cm) = maximale Rollenlänge.
+
+### Material
+- Stoff: Mantel: X-Pac, PU-Nylon 210D oder Cordura 500D
+- Kurzwaren: Gurtband 20 mm – 52 cm
+- Kurzwaren: Klettband-Gurte 20–25 mm × 40 cm – 3
+- Hardware: Steckschnallen 20 mm – 2
+- Garn & Nadel: Polyester-Allesnäher, Jeansnadel 90/14 – 1 Spule
+
+### Werkzeug
+- Nähmaschine
+- Stoffklammern
+- Lineal, Kreide
+- Feuerzeug
+- Maßband (Lenker messen)
+
+### Schritt 1: Zuschneiden und Gurtband versiegeln
+- **Ziel:** Alle Teile liegen bereit, die Knipse sind gesetzt, nichts franst.
+- **Handlung:** Schneide den Mantel zu, Fadenlauf parallel zur Webkante. Setze alle [[Knips|Knipse]] (5 mm). Schneide die Gurtbänder laut Teileliste ab und schmilz jede Schnittkante kurz mit dem Feuerzeug an.
+- **So sieht es richtig aus:** Der Mantel ist ein Rechteck mit Knipsen oben und unten. Gurtbandenden sind glatt und hart.
+- **Typischer Fehler:** Mantel zu schmal geschnitten – der Boden passt nicht. – **Vermeiden:** Kontrollquadrat im Ausdruck nachmessen und an der durchgezogenen Linie schneiden.
+
+### Schritt 2: Verschlussgurte anheften
+- **Ziel:** An der Rollkante sitzen Stecker und Buchse genau gegenüber.
+- **Handlung:** Fädle Stecker und Buchse auf ihre Gurtstücke und lege jedes Stück doppelt. Lege sie auf die rechte Seite des Mantels an die Knipse der Oberkante (und genauso an der Unterkante): offene Gurtenden bündig mit der Kante, Schnalle zeigt vom Stoff weg nach außen. 5 mm von der Kante festnähen.
+- **Stich:** Geradstich 3 mm, zweimal hin und zurück
+- **Nahtzugabe:** 5 mm
+- **So sieht es richtig aus:** Stecker links, Buchse rechts – im Abstand eines halben Umfangs.
+- **Typischer Fehler:** Gurt zeigt nach innen und verschwindet im Saum. – **Vermeiden:** Die Schnalle muss über die Kante hinausstehen, bevor du den Saum umschlägst.
+
+### Schritt 3: Beide Rollkanten säumen
+- **Ziel:** Feste Kanten, um die sich der Stoff sauber rollen lässt.
+- **Handlung:** Schlage die Oberkante und die Unterkante 20 mm und noch einmal 20 mm zur linken Seite um. Die Gurte stehen dabei nach außen. Steppe 17 mm von der Kante ab.
+- **Stich:** Geradstich 3,5 mm
+- **Nahtzugabe:** 2 × 20 mm
+- **So sieht es richtig aus:** Der Saum ist gleichmäßig breit, die Gurte sind im Saum gefasst und stehen über die Kante.
+- **Typischer Fehler:** Saum wellt sich. – **Vermeiden:** Mit Klammern alle 6 cm fixieren, bei Synthetik nur mit dem Fingernagel falzen statt heiß zu bügeln.
+
+### Schritt 4: Lenkergurte aufnähen
+- **Ziel:** Die Rolle lässt sich mit drei Klettgurten an Lenker und Steuerrohr befestigen.
+- **Handlung:** Lege die drei Klettgurte quer auf die rechte Seite des Mantels, mittig über die Markierungen in der Mantelmitte. Nähe jeden Gurt in seiner Mitte mit einer [[Box-X-Naht]] (2,5 × 2,5 cm) fest. Die Gurtenden bleiben frei.
+- **Stich:** Geradstich 3 mm, Box-X
+- **Nahtzugabe:** –
+- **So sieht es richtig aus:** Die äußeren Gurte liegen im Abstand deines Lenkers, der mittlere passt ums Steuerrohr.
+- **Typischer Fehler:** Gurt im Rollbereich – er stört beim Rollen. – **Vermeiden:** Gurte nur zwischen den Rollbereichen (Markierung) aufnähen.
+
+### Schritt 5: Mantel zum Schlauch schließen
+- **Ziel:** Aus dem Rechteck wird ein Schlauch.
+- **Handlung:** Falte den Mantel [[rechts auf rechts]], so dass die beiden Längskanten bündig aufeinanderliegen (Säume genau übereinander). Nähe die Längsnaht. Lege beide Nahtzugaben zur Seite und steppe sie 6 mm neben der Naht von rechts fest ([[Kappnaht|falsche Kappnaht]]).
+- **Stich:** Geradstich 3 mm · Absteppen 3,5 mm
+- **Nahtzugabe:** 10 mm
+- **So sieht es richtig aus:** Die Säume treffen sich an der Naht ohne Stufe.
+- **Typischer Fehler:** Säume versetzt – die Rollkante wird schief. – **Vermeiden:** Zuerst die Säume genau aufeinanderstecken, dann zur anderen Seite.
+
+### Schritt 6: Wenden und testen
+- **Ziel:** Dein Teil ist fertig und dicht verschließbar.
+- **Handlung:** Wende den Schlauch auf rechts. Lege die Rollkante flach, so dass die beiden Gurte an den Seiten liegen. Rolle sie mindestens dreimal ein und schließe die Schnalle – an beiden Enden.
+- **So sieht es richtig aus:** Gefüllt und geschlossen hält der Verschluss auch kopfüber.
+- **Typischer Fehler:** Verschluss geht unter Last auf. – **Vermeiden:** Eng und mindestens dreimal rollen; die Schnalle nicht über eine halbe Rolle schließen.
