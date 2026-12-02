@@ -157,9 +157,11 @@ p { margin: 0 0 1em; }
   .tb-nr { font-size: 2.2rem !important; }
   .tb-title { grid-column: span 2; }
   .titleblock > div:nth-child(3) { grid-column: 1 / span 2; }
+  .titleblock > div:nth-child(5) { grid-column: 1 / span 2; }
+  .titleblock > div:nth-child(6) { border-left: 1px solid var(--line); }
   .titleblock small { white-space: nowrap; }
 }
-.titleblock span { white-space: nowrap; }
+.titleblock #tb-seams { white-space: nowrap; }
 .intro { max-width: 75ch; margin: 16px 0 18px; }
 .tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
 @media (max-width: 700px) { .tabs { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } }
